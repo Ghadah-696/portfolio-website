@@ -24,7 +24,8 @@ const translations = {
     'hero.greeting': 'Hello, I am',
     'hero.name': 'Ghada ABDULLA',
     'hero.title': 'Laravel & SaaS Developer',
-    'hero.description': 'I build scalable SaaS applications and modern web systems using Laravel, React, and Tailwind CSS. Focused on clean architecture, performance optimization, and reliable solutions built for real-world use.',
+    // 'hero.description': 'I build scalable SaaS applications and modern web systems using Laravel, React, and Tailwind CSS. Focused on clean architecture, performance optimization, and reliable solutions built for real-world use.',
+    'hero.description': 'I build reliable full-stack SaaS applications and modern web systems using Laravel, React, and Tailwind CSS. I focus on maintainable code, secure integrations, performance optimization, and practical solutions, using AI-assisted development tools where appropriate.',
     'hero.cta.projects': 'View Projects',
     'hero.cta.contact': 'Contact Me',
     
@@ -130,7 +131,8 @@ const translations = {
     'hero.greeting': 'مرحباً، أنا',
     'hero.name': 'غادة عبدالله',
     'hero.title': 'مطور Laravel و أنظمة SaaS',
-    'hero.description': 'أبني تطبيقات SaaS وأنظمة ويب حديثة وقابلة للتوسع باستخدام Laravel وReact وTailwind CSS، مع التركيز على البنية البرمجية النظيفة وتحسين الأداء وتطوير حلول موثوقة جاهزة للاستخدام الفعلي.',
+    // 'hero.description': 'أبني تطبيقات SaaS وأنظمة ويب حديثة وقابلة للتوسع باستخدام Laravel وReact وTailwind CSS، مع التركيز على البنية البرمجية النظيفة وتحسين الأداء وتطوير حلول موثوقة جاهزة للاستخدام الفعلي.',
+    'hero.description': 'متخصصة في بناء تطبيقات SaaS وأنظمة ويب متكاملة وموثوقة باستخدام Laravel وReact وTailwind CSS. أحرص على كتابة كود نظيف وقابل للصيانة، وإنجاز تكاملات آمنة، وتحسين الأداء، وتوظيف أدوات الذكاء الاصطناعي لتقديم حلول برمجية عملية وكفؤة.',
     'hero.cta.projects': 'عرض المشاريع',
     'hero.cta.contact': 'تواصل معي',
     
