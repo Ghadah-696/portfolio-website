@@ -19,11 +19,20 @@ export function Hero() {
           "grid lg:grid-cols-2 gap-12 lg:gap-16 items-center",
           isRTL && "lg:grid-flow-col-dense"
         )}> */}
-          <div
+          {/* <div
               className={cn(
               "flex flex-col lg:flex-row items-center gap-12 lg:gap-16",
               isRTL && "lg:flex-row-reverse"
-          )}>
+          )}> */}
+        
+<div
+  dir="ltr"
+  className={cn(
+    "flex flex-col lg:flex-row items-center gap-12 lg:gap-16",
+    isRTL && "lg:flex-row-reverse"
+  )}
+>
+
           {/* Content */}
           {/* <div className={cn(
             "space-y-8",
