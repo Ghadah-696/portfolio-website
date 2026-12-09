@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from 'next'
-import { Inter, Noto_Sans_Arabic } from 'next/font/google'
+import { Inter, IBM_Plex_Sans_Arabic } from 'next/font/google'
 import { Analytics } from '@vercel/analytics/next'
+import { ThemeProvider } from 'next-themes'
 import './globals.css'
 
 const inter = Inter({ 
@@ -9,17 +10,18 @@ const inter = Inter({
   display: 'swap',
 });
 
-const notoArabic = Noto_Sans_Arabic({ 
+const ibmPlexArabic = IBM_Plex_Sans_Arabic({ 
   subsets: ["arabic"],
+  weight: ['300', '400', '500', '600', '700'],
   variable: '--font-arabic',
   display: 'swap',
 });
 
 export const metadata: Metadata = {
-  title: 'Laravel SaaS & Systems Developer | Portfolio',
-  description: 'Professional Laravel developer specializing in SaaS applications, scalable systems, clean architecture, and performance optimization. Building production-ready web applications.',
-  keywords: ['Laravel', 'PHP', 'SaaS', 'Web Developer', 'Backend Developer', 'API Development', 'Performance Optimization'],
-  authors: [{ name: 'Laravel Developer' }],
+  title: 'Ghada.Dev | Full Stack Laravel & SaaS Developer',
+  description: 'Professional Full Stack Developer specializing in Laravel, SaaS platforms, custom web systems, and payment integrations.',
+  keywords: ['Laravel', 'PHP', 'SaaS', 'Full Stack Developer', 'Web Systems', 'API Integration', 'Ghada Abdullah'],
+  authors: [{ name: 'Ghada Abdullah' }],
   manifest: '/site.webmanifest',
   icons: {
     icon: [
@@ -30,51 +32,38 @@ export const metadata: Metadata = {
       { url: '/apple-touch-icon.png', sizes: '180x180', type: 'image/png' },
     ],
   },
-  creator: 'Laravel Developer',
   openGraph: {
     type: 'website',
     locale: 'en_US',
-    title: 'Laravel SaaS & Systems Developer | Portfolio',
-    description: 'Professional Laravel developer specializing in SaaS applications, scalable systems, and clean architecture.',
-    siteName: 'Developer Portfolio',
+    title: 'Ghada.Dev | Full Stack Laravel & SaaS Developer',
+    description: 'Building scalable SaaS applications, custom web platforms, and reliable payment integrations.',
+    siteName: 'Ghada.Dev',
+    images: [
+      {
+        url: '/og-image.png',
+        width: 1200,
+        height: 630,
+        alt: 'Ghada Abdullah Portfolio',
+      },
+    ],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Laravel SaaS & Systems Developer | Portfolio',
-    description: 'Professional Laravel developer specializing in SaaS applications, scalable systems, and clean architecture.',
+    title: 'Ghada.Dev | Full Stack Laravel & SaaS Developer',
+    description: 'Building scalable SaaS applications and modern web systems.',
+    images: ['/og-image.png'],
   },
   robots: {
     index: true,
     follow: true,
   },
-
-  openGraph: {
-  title: 'Ghada Abdullah | Laravel & SaaS Developer',
-  description:
-    'Building scalable SaaS applications and modern web systems using Laravel.',
-  images: [
-    {
-      url: '/og-image.png',
-      width: 1200,
-      height: 630,
-      alt: 'Ghada Abdullah Portfolio',
-    },
-  ],
-},
-
-twitter: {
-  card: 'summary_large_image',
-  images: ['/og-image.png'],
-},
-
 }
 
 export const viewport: Viewport = {
-  themeColor: '#1a1a2e',
+  themeColor: '#0f172a',
   width: 'device-width',
   initialScale: 1,
 }
-
 
 export default function RootLayout({
   children,
@@ -82,9 +71,16 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   return (
-    <html lang="en" className="dark bg-background scroll-smooth">
-      <body className={`${inter.variable} ${notoArabic.variable} font-sans antialiased`}>
-        {children}
+    <html lang="en" suppressHydrationWarning className="scroll-smooth">
+      <body className={`${inter.variable} ${ibmPlexArabic.variable} font-sans antialiased bg-background text-foreground selection:bg-primary/20 selection:text-primary`}>
+        <ThemeProvider
+          attribute="class"
+          defaultTheme="dark"
+          enableSystem={false}
+          storageKey="ghada-dev-theme"
+        >
+          {children}
+        </ThemeProvider>
         {process.env.NODE_ENV === 'production' && <Analytics />}
       </body>
     </html>

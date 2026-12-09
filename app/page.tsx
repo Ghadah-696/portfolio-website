@@ -14,15 +14,34 @@ import { Footer } from '@/components/portfolio/footer'
 export default function Home() {
   return (
     <LanguageProvider>
-      <div className="min-h-screen bg-background">
+      <div className="min-h-screen bg-background text-foreground">
         <Header />
         <main>
+          {/* القسم 1: خلفية أساسية */}
           <Hero />
-          <Services />
+
+          {/* القسم 2: خلفية متباينة */}
+          <div className="section-surface-alt">
+            <Services />
+          </div>
+
+          {/* القسم 3: خلفية أساسية */}
           <Projects />
-          <Testimonials />
+
+          {/* القسم 4: خلفية متباينة */}
+          <div className="section-surface-alt">
+            <Testimonials />
+          </div>
+
+          {/* القسم 5: خلفية أساسية */}
           <TechStack />
-          <About />
+
+          {/* القسم 6: خلفية متباينة */}
+          <div className="section-surface-alt">
+            <About />
+          </div>
+
+          {/* القسم 7: خلفية أساسية */}
           <Contact />
         </main>
         <Footer />

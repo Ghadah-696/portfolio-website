@@ -2,107 +2,124 @@
 
 import { useLanguage } from '@/lib/i18n'
 import { Button } from '@/components/ui/button'
-import { TechVisual } from './tech-visual'
-import { ArrowRight, Mail } from 'lucide-react'
+import { ProjectOrbit3D } from './project-orbit-3d'
+import { ArrowUpRight, ArrowUpLeft, Layers, Sparkles, ShieldCheck, Zap, TrendingUp } from 'lucide-react'
 import { cn } from '@/lib/utils'
 
 export function Hero() {
-  const { t, isRTL } = useLanguage()
+  const { language, isRTL } = useLanguage()
 
   return (
-    <section className=" flex items-center  pt-18 lg:pt-16 relative overflow-hidden">
-      {/* Background gradient */}
-      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-primary/5 via-background to-background" />
-      
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-20 relative z-10">
-        {/* <div className={cn(
-          "grid lg:grid-cols-2 gap-12 lg:gap-16 items-center",
-          isRTL && "lg:grid-flow-col-dense"
-        )}> */}
-          {/* <div
-              className={cn(
-              "flex flex-col lg:flex-row items-center gap-12 lg:gap-16",
-              isRTL && "lg:flex-row-reverse"
-          )}> */}
-        
-<div
-  dir="ltr"
-  className={cn(
-    "flex flex-col lg:flex-row items-center gap-12 lg:gap-16",
-    isRTL && "lg:flex-row-reverse"
-  )}
->
+    <section className="relative pt-32 pb-16 lg:pt-36 lg:pb-24 overflow-hidden">
+      {/* خلفية شبكية خفيفة جداً لا تؤثر على الأداء وتعطي طابعاً هندسياً احترافياً */}
+      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-primary/10 via-background to-background pointer-events-none" />
 
-          {/* Content */}
-          {/* <div className={cn(
-            "space-y-8",
-            isRTL && "text-right lg:col-start-2"
-          )}> */}
-            <div className={cn(
-                 "flex-1 space-y-8",
-                  isRTL && "text-right"
-                )} >
-            <div className="space-y-4">
-              <p className="text-muted-foreground text-sm tracking-wider uppercase">
-                <span className="text-primary "> {t('hero.name')} </span> 
-              </p>
-              <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold text-foreground leading-tight text-balance">
-                {t('hero.title')}
-              </h1>
-            </div>
-            
-            <p className="text-lg text-muted-foreground leading-relaxed max-w-lg text-pretty">
-              {t('hero.description')}
-            </p>
-            
-            <div className={cn(
-              "flex flex-wrap gap-4",
-              isRTL && "flex-row-reverse"
-            )}>
-              <Button asChild size="lg" className="gap-2">
-                <a href="#projects">
-                  {t('hero.cta.projects')}
-                  <ArrowRight className="w-4 h-4" />
-                </a>
-              </Button>
-              <Button asChild variant="outline" size="lg" className="gap-2">
-                <a href="#contact">
-                  <Mail className="w-4 h-4" />
-                  {t('hero.cta.contact')}
-                </a>
-              </Button>
-            </div>
-            
-            {/* Quick stats */}
-            <div className={cn(
-              "flex gap-8 pt-8 border-t border-border/50",
-              isRTL && "flex-row-reverse"
-            )}>
-              <div className={isRTL ? "text-right" : ""}>
-                <div className="text-2xl font-bold text-primary">5★</div>
-                <div className="text-sm text-muted-foreground">Client Feedback</div>
-              </div>
-              <div className={isRTL ? "text-right" : ""}>
-                <div className="text-2xl font-bold text-primary">90+</div>
-                <div className="text-sm text-muted-foreground">Lighthouse Performance</div>
-              </div>
-              <div className={isRTL ? "text-right" : ""}>
-                <div className="text-2xl font-bold text-primary">Scalable</div>
-                <div className="text-sm text-muted-foreground">SaaS Systems</div>
-              </div>
-            </div>
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        {/* النص المركزي التسويقي */}
+        <div className="max-w-3xl mx-auto text-center space-y-6">
+          {/* شارة الحالة والتخصص */}
+          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-primary/10 border border-primary/25 text-primary text-sm font-semibold">
+            <Sparkles className="w-4 h-4" />
+            <span>
+              {language === 'ar'
+                ? 'غادة عبدالله • مطوّرة أنظمة ويب ومنصات SaaS متكاملة'
+                : 'Ghada Abdullah • Full Stack Laravel & SaaS Architect'}
+            </span>
           </div>
-          
-          {/* Tech Visual */}
-          {/* <div className={cn(
-            "hidden lg:flex justify-center lg:justify-end",
-            isRTL && "lg:col-start-1 lg:justify-start"
-            // isRTL && "text-right"
-          )}> */}
-          <div
-            className="hidden lg:flex flex-1 justify-center"
-              >
-            <TechVisual />
+
+          {/* العنوان الرئيسي الموجه للبيع */}
+          <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-foreground tracking-tight leading-[1.2] text-balance">
+            {language === 'ar' ? (
+              <>
+                أحوّل فكرتك إلى{' '}
+                <span className="text-primary">منصة رقمية متكاملة</span>{' '}
+                تنمّي أعمالك
+              </>
+            ) : (
+              <>
+                Turning Your Idea Into a{' '}
+                <span className="text-primary">Scalable Digital Product</span>
+              </>
+            )}
+          </h1>
+
+          {/* الفقرة التعريفية الواضحة */}
+          <p className="text-lg sm:text-xl text-muted-foreground leading-relaxed max-w-2xl mx-auto text-pretty">
+            {language === 'ar'
+              ? 'أصمّم وأطوّر منصات SaaS، أنظمة إدارة الأعمال، وحلول الدفع الإلكتروني باستخدام Laravel و React بأعلى معايير السرعة والأمان لتكون جاهزة للنمو وجذب العملاء.'
+              : 'I architect and build high-converting SaaS platforms, custom web systems, and reliable payment integrations using Laravel & modern web technologies.'}
+          </p>
+
+          {/* أزرار اتخاذ القرار (CTA) */}
+          <div className="flex flex-wrap items-center justify-center gap-4 pt-2">
+            <Button
+              asChild
+              size="lg"
+              className="h-13 px-7 rounded-2xl text-base font-bold bg-primary text-white hover:bg-primary/90 hover:-translate-y-0.5 shadow-lg shadow-primary/25 transition-all"
+            >
+              <a href="#contact" className="flex items-center gap-2 text-white">
+                <span>{language === 'ar' ? 'ابدأ مشروعك الآن' : 'Start Your Project'}</span>
+                {isRTL ? <ArrowUpLeft className="w-5 h-5" /> : <ArrowUpRight className="w-5 h-5" />}
+              </a>
+            </Button>
+
+            <Button
+              asChild
+              variant="outline"
+              size="lg"
+              className="h-13 px-7 rounded-2xl text-base font-bold border-border bg-card/80 hover:bg-secondary text-foreground transition-all"
+            >
+              <a href="#projects" className="flex items-center gap-2">
+                <Layers className="w-5 h-5 text-primary" />
+                <span>{language === 'ar' ? 'استعرض الأعمال' : 'Explore Projects'}</span>
+              </a>
+            </Button>
+          </div>
+        </div>
+
+        {/* المدار الدائري ثلاثي الأبعاد للمشاريع */}
+        <div className="mt-8 sm:mt-10">
+          <ProjectOrbit3D />
+        </div>
+
+        {/* شريط الثقة والإحصائيات المختصرة */}
+        <div className="max-w-4xl mx-auto mt-8 pt-8 border-t border-border/80">
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 text-center">
+            <div className="flex items-center justify-center gap-3 p-3 rounded-2xl bg-card/60 border border-border/60">
+              <div className="p-2.5 rounded-xl bg-primary/10 text-primary">
+                <Zap className="w-5 h-5" />
+              </div>
+              <div className={cn(isRTL ? "text-right" : "text-left")}>
+                <div className="text-xl font-extrabold text-foreground">95+ Score</div>
+                <div className="text-xs sm:text-sm text-muted-foreground">
+                  {language === 'ar' ? 'سرعة وأداء فائق' : 'Lighthouse Performance'}
+                </div>
+              </div>
+            </div>
+
+            <div className="flex items-center justify-center gap-3 p-3 rounded-2xl bg-card/60 border border-border/60">
+              <div className="p-2.5 rounded-xl bg-primary/10 text-primary">
+                <ShieldCheck className="w-5 h-5" />
+              </div>
+              <div className={cn(isRTL ? "text-right" : "text-left")}>
+                <div className="text-xl font-extrabold text-foreground">100% Secure</div>
+                <div className="text-xs sm:text-sm text-muted-foreground">
+                  {language === 'ar' ? 'بنية برمجية آمنة وقابلة للتوسع' : 'Scalable Clean Architecture'}
+                </div>
+              </div>
+            </div>
+
+            <div className="flex items-center justify-center gap-3 p-3 rounded-2xl bg-card/60 border border-border/60">
+              <div className="p-2.5 rounded-xl bg-primary/10 text-primary">
+                <TrendingUp className="w-5 h-5" />
+              </div>
+              <div className={cn(isRTL ? "text-right" : "text-left")}>
+                <div className="text-xl font-extrabold text-foreground">5.0 ★</div>
+                <div className="text-xs sm:text-sm text-muted-foreground">
+                  {language === 'ar' ? 'رضا العملاء والتسليم في الوقت' : 'Client Satisfaction'}
+                </div>
+              </div>
+            </div>
           </div>
         </div>
       </div>
