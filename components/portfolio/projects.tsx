@@ -373,21 +373,30 @@ export function Projects() {
         </div>
       )}
 
-      {/* نافذة تكبير الصورة */}
+        {/* نافذة تكبير الصورة */}
       {zoomedImage && (
         <div
           className="fixed inset-0 z-[60] bg-black/90 flex items-center justify-center p-4"
-onClick={() => setZoomedImage(null)}
->
-<button
-onClick={() => setZoomedImage(null)}
-className="absolute top-3 right-3 p-2 rounded-full bg-white/10 text-white hover:bg-white/20 cursor-pointer"
->
-
-
-
-
-)}
-)
+          onClick={() => setZoomedImage(null)}
+        >
+          <div className="relative max-w-6xl w-full h-[85vh]">
+            <Image
+              src={zoomedImage}
+              alt="Zoomed preview"
+              fill
+              className="object-contain"
+            />
+            <button
+              onClick={() => setZoomedImage(null)}
+              aria-label="Close zoom"
+              className="absolute top-3 right-3 p-2 rounded-full bg-white/10 text-white hover:bg-white/20 cursor-pointer"
+            >
+              <X className="w-6 h-6" />
+            </button>
+          </div>
+        </div>
+      )}
+    </section>
+  )
 }
 
