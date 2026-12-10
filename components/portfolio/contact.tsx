@@ -3,6 +3,7 @@
 import { useState } from 'react'
 import { useLanguage } from '@/lib/i18n'
 import { Button } from '@/components/ui/button'
+import { useState, useEffect } from 'react'
 import {
   ArrowUpLeft,
   ArrowUpRight,
@@ -18,7 +19,9 @@ import {
 import { cn } from '@/lib/utils'
 
 // 1. ضعي رابط حسابك في Calendly هنا
-const CALENDLY_URL = 'https://calendly.com'
+// const CALENDLY_URL = 'https://calendly.com'
+const CALENDLY_URL = 'https://calendly.com/ghadahalkam990?background_color=1a1a1a&text_color=ffffff&primary_color=2dc692'
+
 
 // 2. ضعي مفتاح Web3Forms المجاني هنا لاستقبال الرسائل على بريدك مباشرة
 const WEB3FORMS_ACCESS_KEY = 'YOUR_ACCESS_KEY_HERE'
@@ -45,6 +48,18 @@ export function Contact() {
   // حالة حجز الموعد
   const [selectedDay, setSelectedDay] = useState(availableDays[1])
   const [selectedTime, setSelectedTime] = useState('11:00')
+
+  useEffect(() => {
+  const script = document.createElement('script')
+  script.src = 'https://assets.calendly.com/assets/external/widget.js'
+  script.async = true
+  document.body.appendChild(script)
+
+  return () => {
+    document.body.removeChild(script)
+  }
+}, [])
+
 
   // حالة نموذج الرسالة
   const [formData, setFormData] = useState({
@@ -118,116 +133,42 @@ export function Contact() {
 
         {/* الشبكة المقسمة إلى عمودين: حجز موعد (يسار/يمين) + نموذج رسالة */}
         <div className="grid lg:grid-cols-12 gap-7 items-stretch">
-          {/* العمود 1: بطاقة حجز المكالمة الاستكشافية (Calendly Interactive Card) */}
-          <div className="lg:col-span-6 rounded-3xl bg-card border border-border/90 p-6 sm:p-8 shadow-xl shadow-black/5 dark:shadow-black/30 flex flex-col justify-between gap-6">
-            <div className="space-y-6">
-              {/* عنوان البطاقة وزر عرض كل المواعيد */}
-              <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-border/70">
-                <div className="flex items-center gap-2.5">
-                  <div className="p-2.5 rounded-xl bg-primary/15 text-primary">
-                    <Clock className="w-5 h-5" />
-                  </div>
-                  <div className={cn(isRTL ? 'text-right' : 'text-left')}>
-                    <h3 className="text-lg font-extrabold text-foreground">
-                      {isAr ? 'مكالمة استكشافية • 15 دقيقة' : 'Discovery Call • 15 Mins'}
-                    </h3>
-                    <p className="text-xs text-muted-foreground">
-                      {isAr ? 'استشارة مجانية لمناقشة نطاق المشروع' : 'Free consultation to scope your project'}
-                    </p>
-                  </div>
+                   {/* العمود 1: تقويم Calendly الحقيقي المدمج */}
+          <div className="lg:col-span-6 rounded-3xl bg-card border border-border/90 p-5 sm:p-6 shadow-xl shadow-black/5 dark:shadow-black/30 flex flex-col justify-between overflow-hidden">
+            {/* شريط علوي مع زر عرض الجدول الكامل */}
+            <div className="flex flex-wrap items-center justify-between gap-3 pb-4 mb-2 border-b border-border/70">
+              <div className="flex items-center gap-2.5">
+                <div className="p-2 rounded-xl bg-primary/15 text-primary">
+                  <Clock className="w-5 h-5" />
                 </div>
-
-                <a
-                  href={CALENDLY_URL}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 text-xs font-bold px-3 py-1.5 rounded-full bg-secondary hover:bg-primary hover:text-white text-foreground transition-colors"
-                >
-                  <CalendarIcon className="w-3.5 h-3.5" />
-                  <span>{isAr ? 'جميع المواعيد المتاحة' : 'Full Schedule'}</span>
-                  <ExternalLink className="w-3 h-3" />
-                </a>
-              </div>
-
-              {/* شبكة اختيار اليوم والوقت */}
-              <div className="grid sm:grid-cols-12 gap-5 items-start">
-                {/* الأيام المتاحة */}
-                <div className="sm:col-span-7 space-y-3">
-                  <div className="text-xs font-bold text-muted-foreground">
-                    {isAr ? 'اختر اليوم المناسب:' : 'Select an available day:'}
-                  </div>
-                  <div className="grid grid-cols-5 gap-2">
-                    {availableDays.map((item) => {
-                      const isSelected = selectedDay.day === item.day
-                      return (
-                        <button
-                          key={item.day}
-                          type="button"
-                          onClick={() => setSelectedDay(item)}
-                          className={cn(
-                            'h-11 rounded-xl text-sm font-bold transition-all cursor-pointer border',
-                            isSelected
-                              ? 'bg-foreground text-background border-foreground shadow-md scale-105'
-                              : 'bg-secondary/60 text-foreground border-border/60 hover:border-primary/50 hover:bg-secondary'
-                          )}
-                        >
-                          {item.day}
-                        </button>
-                      )
-                    })}
-                  </div>
-                </div>
-
-                {/* الأوقات المتاحة لليوم المختار */}
-                <div className="sm:col-span-5 space-y-2.5">
-                  <div className="text-xs font-bold text-primary">
-                    {isAr ? selectedDay.labelAr : selectedDay.labelEn}
-                  </div>
-                  <div className="space-y-2" dir="ltr">
-                    {timeSlots.map((slot) => {
-                      const isSelected = selectedTime === slot
-                      return (
-                        <button
-                          key={slot}
-                          type="button"
-                          onClick={() => setSelectedTime(slot)}
-                          className={cn(
-                            'w-full py-2.5 px-4 rounded-xl text-sm font-extrabold border transition-all cursor-pointer text-center',
-                            isSelected
-                              ? 'bg-primary text-white border-primary shadow-lg shadow-primary/25'
-                              : 'bg-background/70 text-foreground border-border hover:border-primary/50'
-                          )}
-                        >
-                          {slot}
-                        </button>
-                      )
-                    })}
-                  </div>
+                <div className={cn(isRTL ? 'text-right' : 'text-left')}>
+                  <h3 className="text-base sm:text-lg font-extrabold text-foreground">
+                    {isAr ? 'احجز موعد مكالمة مباشرة' : 'Schedule a Direct Call'}
+                  </h3>
+                  <p className="text-xs text-muted-foreground">
+                    {isAr ? 'اختر الوقت المناسب لك من الجدول أدناه' : 'Pick a convenient time slot below'}
+                  </p>
                 </div>
               </div>
-            </div>
 
-            {/* شريط تأكيد الموعد السفلي */}
-            <div className="pt-5 border-t border-border/70 flex flex-wrap items-center justify-between gap-4">
-              <span className="text-xs text-muted-foreground">
-                {isAr
-                  ? 'يتم إرسال رابط الاجتماع تلقائياً عبر Calendly'
-                  : 'Meeting link sent automatically via Calendly'}
-              </span>
-
-              <Button
-                type="button"
-                onClick={handleConfirmSlot}
-                className="h-11 px-5 rounded-xl font-bold text-sm bg-foreground text-background hover:bg-primary hover:text-white transition-all shadow-md cursor-pointer"
+              <a
+                href="https://calendly.com/ghadahalkam990"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 text-xs font-bold px-3 py-1.5 rounded-full bg-secondary hover:bg-primary hover:text-white text-foreground transition-colors"
               >
-                <span className="flex items-center gap-2">
-                  <span>
-                    {isAr ? `تأكيد الساعة ${selectedTime}` : `Confirm ${selectedTime}`}
-                  </span>
-                  {isRTL ? <ArrowUpLeft className="w-4 h-4" /> : <ArrowUpRight className="w-4 h-4" />}
-                </span>
-              </Button>
+                <CalendarIcon className="w-3.5 h-3.5" />
+                <span>{isAr ? 'فتح في صفحة مستقلة' : 'Open Full Page'}</span>
+                <ExternalLink className="w-3 h-3" />
+              </a>
             </div>
+
+            {/* ويدجت Calendly المباشر */}
+            <div
+              className="calendly-inline-widget w-full rounded-2xl overflow-hidden"
+              data-url={CALENDLY_URL}
+              style={{ minWidth: '280px', height: '620px' }}
+            />
           </div>
 
           {/* العمود 2: بطاقة نموذج إرسال تفاصيل المشروع */}
