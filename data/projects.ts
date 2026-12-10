@@ -207,7 +207,6 @@ export const projectsData: ProjectItem[] = [
       shortDesc: 'High-speed desktop web application designed to streamline bookings, records, and client billing.',
       metric: 'Zero Scheduling Conflicts',
       problem: 'High administrative overhead and scheduling overlaps reduced operational efficiency and customer satisfaction.',
-
       solution: 'Engineered a tailored Laravel web system featuring smart scheduling, automated notifications, and unified client records.',
       result: ['Automated Smart Scheduling', 'Unified Client Profiles', 'Sub-second Page Loads'],
     },
