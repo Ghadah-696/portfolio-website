@@ -164,91 +164,122 @@ export function Services() {
             dir="ltr"
           >
             <div className="flex items-center gap-2">
-              <ShieldCheck className="w-4 h-4 text-emerald-500 shrink-0" />
-Use code with caution.
-Payment Succeeded & Verified
+                           <ShieldCheck className="w-4 h-4 text-emerald-500 shrink-0" />
+              <div className="text-left">
+                <div className="text-xs font-bold text-emerald-600 dark:text-emerald-400">
+                  Payment Succeeded & Verified
+                </div>
+                <div className="text-[10px] text-muted-foreground font-mono">
+                  webhook: invoice.paid • 200 OK
+                </div>
+              </div>
+            </div>
+            <span className="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse" />
+          </div>
+        </div>
+      ),
+    },
+    {
+      id: '5',
+      visual: (
+        <div className="relative h-48 w-full overflow-hidden rounded-2xl bg-gradient-to-br from-sky-500/15 via-background to-emerald-500/15 border border-border/80 p-4 flex flex-col justify-between select-none">
+          <div className="flex items-center justify-between" dir="ltr">
+            <span className="inline-flex items-center gap-1.5 text-xs font-bold text-foreground bg-card/90 border border-border px-2.5 py-1 rounded-lg">
+              <Gauge className="w-3.5 h-3.5 text-primary" />
+              <span>Performance Audit</span>
+            </span>
+            <span className="text-[11px] font-mono font-bold text-emerald-500">
+              0.4s Load Time
+            </span>
+          </div>
+          <div className="grid grid-cols-2 gap-3 my-auto pt-2" dir="ltr">
+            <div className="bg-card/80 border border-rose-500/30 rounded-xl p-3 text-center opacity-75 transition-opacity group-hover:opacity-50">
+              <div className="text-[10px] font-bold uppercase text-rose-500 mb-1">Before</div>
+              <div className="text-2xl font-black text-rose-500">48</div>
+              <div className="text-[10px] text-muted-foreground mt-0.5">Slow Queries (3.8s)</div>
+            </div>
+            <div className="bg-card border-2 border-emerald-500/60 rounded-xl p-3 text-center shadow-lg shadow-emerald-500/10 transition-transform duration-500 group-hover:scale-105">
+              <div className="text-[10px] font-bold uppercase text-emerald-500 mb-1 flex items-center justify-center gap-1">
+                <Zap className="w-3 h-3" /> After
+              </div>
+              <div className="text-2xl font-black text-emerald-500">98</div>
+              <div className="text-[10px] text-foreground font-semibold mt-0.5">Optimized (0.4s)</div>
+            </div>
+          </div>
+        </div>
+      ),
+    },
+  ]
 
+  return (
+    <section id="services" className="py-20 lg:py-28">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="max-w-3xl mx-auto text-center space-y-4 mb-14">
+          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-primary/10 border border-primary/25 text-primary text-sm font-bold">
+            <Sparkles className="w-4 h-4" />
+            <span>{t('services.badge')}</span>
+          </div>
+          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-foreground tracking-tight">
+            {t('services.title')}
+          </h2>
+          <p className="text-base sm:text-lg text-muted-foreground leading-relaxed">
+            {t('services.subtitle')}
+          </p>
+        </div>
 
-webhook: invoice.paid • 200 OK
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-6 gap-7">
+          {servicesList.map((service, index) => (
+            <div
+              key={service.id}
+              className={cn(
+                'group relative rounded-3xl bg-card border border-border/90 p-6 sm:p-7 shadow-sm hover:shadow-xl hover:shadow-primary/5 hover:border-primary/50 transition-all duration-300 flex flex-col justify-between gap-6',
+                index < 2 ? 'lg:col-span-3' : 'lg:col-span-2'
+              )}
+            >
+              <div>
+                {service.visual}
 
+                <div className="flex items-center justify-between gap-2 mt-5 mb-3">
+                  <span className="text-xs font-bold text-primary bg-primary/10 border border-primary/20 px-3 py-1 rounded-full">
+                    {t(`services.${service.id}.badge`)}
+                  </span>
+                  <span className="text-xs font-semibold text-muted-foreground">
+                    {t('services.est')} {t(`services.${service.id}.duration`)}
+                  </span>
+                </div>
 
+                <div className={cn('space-y-2.5', isRTL ? 'text-right' : 'text-left')}>
+                  <h3 className="text-xl font-extrabold text-foreground group-hover:text-primary transition-colors">
+                    {t(`services.${service.id}.title`)}
+                  </h3>
+                  <p className="text-sm text-muted-foreground leading-relaxed">
+                    {t(`services.${service.id}.description`)}
+                  </p>
+                </div>
 
+                <ul className="space-y-2 mt-5 pt-4 border-t border-border/60">
+                  {[1, 2, 3].map((itemIdx) => (
+                    <li key={itemIdx} className="flex items-center gap-2 text-sm font-medium text-foreground/90">
+                      <CheckCircle2 className="w-4 h-4 text-primary shrink-0" />
+                      <span>{t(`services.${service.id}.item${itemIdx}`)}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
 
-
-),
-},
-{
-id: '5',
-visual: (
-
-
-
-
-Performance Audit
-
-
- 0.4s Load Time
-
-Before
-48
-Slow Queries (3.8s)
-After
-98
-Optimized (0.4s)
-
-
-
-),
-},
-]
-return (
-{/* رأس القسم */}
-
-
-
-{t('services.badge')}
-
-
-{t('services.title')}
-{t('services.subtitle')}
-{/* شبكة البطاقات: 2 عريضة في الصف الأول و 3 في الصف الثاني /}
-
-{servicesList.map((service, index) => (
-<div
-key={service.id}
-className={cn(
-'group relative rounded-3xl bg-card border border-border/90 p-6 sm:p-7 shadow-sm hover:shadow-xl hover:shadow-primary/5 hover:border-primary/50 transition-all duration-300 flex flex-col justify-between gap-6',
-index < 2 ? 'lg:col-span-3' : 'lg:col-span-2'
-)}
->
-
-{/ الواجهة التفاعلية المتحركة */}
-{service.visual}
-{/* الشارة والمدة التقديرية */}
-
-
-{t(services.${service.id}.badge)}
-
-
-{t('services.est')} {t(services.${service.id}.duration)}
-
-{/* العنوان والوصف */}
-<div className={cn('space-y-2.5', isRTL ? 'text-right' : 'text-left')}>
-
-{t(services.${service.id}.title)}
-{t(services.${service.id}.description)}
-{/* المميزات */}
-{.map((itemIdx) => ())}
-{/* زر طلب الخدمة */}
-
-
-{t('services.cta')}
-{isRTL ?  : }
-
-
-
-))}
-
-
-)
+              <Button
+                asChild
+                className="w-full h-11 rounded-xl font-bold text-sm bg-primary text-white hover:bg-primary/90 shadow-sm transition-all"
+              >
+                <a href="#contact" className="flex items-center justify-center gap-2 text-white">
+                  <span>{t('services.cta')}</span>
+                  {isRTL ? <ArrowUpLeft className="w-4 h-4" /> : <ArrowUpRight className="w-4 h-4" />}
+                </a>
+              </Button>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  )
 }
