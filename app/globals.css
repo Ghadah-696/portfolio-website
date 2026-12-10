@@ -159,17 +159,6 @@
     color: oklch(0.95 0 0);
   }
 }
-/* خلفية المسارات المدارية وحزمة الضوء (فائقة السرعة ومبتكرة) */
-/* @keyframes pulse-orbit {
-  0%, 100% {
-    opacity: 0.45;
-    transform: scale(1);
-  }
-  50% {
-    opacity: 0.85;
-    transform: scale(1.02);
-  }
-} */
 
 /* خلفية هندسية احترافية لقسم الـ Hero بأداء فائق السرعة */
 .hero-architectural-bg {
