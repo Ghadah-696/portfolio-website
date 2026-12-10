@@ -10,9 +10,7 @@ export function Hero() {
   const { language, isRTL } = useLanguage()
 
   return (
-    // <section className="relative pt-32 pb-16 lg:pt-36 lg:pb-24 overflow-hidden">
-      {/* خلفية شبكية خفيفة جداً لا تؤثر على الأداء وتعطي طابعاً هندسياً احترافياً */}
-      // <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-primary/10 via-background to-background pointer-events-none" />
+   
 
      <section className="relative pt-32 pb-16 lg:pt-36 lg:pb-24 overflow-hidden">
       {/* الطبقة 1: الشبكة الهندسية المتلاشية */}
