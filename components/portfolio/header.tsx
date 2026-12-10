@@ -12,6 +12,7 @@ const navItems = [
   { key: 'nav.projects', href: '#projects' },
   { key: 'nav.testimonials', href: '#testimonials' },
   { key: 'nav.about', href: '#about' },
+   { key: 'nav.contact', href: '#contact' },
 ]
 
 export function Header() {
