@@ -141,3 +141,18 @@
 .preserve-3d {
   transform-style: preserve-3d;
 }
+/* خلفية هندسية احترافية لقسم الـ Hero بأداء فائق السرعة */
+.hero-architectural-bg {
+  background-size: 48px 48px;
+  background-image: 
+    linear-gradient(to right, oklch(0.55 0.14 185 / 0.08) 1px, transparent 1px),
+    linear-gradient(to bottom, oklch(0.55 0.14 185 / 0.08) 1px, transparent 1px);
+  mask-image: radial-gradient(ellipse 80% 70% at 50% 25%, #000 40%, transparent 100%);
+  -webkit-mask-image: radial-gradient(ellipse 80% 70% at 50% 25%, #000 40%, transparent 100%);
+}
+
+.dark .hero-architectural-bg {
+  background-image: 
+    linear-gradient(to right, oklch(0.74 0.14 182 / 0.09) 1px, transparent 1px),
+    linear-gradient(to bottom, oklch(0.74 0.14 182 / 0.09) 1px, transparent 1px);
+}
