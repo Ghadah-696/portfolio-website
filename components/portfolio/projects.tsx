@@ -195,132 +195,194 @@ export function Projects() {
                               />
                             </div>
                           </div>
+  {/* الهاتف الذكي */}
+                          <div className="absolute right-2 sm:right-5 bottom-1 w-[19%] sm:w-[17%] rounded-2xl border-[3px] border-slate-800 bg-slate-900 shadow-2xl overflow-hidden transition-transform duration-500 group-hover:translate-x-1 group-hover:-translate-y-1.5">
+                            <div className="h-2.5 bg-slate-900 flex justify-center items-center">
+                              <span className="w-6 h-1 rounded-full bg-slate-700" />
+                            </div>
+                            <div className="relative aspect-[9/18] w-full bg-slate-950">
+                              <Image
+                                src={project.images.mobile || project.images.desktop}
+                                alt={`${content.title} Mobile`}
+                                fill
+                                className="object-cover object-top"
+                              />
+                            </div>
+                          </div>
+                        </div>
+                      ) : (
+                        /* موك أب سطح المكتب فقط */
+                        <div className="relative py-2 flex flex-col items-center justify-center" dir="ltr">
+                          <div className="w-full max-w-[520px] rounded-2xl border-[4px] border-slate-800 bg-slate-900 shadow-2xl overflow-hidden transition-transform duration-500 group-hover:scale-[1.02]">
+                            <div className="h-6 bg-slate-800 px-3.5 flex items-center justify-between">
+                              <div className="flex items-center gap-1.5">
+                                <span className="w-2.5 h-2.5 rounded-full bg-rose-500/80" />
+                                <span className="w-2.5 h-2.5 rounded-full bg-amber-500/80" />
+                                <span className="w-2.5 h-2.5 rounded-full bg-emerald-500/80" />
+                              </div>
+                              <span className="text-[10px] font-mono text-slate-400">https://system.app</span>
+                              <span className="w-8" />
+                            </div>
+                            <div className="relative aspect-[16/10] w-full bg-slate-950">
+                              <Image
+                                src={project.images.desktop}
+                                alt={content.title}
+                                fill
+                                className="object-cover object-top"
+                              />
+                            </div>
+                          </div>
+                          <div className="w-20 h-4 bg-gradient-to-b from-slate-700 to-slate-800 rounded-b-sm" />
+                          <div className="w-36 h-1.5 bg-slate-700 rounded-full shadow-md" />
+                        </div>
+                      )}
+                    </div>
+                  </div>
+                </div>
+              </div>
+            )
+          })}
+        </div>
+      </div>
 
-                          {/* الهاتف الذكي */}
-) : (
-/* موك أب سطح المكتب فقط */
+      {/* نافذة دراسة الحالة المنبثقة */}
+      {selectedProject && (
+        <div
+          className="fixed inset-0 z-50 bg-black/80 backdrop-blur-md flex items-center justify-center p-3 sm:p-6 overflow-y-auto"
+          onClick={() => setSelectedProject(null)}
+        >
+          <div
+            className="relative w-full max-w-4xl bg-card border border-border rounded-3xl shadow-2xl overflow-hidden my-auto max-h-[92vh] flex flex-col"
+            onClick={(e) => e.stopPropagation()}
+          >
+            {/* رأس النافذة */}
+            <div className="flex items-center justify-between px-6 py-4 border-b border-border bg-card/95 backdrop-blur">
+              <span className="text-sm font-bold text-primary">
+                {isAr ? selectedProject.ar.category : selectedProject.en.category}
+              </span>
+              <button
+                onClick={() => setSelectedProject(null)}
+                aria-label="Close modal"
+                className="p-2 rounded-xl bg-secondary hover:bg-destructive hover:text-white text-foreground transition-colors cursor-pointer"
+              >
+                <X className="w-5 h-5" />
+              </button>
+            </div>
 
+            {/* محتوى دراسة الحالة المتسلسل */}
+            <div className="p-6 sm:p-8 overflow-y-auto space-y-6">
+              <div className={cn('space-y-2', isRTL ? 'text-right' : 'text-left')}>
+                <h3 className="text-2xl sm:text-3xl font-extrabold text-foreground">
+                  {isAr ? selectedProject.ar.title : selectedProject.en.title}
+                </h3>
+                <p className="text-sm sm:text-base text-muted-foreground">
+                  {isAr ? selectedProject.ar.shortDesc : selectedProject.en.shortDesc}
+                </p>
+              </div>
 
+              {/* 1. التحدي والمشكلة */}
+              <div className={cn('p-5 rounded-2xl bg-rose-500/5 border border-rose-500/20 space-y-2', isRTL ? 'text-right' : 'text-left')}>
+                <div className="flex items-center gap-2 text-rose-500 font-extrabold text-sm uppercase">
+                  <AlertCircle className="w-4 h-4" />
+                  <span>{isAr ? '1. التحدي والمشكلة' : '1. The Challenge'}</span>
+                </div>
+                <p className="text-sm sm:text-base text-muted-foreground leading-relaxed">
+                  {isAr ? selectedProject.ar.problem : selectedProject.en.problem}
+                </p>
+              </div>
 
+              {/* 2. الحل الهندسي + الصور التوضيحية */}
+              <div className={cn('p-5 rounded-2xl bg-primary/5 border border-primary/20 space-y-4', isRTL ? 'text-right' : 'text-left')}>
+                <div className="flex items-center gap-2 text-primary font-extrabold text-sm uppercase">
+                  <Wrench className="w-4 h-4" />
+                  <span>{isAr ? '2. الحل الهندسي والتنفيذ' : '2. The Engineering Solution'}</span>
+                </div>
+                <p className="text-sm sm:text-base text-muted-foreground leading-relaxed">
+                  {isAr ? selectedProject.ar.solution : selectedProject.en.solution}
+                </p>
 
+                <div className="space-y-4 pt-2">
+                  {selectedProject.caseStudySteps.map((step, i) =>
+                    step.image ? (
+                      <div key={i} className="rounded-2xl overflow-hidden border border-border bg-background">
+                        <div
+                          onClick={() => setZoomedImage(step.image!)}
+                          className="relative aspect-[16/9] w-full cursor-zoom-in group/img bg-slate-950"
+                        >
+                          <Image
+                            src={step.image}
+                            alt={isAr ? step.captionAr : step.captionEn}
+                            fill
+                            className="object-contain"
+                          />
+                          <div className="absolute bottom-3 right-3 px-3 py-1 rounded-full bg-black/70 text-white text-xs opacity-0 group-hover/img:opacity-100 transition-opacity">
+                            {isAr ? 'انقر للتكبير' : 'Click to enlarge'}
+                          </div>
+                        </div>
+                        <div className="px-4 py-2.5 text-xs sm:text-sm font-medium text-muted-foreground border-t border-border/60">
+                          {isAr ? step.captionAr : step.captionEn}
+                        </div>
+                      </div>
+                    ) : null
+                  )}
+                </div>
+              </div>
 
+              {/* 3. النتائج والأثر التجاري */}
+              <div className={cn('p-5 rounded-2xl bg-emerald-500/5 border border-emerald-500/20 space-y-3', isRTL ? 'text-right' : 'text-left')}>
+                <div className="flex items-center gap-2 text-emerald-600 dark:text-emerald-400 font-extrabold text-sm uppercase">
+                  <TrendingUp className="w-4 h-4" />
+                  <span>{isAr ? '3. النتائج والأثر التجاري' : '3. Measurable Business Impact'}</span>
+                </div>
+                <div className="grid sm:grid-cols-3 gap-3">
+                  {(isAr ? selectedProject.ar.result : selectedProject.en.result).map((res, idx) => (
+                    <div key={idx} className="flex items-center gap-2 bg-card p-3 rounded-xl border border-border/60">
+                      <CheckCircle2 className="w-4 h-4 text-emerald-500 shrink-0" />
+                      <span className="text-xs sm:text-sm font-bold text-foreground">{res}</span>
+                    </div>
+                  ))}
+                </div>
+              </div>
 
+              {/* التقنيات وزر الطلب */}
+              <div className="flex flex-wrap items-center justify-between gap-4 pt-4 border-t border-border">
+                <div className="flex flex-wrap gap-2">
+                  {selectedProject.tech.map((tItem) => (
+                    <Badge key={tItem} variant="secondary" className="text-xs font-bold px-3 py-1">
+                      {tItem}
+                    </Badge>
+                  ))}
+                </div>
 
+                <Button
+                  asChild
+                  className="h-11 px-6 rounded-xl font-bold bg-primary text-white hover:bg-primary/90"
+                >
+                  <a
+                    href="#contact"
+                    onClick={() => setSelectedProject(null)}
+                    className="flex items-center gap-2 text-white"
+                  >
+                    <span>{isAr ? 'اطلب نظاماً مشابهاً لمشروعك' : 'Build Something Similar'}</span>
+                    {isRTL ? <ArrowUpLeft className="w-4 h-4" /> : <ArrowUpRight className="w-4 h-4" />}
+                  </a>
+                </Button>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
 
-system.app
-
-{/* قاعدة شاشة سطح المكتب */}
-
-
-
-)}
-
-
-
-
-)
-})}
-
-{/* نافذة دراسة الحالة المنبثقة (Case Study Story Modal) /}
-{selectedProject && (
-<div
-className="fixed inset-0 z-50 bg-black/80 backdrop-blur-md flex items-center justify-center p-3 sm:p-6 overflow-y-auto"
-onClick={() => setSelectedProject(null)}
->
-<div
-className="relative w-full max-w-4xl bg-card border border-border rounded-3xl shadow-2xl overflow-hidden my-auto max-h-[92vh] flex flex-col"
-onClick={(e) => e.stopPropagation()}
->
-{/ رأس النافذة */}
-
-
-{isAr ? selectedProject.ar.category : selectedProject.en.category}
-
-<button
-onClick={() => setSelectedProject(null)}
-aria-label="Close modal"
-className="p-2 rounded-xl bg-secondary hover:bg-destructive hover:text-white text-foreground transition-colors cursor-pointer"
->
-
-
-{/* محتوى دراسة الحالة المتسلسل */}
-
-<div className={cn('space-y-3', isRTL ? 'text-right' : 'text-left')}>
-
-{isAr ? selectedProject.ar.title : selectedProject.en.title}
-{isAr ? selectedProject.ar.shortDesc : selectedProject.en.shortDesc}
-{/* 1. التحدي والمشكلة */}
-<div className={cn('p-5 rounded-2xl bg-rose-500/5 border border-rose-500/20 space-y-2', isRTL ? 'text-right' : 'text-left')}>
-
-
-{isAr ? '1. التحدي والمشكلة' : '1. The Challenge'}
-{isAr ? selectedProject.ar.problem : selectedProject.en.problem}
-{/* 2. الحل الهندسي + الصور التوضيحية */}
-<div className={cn('p-5 rounded-2xl bg-primary/5 border border-primary/20 space-y-4', isRTL ? 'text-right' : 'text-left')}>
-
-
-{isAr ? '2. الحل الهندسي والتنفيذ' : '2. The Engineering Solution'}
-{isAr ? selectedProject.ar.solution : selectedProject.en.solution}
-{/* الصور المرتبطة بدراسة الحالة */}
-
-{selectedProject.caseStudySteps.map((step, i) =>
-step.image ? (
-
-<div
-onClick={() => setZoomedImage(step.image!)}
-className="relative aspect-[16/9] w-full cursor-zoom-in group/img"
->
-{isAr ? 'انقر للتكبير' : 'Click to enlarge'}
-
-{isAr ? step.captionAr : step.captionEn}
-) : null
-)}
-
-{/* 3. النتائج والأثر التجاري */}
-<div className={cn('p-5 rounded-2xl bg-emerald-500/5 border border-emerald-500/20 space-y-3', isRTL ? 'text-right' : 'text-left')}>
-
-
-{isAr ? '3. النتائج والأثر التجاري' : '3. Measurable Business Impact'}
-
-
-{(isAr ? selectedProject.ar.result : selectedProject.en.result).map((res, idx) => (
-
-
-{res}
-
-))}
-
-{/* التقنيات وزر الطلب */}
-
-
-{selectedProject.tech.map((tItem) => (
-
-{tItem}
-
-))}
-<a
-href="#contact"
-onClick={() => setSelectedProject(null)}
-className="flex items-center gap-2 text-white"
->
-{isAr ? 'اطلب نظاماً مشابهاً لمشروعك' : 'Build Something Similar'}
-{isRTL ?  : }
-
-
-
-
-
-
-)}
-{/* نافذة تكبير الصورة */}
-{zoomedImage && (
-<div
-className="fixed inset-0 z-[60] bg-black/90 flex items-center justify-center p-4"
+      {/* نافذة تكبير الصورة */}
+      {zoomedImage && (
+        <div
+          className="fixed inset-0 z-[60] bg-black/90 flex items-center justify-center p-4"
+Use code with caution.
 onClick={() => setZoomedImage(null)}
 >
 <button
 onClick={() => setZoomedImage(null)}
-className="absolute top-3 right-3 p-2 rounded-full bg-white/10 text-white hover:bg-white/20"
+className="absolute top-3 right-3 p-2 rounded-full bg-white/10 text-white hover:bg-white/20 cursor-pointer"
 >
 
 
@@ -329,3 +391,6 @@ className="absolute top-3 right-3 p-2 rounded-full bg-white/10 text-white hover:
 )}
 )
 }
+
+
+
