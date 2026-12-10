@@ -12,15 +12,47 @@ export function Hero() {
   return (
    
 
-     <section className="relative pt-32 pb-16 lg:pt-36 lg:pb-24 overflow-hidden">
-      {/* الطبقة 1: الشبكة الهندسية المتلاشية */}
-      <div className="absolute inset-0 hero-architectural-bg pointer-events-none" />
+        <section className="relative pt-32 pb-16 lg:pt-36 lg:pb-24 overflow-hidden">
+      {/* 1. حزمة ضوء علوية (Spotlight Beam) تبرز الـ Navbar الزجاجي */}
+      <div 
+        className="absolute -top-32 left-1/2 -translate-x-1/2 w-[1000px] h-[520px] pointer-events-none opacity-80 dark:opacity-100"
+        style={{
+          background: 'conic-gradient(from 180deg at 50% 0%, transparent 135deg, oklch(0.65 0.15 182 / 0.16) 170deg, oklch(0.75 0.16 50 / 0.12) 180deg, oklch(0.65 0.15 182 / 0.16) 190deg, transparent 225deg)',
+          filter: 'blur(40px)',
+        }}
+      />
 
-      {/* الطبقة 2: هالة إضاءة علوية تبرز الـ Navbar الزجاجي */}
-      <div className="absolute -top-24 left-1/2 -translate-x-1/2 w-[650px] sm:w-[900px] h-[380px] bg-primary/15 dark:bg-primary/20 blur-[120px] rounded-full pointer-events-none" />
+      {/* 2. المسارات المدارية الهندسية المتمركزة حول العنوان (SVG خفيف جداً) */}
+      <div className="absolute top-12 left-1/2 -translate-x-1/2 w-[1100px] h-[750px] pointer-events-none select-none overflow-hidden [mask-image:radial-gradient(ellipse_at_center,black_30%,transparent_75%)]">
+        <svg
+          className="w-full h-full animate-orbit-slow"
+          viewBox="0 0 1100 750"
+          fill="none"
+          xmlns="http://w3.org"
+        >
+          {/* المدار الخارجي */}
+          <circle cx="550" cy="280" r="460" className="stroke-primary/15 dark:stroke-primary/20" strokeWidth="1" strokeDasharray="6 6" />
+          {/* المدار الأوسط */}
+          <circle cx="550" cy="280" r="340" className="stroke-primary/20 dark:stroke-primary/25" strokeWidth="1.2" />
+          {/* المدار الداخلي */}
+          <circle cx="550" cy="280" r="210" className="stroke-accent/20 dark:stroke-accent/25" strokeWidth="1" strokeDasharray="3 8" />
+          
+          {/* خط أفقي هندسي يربط المدارات */}
+          <line x1="60" y1="280" x2="1040" y2="280" className="stroke-border/50" strokeWidth="1" />
+          
+          {/* نقاط ضوئية على تقاطع المدارات */}
+          <circle cx="210" cy="280" r="4" className="fill-primary animate-particle" />
+          <circle cx="890" cy="280" r="4" className="fill-accent animate-particle" style={{ animationDelay: '1.5s' }} />
+          <circle cx="550" cy="70" r="3.5" className="fill-primary/80 animate-particle" style={{ animationDelay: '2.5s' }} />
+        </svg>
+      </div>
 
-      {/* الطبقة 3: لمسة إضاءة جانبية دافئة لخلق عمق لوني */}
-      <div className="absolute top-40 -right-24 w-[350px] h-[350px] bg-accent/10 blur-[110px] rounded-full pointer-events-none" />
+      {/* 3. توهج مركزي ناعم خلف العنوان */}
+      <div className="absolute top-24 left-1/2 -translate-x-1/2 w-[500px] h-[260px] bg-primary/12 blur-[100px] rounded-full pointer-events-none" />
+
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        {/* باقي الكود يبقى كما هو دون تغيير */}
+
 
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         {/* النص المركزي التسويقي */}
