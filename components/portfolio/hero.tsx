@@ -12,21 +12,15 @@ export function Hero() {
   return (
    
 
-           <section className="relative pt-32 pb-16 lg:pt-36 lg:pb-24 overflow-hidden">
-      {/* خلفية Aurora Mesh فاخرة وناعمة */}
-      <div className="absolute inset-0 overflow-hidden pointer-events-none select-none">
-        {/* بقعة ضوئية أساسية بلون الهوية (Teal) */}
-        <div className="absolute -top-40 left-1/2 -translate-x-1/2 w-[900px] h-[480px] rounded-full bg-gradient-to-r from-primary/20 via-emerald-500/15 to-cyan-500/20 blur-[120px] opacity-90 dark:opacity-100" />
-        
-        {/* لمسة إضاءة دافئة (Amber/Gold) على اليمين لإبراز الزجاج */}
-        <div className="absolute top-10 right-[10%] w-[380px] h-[380px] rounded-full bg-accent/15 blur-[110px]" />
-        
-        {/* لمسة إضاءة باردة (Indigo/Blue) على اليسار لخلق توازن فني */}
-        <div className="absolute top-20 left-[10%] w-[380px] h-[380px] rounded-full bg-sky-500/12 blur-[110px]" />
+     <section className="relative pt-32 pb-16 lg:pt-36 lg:pb-24 overflow-hidden">
+      {/* الطبقة 1: الشبكة الهندسية المتلاشية */}
+      <div className="absolute inset-0 hero-architectural-bg pointer-events-none" />
 
-        {/* تدرج سفلي يدمج الخلفية بنعومة مع باقي الصفحة */}
-        <div className="absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-background to-transparent" />
-      </div>
+      {/* الطبقة 2: هالة إضاءة علوية تبرز الـ Navbar الزجاجي */}
+      <div className="absolute -top-24 left-1/2 -translate-x-1/2 w-[650px] sm:w-[900px] h-[380px] bg-primary/15 dark:bg-primary/20 blur-[120px] rounded-full pointer-events-none" />
+
+      {/* الطبقة 3: لمسة إضاءة جانبية دافئة لخلق عمق لوني */}
+      <div className="absolute top-40 -right-24 w-[350px] h-[350px] bg-accent/10 blur-[110px] rounded-full pointer-events-none" />
 
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         {/* النص المركزي التسويقي */}
