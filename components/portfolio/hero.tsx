@@ -51,10 +51,6 @@ export function Hero() {
       <div className="absolute top-24 left-1/2 -translate-x-1/2 w-[500px] h-[260px] bg-primary/12 blur-[100px] rounded-full pointer-events-none" />
 
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        {/* باقي الكود يبقى كما هو دون تغيير */}
-
-
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         {/* النص المركزي التسويقي */}
 
         <div className="max-w-3xl mx-auto text-center space-y-6">
