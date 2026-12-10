@@ -195,7 +195,7 @@ export function Projects() {
                               />
                             </div>
                           </div>
-  {/* الهاتف الذكي */}
+                          {/* الهاتف الذكي */}
                           <div className="absolute right-2 sm:right-5 bottom-1 w-[19%] sm:w-[17%] rounded-2xl border-[3px] border-slate-800 bg-slate-900 shadow-2xl overflow-hidden transition-transform duration-500 group-hover:translate-x-1 group-hover:-translate-y-1.5">
                             <div className="h-2.5 bg-slate-900 flex justify-center items-center">
                               <span className="w-6 h-1 rounded-full bg-slate-700" />
@@ -377,7 +377,6 @@ export function Projects() {
       {zoomedImage && (
         <div
           className="fixed inset-0 z-[60] bg-black/90 flex items-center justify-center p-4"
-Use code with caution.
 onClick={() => setZoomedImage(null)}
 >
 <button
@@ -391,6 +390,4 @@ className="absolute top-3 right-3 p-2 rounded-full bg-white/10 text-white hover:
 )}
 )
 }
-
-
 
