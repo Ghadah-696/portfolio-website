@@ -160,7 +160,7 @@
   }
 }
 /* خلفية المسارات المدارية وحزمة الضوء (فائقة السرعة ومبتكرة) */
-@keyframes pulse-orbit {
+/* @keyframes pulse-orbit {
   0%, 100% {
     opacity: 0.45;
     transform: scale(1);
@@ -169,7 +169,7 @@
     opacity: 0.85;
     transform: scale(1.02);
   }
-}
+} */
 
 @keyframes float-particle {
   0%, 100% {
