@@ -13,11 +13,18 @@ export interface ProjectItem {
     mobile?: string
   }
   // صور إضافية تظهر داخل معرض دراسة الحالة (Pop-up)
-  gallery: {
-    src: string
+  // gallery: {
+  //   src: string
+  //   captionEn: string
+  //   captionAr: string
+  // }[]
+    caseStudySteps: {
+    stepType: 'problem' | 'solution' | 'result'
+    image?: string
     captionEn: string
     captionAr: string
   }[]
+
   // النصوص باللغتين لسهولة التعديل في مكان واحد
   en: {
     category: string
