@@ -12,7 +12,6 @@ const navItems = [
   { key: 'nav.projects', href: '#projects' },
   { key: 'nav.testimonials', href: '#testimonials' },
   { key: 'nav.about', href: '#about' },
-   { key: 'nav.contact', href: '#contact' },
 ]
 
 export function Header() {
@@ -40,66 +39,65 @@ export function Header() {
   }
 
   return (
-    <header className="fixed top-4 left-0 right-0 z-50 px-4 sm:px-6 transition-all duration-300">
+    <header className="fixed top-4 left-0 right-0 z-50 px-3 sm:px-6 transition-all duration-300">
       <div
         className={cn(
-          "max-w-6xl mx-auto rounded-2xl border transition-all duration-300",
+          "max-w-6xl mx-auto rounded-2xl border transition-all duration-300 backdrop-blur-2xl backdrop-saturate-150",
           scrolled
-            ? "bg-card/95 backdrop-blur-xl border-border shadow-xl shadow-black/10 dark:shadow-black/40"
-            : "bg-card/85 backdrop-blur-lg border-border/90 shadow-lg shadow-black/5 dark:shadow-black/25"
+            ? "bg-card/55 dark:bg-card/50 border-border/80 shadow-xl shadow-black/10 dark:shadow-black/40 ring-1 ring-black/5 dark:ring-white/10"
+            : "bg-card/40 dark:bg-card/35 border-border/60 shadow-lg shadow-black/5 dark:shadow-black/25 ring-1 ring-black/5 dark:ring-white/10"
         )}
       >
-        <div className="flex items-center justify-between h-[72px] px-5 sm:px-7">
+        <div className="flex items-center justify-between h-[68px] px-4 sm:px-6 gap-2">
           {/* Logo */}
           <a 
             href="#" 
             dir="ltr"
-            className="text-xl sm:text-xl font-bold tracking-tight text-foreground hover:text-primary transition-colors flex items-center gap-1"
+            className="text-lg sm:text-2xl font-bold tracking-tight text-foreground hover:text-primary transition-colors flex items-center gap-1 shrink-0"
           >
             <span className="text-primary font-mono">{'<'}</span>
             <span>Ghada.Dev</span>
             <span className="text-primary font-mono">{'/>'}</span>
           </a>
 
-          {/* Desktop Navigation - تفاعل بارز عند التمرير */}
-          <nav className="hidden md:flex items-center gap-2">
+          {/* Desktop Navigation */}
+          <nav className="hidden lg:flex items-center gap-1 xl:gap-2">
             {navItems.map((item) => (
               <a
                 key={item.key}
                 href={item.href}
-                className="group relative px-4 py-2 rounded-xl text-base font-semibold text-foreground/85 hover:text-primary hover:bg-primary/10 transition-all duration-200"
+                className="group relative px-3.5 py-2 rounded-xl text-[15px] font-semibold text-foreground/90 hover:text-primary hover:bg-primary/10 transition-all duration-200 whitespace-nowrap"
               >
                 <span className="relative z-10">{t(item.key)}</span>
-                {/* خط سفلي متوهج ينمو من المنتصف عند التمرير */}
                 <span className="absolute bottom-1.5 left-1/2 -translate-x-1/2 w-0 h-[2.5px] rounded-full bg-primary transition-all duration-300 group-hover:w-3/5" />
               </a>
             ))}
           </nav>
 
           {/* Controls Group + CTA */}
-          <div className="flex items-center gap-3">
-            {/* كبسولة منظمة لزر الثيم واللغة */}
-            <div className="flex items-center bg-secondary/90 border border-border rounded-xl p-1 gap-1">
+          <div className="flex items-center gap-2 sm:gap-2.5 shrink-0">
+            {/* كبسولة زر الثيم واللغة */}
+            <div className="flex items-center bg-background/60 backdrop-blur-md border border-border/70 rounded-xl p-1 gap-0.5 sm:gap-1">
               {mounted && (
                 <button
                   onClick={toggleTheme}
                   aria-label="Toggle theme"
                   title={theme === 'dark' ? 'الوضع النهاري' : 'الوضع الليلي'}
-                  className="p-2 rounded-lg text-foreground hover:bg-background hover:text-primary transition-all duration-200 cursor-pointer"
+                  className="p-1.5 sm:p-2 rounded-lg text-foreground hover:bg-card hover:text-primary transition-all duration-200 cursor-pointer"
                 >
                   {theme === 'dark' ? (
-                    <Sun className="w-[18px] h-[18px] text-amber-400" />
+                    <Sun className="w-[17px] h-[17px] text-amber-400" />
                   ) : (
-                    <Moon className="w-[18px] h-[18px] text-slate-700" />
+                    <Moon className="w-[17px] h-[17px] text-slate-700" />
                   )}
                 </button>
               )}
 
-              <div className="w-[1px] h-5 bg-border" />
+              <div className="w-[1px] h-4 bg-border/80" />
 
               <button
                 onClick={toggleLanguage}
-                className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-foreground hover:bg-background hover:text-primary transition-all duration-200 cursor-pointer"
+                className="flex items-center gap-1 px-2 py-1.5 rounded-lg text-foreground hover:bg-card hover:text-primary transition-all duration-200 cursor-pointer"
               >
                 <Globe className="w-4 h-4 text-primary" />
                 <span className="text-xs font-bold tracking-wide">
@@ -108,20 +106,20 @@ export function Header() {
               </button>
             </div>
 
-            {/* Primary CTA Button */}
+            {/* Primary CTA Button - يظهر في الشاشات الكبيرة فقط لمنع خروجه عند التصغير */}
             <Button
               asChild
-              className="hidden sm:inline-flex h-11 rounded-xl font-bold text-[15px] px-5 bg-primary text-white hover:bg-primary/90 hover:-translate-y-0.5 shadow-md shadow-primary/20 hover:shadow-lg hover:shadow-primary/30 transition-all duration-200"
+              className="hidden lg:inline-flex h-10 rounded-xl font-bold text-sm px-4 bg-primary text-white hover:bg-primary/90 hover:-translate-y-0.5 shadow-md shadow-primary/20 transition-all duration-200 shrink-0"
             >
-              <a href="#contact" className="flex items-center gap-2 text-white">
+              <a href="#contact" className="flex items-center gap-1.5 text-white whitespace-nowrap">
                 <span>{language === 'ar' ? 'ابدأ مشروعك' : 'Start a Project'}</span>
                 {isRTL ? <ArrowUpLeft className="w-4 h-4" /> : <ArrowUpRight className="w-4 h-4" />}
               </a>
             </Button>
 
-            {/* Mobile Menu Button */}
+            {/* Mobile & Tablet Menu Button */}
             <button
-              className="md:hidden p-2.5 rounded-xl bg-secondary text-foreground hover:bg-secondary/80 transition-colors"
+              className="lg:hidden p-2 rounded-xl bg-background/60 border border-border/70 text-foreground hover:bg-card transition-colors"
               onClick={() => setIsMenuOpen(!isMenuOpen)}
               aria-label="Toggle menu"
             >
@@ -130,20 +128,20 @@ export function Header() {
           </div>
         </div>
 
-        {/* Mobile Navigation */}
+        {/* Mobile & Tablet Dropdown Navigation */}
         {isMenuOpen && (
-          <nav className="md:hidden px-6 pb-6 pt-3 border-t border-border space-y-1.5 bg-card rounded-b-2xl">
+          <nav className="lg:hidden px-5 pb-5 pt-3 border-t border-border/60 space-y-1.5 bg-card/85 backdrop-blur-2xl rounded-b-2xl">
             {navItems.map((item) => (
               <a
                 key={item.key}
                 href={item.href}
-                className="block px-4 py-3 rounded-xl text-base font-semibold text-foreground/90 hover:text-primary hover:bg-primary/10 transition-all"
+                className="block px-4 py-2.5 rounded-xl text-base font-semibold text-foreground/90 hover:text-primary hover:bg-primary/10 transition-all"
                 onClick={() => setIsMenuOpen(false)}
               >
                 {t(item.key)}
               </a>
             ))}
-            <div className="pt-3">
+            <div className="pt-2">
               <Button
                 asChild
                 className="w-full h-11 rounded-xl font-bold text-base bg-primary text-white hover:bg-primary/90"
