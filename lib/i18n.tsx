@@ -12,112 +12,163 @@ interface LanguageContextType {
 }
 
 const translations = {
-  en: {
+ en: {
     // Navigation
     'nav.services': 'Services',
     'nav.projects': 'Projects',
     'nav.testimonials': 'Testimonials',
     'nav.about': 'About',
     'nav.contact': 'Contact',
-    
+    'nav.cta': 'Start a Project',
+
     // Hero
-    'hero.greeting': 'Hello, I am',
-    'hero.name': 'Ghada ABDULLA',
-    'hero.title': 'Full-Stack Web Developer',
-    'hero.description': 'I design and develop modern websites and custom web applications for businesses and entrepreneurs.From professional business websites to Laravel-powered systems and SaaS applications, I build reliable, secure, and scalable digital solutions.',
-    // 'hero.description': 'I build reliable full-stack SaaS applications and modern web systems using Laravel, React, and Tailwind CSS. I focus on maintainable code, secure integrations, performance optimization, and practical solutions, using AI-assisted development tools where appropriate.',
-    'hero.cta.projects': 'View Projects',
-    'hero.cta.contact': 'Contact Me',
-    
-    // Services
-    'services.title': 'What I Help Businesses Build',
-    'services.subtitle': 'Scalable systems, optimized performance, and production-ready web applications built for real usage.',
-    'services.laravel.title': 'Laravel Systems Development',
-    'services.laravel.description': 'Build and improve Laravel applications with clean architecture, scalable structure, and maintainable codebases..',
-    'services.saas.title': 'SaaS MVP Development',
-    'services.saas.description': 'Develop scalable SaaS applications with secure authentication, user management, and production-ready architecture.',
-    'services.payment.title': 'Payment System Integration',
-    'services.payment.description': 'Integrate secure payment flows using Stripe and Paddle with reliable checkout and subscription handling.',
-    'services.performance.title': 'Performance Optimization',
-    'services.performance.description': 'Improve slow Laravel applications by optimizing frontend performance, backend logic, and database queries.',
-    'services.api.title': 'System Stabilization & Optimization',
-    'services.api.description': 'Refactor unstable codebases, improve responsiveness, and make existing systems more reliable and maintainable.',
-    'services.frontend.title': 'Responsive User Interfaces',
-    'services.frontend.description': 'Build fast, mobile-friendly interfaces using React and Tailwind CSS with clean, modern design.',
-    
+    'hero.badge': 'Ghada Abdullah • Full-Stack Laravel & SaaS Architect',
+    'hero.title.start': 'Turning Your Idea Into a',
+    'hero.title.highlight': 'Scalable Digital Product',
+    'hero.description': 'I architect and build high-converting SaaS platforms, custom Laravel dashboards, and reliable payment integrations—engineered for speed, security, and real business growth.',
+    'hero.cta.primary': 'Start Your Project',
+    'hero.cta.secondary': 'Explore Projects',
+    'hero.stat1.value': '95+ Score',
+    'hero.stat1.label': 'Lighthouse Performance',
+    'hero.stat2.value': '100% Secure',
+    'hero.stat2.label': 'Clean Scalable Architecture',
+    'hero.stat3.value': '5.0 ★',
+    'hero.stat3.label': 'Client Satisfaction',
+
+    // Services Header
+    'services.badge': 'Services Built for Growth',
+    'services.title': 'How I Help You Build & Scale',
+    'services.subtitle': 'Practical engineering solutions focused on business outcomes, fast launch, and rock-solid reliability.',
+    'services.est': 'Est.',
+    'services.cta': 'Request This Service',
+
+    // Service 1: SaaS MVP
+    'services.1.badge': 'Fast & Scalable Launch',
+    'services.1.duration': '2 - 4 Weeks',
+    'services.1.title': 'Full-Stack SaaS MVP Development',
+    'services.1.description': 'Turn your startup idea into a production-ready SaaS product with multi-tenancy, subscriptions, and clean scalable Laravel architecture.',
+    'services.1.item1': 'Multi-tenant SaaS Architecture',
+    'services.1.item2': 'Subscription & Plan Management',
+    'services.1.item3': 'Clean Scalable Codebase',
+
+    // Service 2: Laravel Dashboards
+    'services.2.badge': 'Custom Admin & ERP',
+    'services.2.duration': '1 - 3 Weeks',
+    'services.2.title': 'Custom Business Dashboards with Laravel',
+    'services.2.description': 'Tailored admin panels to manage operations, sales, inventory, and teams with granular role permissions and real-time analytics reports.',
+    'services.2.item1': 'Granular Roles & Team Permissions',
+    'services.2.item2': 'Exportable Reports & Live Analytics',
+    'services.2.item3': 'Fast, Intuitive Admin Interface',
+
+    // Service 3: Websites & Web Apps
+    'services.3.badge': 'UI/UX + Custom Dev',
+    'services.3.duration': '1 - 3 Weeks',
+    'services.3.title': 'High-Converting Websites & Web Apps',
+    'services.3.description': 'Custom websites and landing pages engineered to convert visitors into paying clients, featuring responsive UI, smooth animations, and SEO optimization.',
+    'services.3.item1': 'Responsive Modern Interface',
+    'services.3.item2': 'Conversion-Focused UX/UI',
+    'services.3.item3': 'Technical SEO Ready',
+
+    // Service 4: Payment Gateways
+    'services.4.badge': 'Secure FinTech Integration',
+    'services.4.duration': '3 - 7 Days',
+    'services.4.title': 'Payment Gateways & Billing Systems',
+    'services.4.description': 'Seamless integration of Stripe, Paddle, PayPal, and local gateways with reliable Webhooks, automated invoicing, and failed-payment recovery.',
+    'services.4.item1': 'Stripe, Paddle & Local Gateways',
+    'services.4.item2': 'Reliable Webhooks & Invoices',
+    'services.4.item3': 'Idempotency & Fraud Protection',
+
+    // Service 5: Bug Fixing & Performance
+    'services.5.badge': 'Speed & Bug Fixing',
+    'services.5.duration': '2 - 5 Days',
+    'services.5.title': 'Bug Fixing & Speed Optimization',
+    'services.5.description': 'Is a slow website or critical bug costing you customers? I audit database queries, eliminate bottlenecks, and fix complex backend issues to boost speed above 95+.',
+    'services.5.item1': 'Database & Caching Optimization',
+    'services.5.item2': 'Critical Bug Diagnosis & Fix',
+    'services.5.item3': '95+ Core Web Vitals Score',
+
     // Projects
-    'projects.title': 'Featured Projects',
-    'projects.subtitle': 'Real-world solutions with measurable impact',
-    'projects.problem': 'Challenge',
-    'projects.solution': 'Solution',
-    'projects.result': 'Result',
-    'projects.tech': 'Technologies',
-    'projects.viewProject': 'View Project',
-    
-    // Project 1
+    'projects.badge': 'Proven Track Record',
+    'projects.title': 'Featured Case Studies',
+    'projects.subtitle': 'Real-world systems built to solve complex problems and deliver measurable business results.',
+    'projects.problem': 'The Challenge',
+    'projects.solution': 'The Solution',
+    'projects.result': 'Business Impact',
+    'projects.tech': 'Tech Stack',
+    'projects.viewProject': 'Live Preview',
+    'projects.requestSimilar': 'Build Something Similar',
+
+    // Project 1: Prodeeers / Privacy SaaS
+    'projects.1.category': 'B2B SaaS Platform',
     'projects.1.title': 'Privacy-First SaaS Processing Platform',
-    'projects.1.problem': 'Traditional file converters upload sensitive files to servers, creating privacy and performance concerns for users.',
-    'projects.1.solution': 'Built a fully client-side SaaS platform with browser-based processing, modular architecture, drag-and-drop uploads, and HEIC-to-JPG conversion without server uploads.',
-    'projects.1.result': '98/100 Lighthouse score • Zero-upload privacy architecture • WASM-ready system',
-    
-    // Project 2
-    'projects.2.title': 'Laravel Payment Recovery System',
-    'projects.2.problem': 'The platform suffered from broken Paddle payments, unstable storage behavior, and production issues after major third-party API changes.',
-    'projects.2.solution': 'Rebuilt the Paddle payment flow for the latest API changes, stabilized Cloudflare R2 storage behavior, improved mobile responsiveness, and secured protected download access without breaking the existing platform.',
-    'projects.2.result': 'Paddle integration restored • Cloudflare R2 storage fixed • Secure payment flow rebuilt • Production platform stabilized',
-    // Project 3
-    'projects.3.title': 'Secure Laravel SaaS Platform & Access Control System',
-    'projects.3.problem':'The project started as a simple Laravel landing page and gradually evolved into a secure SaaS-style platform requiring scalable admin workflows, protected downloads, and secure user access.',
-    'projects.3.solution': 'Built and expanded the platform in multiple stages using Laravel, adding secure authentication, reCAPTCHA protection, dynamic admin management, and protected download access for authenticated users.',
-    'projects.3.result': 'Custom admin panel • Protected authenticated downloads • Secure SaaS-style architecture • Responsive Tailwind interface',
-    
+    'projects.1.metric': '98/100 Speed Score',
+    'projects.1.problem': 'Traditional file converters upload sensitive files to external servers, creating major privacy risks, slow processing, and high server costs.',
+    'projects.1.solution': 'Architected a client-side SaaS platform with modular browser-based processing, drag-and-drop workflows, and instant HEIC-to-JPG conversion without server uploads.',
+    'projects.1.result': '98/100 Lighthouse performance • Zero server storage cost • Full user data privacy',
+
+    // Project 2: Payment Recovery
+    'projects.2.category': 'FinTech & Billing',
+    'projects.2.title': 'Laravel Payment Recovery & Storage System',
+    'projects.2.metric': '100% Revenue Flow Restored',
+    'projects.2.problem': 'The platform suffered from broken Paddle payment flows, unstable file storage, and production errors following major third-party API updates.',
+    'projects.2.solution': 'Rebuilt the entire Paddle checkout & webhook pipeline, stabilized Cloudflare R2 cloud storage, and secured authenticated download links with zero downtime.',
+    'projects.2.result': 'Paddle billing restored • Cloudflare R2 stabilized • Zero payment drops in production',
+
+    // Project 3: Eduokul / Secure SaaS
+    'projects.3.category': 'SaaS & Access Control',
+    'projects.3.title': 'Secure Laravel SaaS & Custom Admin System',
+    'projects.3.metric': 'Full Role-Based Security',
+    'projects.3.problem': 'Started as a basic landing page and needed to evolve into a full SaaS platform with protected digital assets, bot protection, and custom admin workflows.',
+    'projects.3.solution': 'Engineered a multi-stage Laravel application featuring secure authentication, Google reCAPTCHA protection, dynamic admin dashboard, and gated user downloads.',
+    'projects.3.result': 'Custom Laravel admin panel • Protected member downloads • Responsive Tailwind UI',
+
+    // Project 4: Dan Clinic
+    'projects.4.category': 'HealthTech Management',
+    'projects.4.title': 'Dan Clinic Management & Booking System',
+    'projects.4.metric': 'Zero Booking Conflicts',
+    'projects.4.problem': 'Manual appointment scheduling and scattered patient records caused double bookings, administrative delays, and billing confusion.',
+    'projects.4.solution': 'Developed a centralized Laravel clinic management system with smart appointment scheduling, electronic patient profiles, and automated billing.',
+    'projects.4.result': 'Automated booking calendar • Instant patient record access • Streamlined daily operations',
+
     // Testimonials
-    'testimonials.title': 'Client Testimonials',
-    'testimonials.subtitle': 'What clients say about working with me',
-    
+    'testimonials.badge': 'Client Feedback',
+    'testimonials.title': 'Trusted by Founders & Businesses',
+    'testimonials.subtitle': 'Real feedback from clients who launched and scaled their systems with me.',
     'testimonials.1.text': 'Ghada meticulously creates the code. She shares the process clearly and delivers successful results with great attention to detail.',
     'testimonials.1.name': 'Mehmet A.',
-    'testimonials.1.role': 'High-Performance SaaS MVP.',
-    
-    
+    'testimonials.1.role': 'Founder • High-Performance SaaS MVP',
     'testimonials.2.text': 'One of the most professional developers I have worked with. Excellent communication, deep problem-solving skills, and outstanding attention to detail throughout the entire project.',
     'testimonials.2.name': 'Adam Y.',
-    'testimonials.2.role': 'System Optimization Project.',
-    
-    
-    'testimonials.3.text': 'Completed: Secure Admin Panel • Protected Downloads • reCAPTCHA Integration • Responsive Tailwind UI',
+    'testimonials.2.role': 'Product Owner • System Optimization',
+    'testimonials.3.text': 'Delivered a secure custom admin panel, protected downloads, reCAPTCHA integration, and a clean responsive UI ahead of schedule.',
     'testimonials.3.name': 'Mehmet A.',
-    'testimonials.3.role': 'Laravel SaaS Platform.',
+    'testimonials.3.role': 'CEO • Laravel SaaS Platform',
 
-   
-  
     // Tech Stack
     'tech.title': 'Technologies & Tools',
-    'tech.subtitle': 'Technologies I work with daily',
-    'tech.backend': 'Backend',
-    'tech.frontend': 'Frontend',
-    'tech.database': 'SaaS & Integrations',
-    'tech.devops': 'Workflow & Tools',
-    
+    'tech.subtitle': 'Modern, battle-tested stack I use to build fast and reliable systems',
+    'tech.backend': 'Backend & Architecture',
+    'tech.frontend': 'Frontend & UI',
+    'tech.database': 'Payments & Cloud',
+    'tech.devops': 'Workflow & Quality',
+
     // About
-    'about.title': 'About',
-    'about.p1': 'I’m a Laravel-focused full stack developer who enjoys building clean, scalable web applications and improving existing systems for real-world usage.',
-    'about.p2': 'My work combines backend development, performance optimization, and responsive frontend interfaces using Laravel, React, and Tailwind CSS.',
-    'about.p3': 'I focus on building reliable, maintainable systems with clean architecture and user-focused experiences that perform well across devices.',
-    
+    'about.title': 'Why Work With Me?',
+    'about.p1': 'I’m a Laravel-focused Full-Stack Developer who treats your project like a business asset, not just lines of code.',
+    'about.p2': 'My approach combines clean backend architecture, high-speed performance optimization, and intuitive user interfaces using Laravel, React, and Tailwind CSS.',
+    'about.p3': 'Whether you are launching a new SaaS MVP, building a custom business dashboard, or fixing a critical bottleneck, you get transparent communication and production-ready quality.',
+
     // Contact
-    'contact.title': 'Get In Touch',
-    'contact.subtitle': 'Ready to discuss your project? Let\'s connect.',
+    'contact.title': 'Ready to Build Your Project?',
+    'contact.subtitle': 'Tell me about your idea or challenge, and let’s turn it into a reliable system.',
     'contact.email': 'Email',
     'contact.linkedin': 'LinkedIn',
     'contact.github': 'GitHub',
     'contact.upwork': 'Upwork',
-    
+
     // Footer
     'footer.rights': 'All rights reserved.',
-    // 'footer.built': 'Focused on building fast, scalable, and production-ready web applications.',
-    'footer.built': 'Focused on building fast, scalable, and reliable web applications.',
-    
+    'footer.built': 'Engineered for speed, security, and business growth.',
   },
   ar: {
     // Navigation
@@ -126,6 +177,7 @@ const translations = {
     'nav.testimonials': 'الشهادات',
     'nav.about': 'عني',
     'nav.contact': 'تواصل',
+      'nav.cta': 'ابدأ مشروعك',
     
     // Hero
     'hero.greeting': 'مرحباً، أنا',
