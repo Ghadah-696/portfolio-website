@@ -14,9 +14,7 @@ export function Hero() {
       {/* خلفية شبكية خفيفة جداً لا تؤثر على الأداء وتعطي طابعاً هندسياً احترافياً */}
       // <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-primary/10 via-background to-background pointer-events-none" />
 
-      // <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        {/* النص المركزي التسويقي */}
-      <section className="relative pt-32 pb-16 lg:pt-36 lg:pb-24 overflow-hidden">
+     <section className="relative pt-32 pb-16 lg:pt-36 lg:pb-24 overflow-hidden">
       {/* الطبقة 1: الشبكة الهندسية المتلاشية */}
       <div className="absolute inset-0 hero-architectural-bg pointer-events-none" />
 
@@ -25,6 +23,9 @@ export function Hero() {
 
       {/* الطبقة 3: لمسة إضاءة جانبية دافئة لخلق عمق لوني */}
       <div className="absolute top-40 -right-24 w-[350px] h-[350px] bg-accent/10 blur-[110px] rounded-full pointer-events-none" />
+
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        {/* النص المركزي التسويقي */}
 
         <div className="max-w-3xl mx-auto text-center space-y-6">
           {/* شارة الحالة والتخصص */}
