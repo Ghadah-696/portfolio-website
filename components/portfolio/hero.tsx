@@ -10,12 +10,22 @@ export function Hero() {
   const { language, isRTL } = useLanguage()
 
   return (
-    <section className="relative pt-32 pb-16 lg:pt-36 lg:pb-24 overflow-hidden">
+    // <section className="relative pt-32 pb-16 lg:pt-36 lg:pb-24 overflow-hidden">
       {/* خلفية شبكية خفيفة جداً لا تؤثر على الأداء وتعطي طابعاً هندسياً احترافياً */}
-      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-primary/10 via-background to-background pointer-events-none" />
+      // <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-primary/10 via-background to-background pointer-events-none" />
 
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      // <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         {/* النص المركزي التسويقي */}
+      <section className="relative pt-32 pb-16 lg:pt-36 lg:pb-24 overflow-hidden">
+      {/* الطبقة 1: الشبكة الهندسية المتلاشية */}
+      <div className="absolute inset-0 hero-architectural-bg pointer-events-none" />
+
+      {/* الطبقة 2: هالة إضاءة علوية تبرز الـ Navbar الزجاجي */}
+      <div className="absolute -top-24 left-1/2 -translate-x-1/2 w-[650px] sm:w-[900px] h-[380px] bg-primary/15 dark:bg-primary/20 blur-[120px] rounded-full pointer-events-none" />
+
+      {/* الطبقة 3: لمسة إضاءة جانبية دافئة لخلق عمق لوني */}
+      <div className="absolute top-40 -right-24 w-[350px] h-[350px] bg-accent/10 blur-[110px] rounded-full pointer-events-none" />
+
         <div className="max-w-3xl mx-auto text-center space-y-6">
           {/* شارة الحالة والتخصص */}
           <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-primary/10 border border-primary/25 text-primary text-sm font-semibold">
