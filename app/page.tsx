@@ -9,6 +9,7 @@ import { Testimonials } from '@/components/portfolio/testimonials'
 import { TechStack } from '@/components/portfolio/tech-stack'
 import { About } from '@/components/portfolio/about'
 import { Contact } from '@/components/portfolio/contact'
+import { WhatsAppFloat } from '@/components/portfolio/whatsapp-float'
 import { Footer } from '@/components/portfolio/footer'
 
 export default function Home() {
@@ -45,6 +46,7 @@ export default function Home() {
           <Contact />
         </main>
         <Footer />
+         <WhatsAppFloat />
       </div>
     </LanguageProvider>
   )
