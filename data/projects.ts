@@ -1,31 +1,23 @@
 export type MockupType = 'multi-device' | 'desktop-only'
 
+export interface CaseStudyStep {
+  type: 'problem' | 'solution' | 'result'
+  image?: string
+  captionEn: string
+  captionAr: string
+}
+
 export interface ProjectItem {
   id: string
   mockupType: MockupType // 'multi-device' = كمبيوتر + آيباد + هاتف | 'desktop-only' = سطح مكتب فقط
   accentColor: string
-  liveUrl?: string
   tech: string[]
-  // الصور الأساسية للموك أب
   images: {
     desktop: string
     tablet?: string
     mobile?: string
   }
-  // صور إضافية تظهر داخل معرض دراسة الحالة (Pop-up)
-  // gallery: {
-  //   src: string
-  //   captionEn: string
-  //   captionAr: string
-  // }[]
-    caseStudySteps: {
-    stepType: 'problem' | 'solution' | 'result'
-    image?: string
-    captionEn: string
-    captionAr: string
-  }[]
-
-  // النصوص باللغتين لسهولة التعديل في مكان واحد
+  caseStudySteps: CaseStudyStep[]
   en: {
     category: string
     title: string
@@ -57,11 +49,12 @@ export const projectsData: ProjectItem[] = [
       tablet: '/projects/SaaS MVP Project.webp',
       mobile: '/projects/SaaS MVP Project.webp',
     },
-    gallery: [
+    caseStudySteps: [
       {
-        src: '/projects/SaaS MVP Project.webp',
-        captionEn: 'Main Processing Workspace & Drag-and-Drop Interface',
-        captionAr: 'واجهة المعالجة الرئيسية ومنطقة السحب والإفلات',
+        type: 'solution',
+        image: '/projects/SaaS MVP Project.webp',
+        captionEn: 'Browser-based processing workspace with instant drag-and-drop conversion',
+        captionAr: 'واجهة المعالجة داخل المتصفح مع السحب والإفلات الفوري دون رفع للخادم',
       },
     ],
     en: {
@@ -93,11 +86,12 @@ export const projectsData: ProjectItem[] = [
       tablet: '/projects/rika.webp',
       mobile: '/projects/rika.webp',
     },
-    gallery: [
+    caseStudySteps: [
       {
-        src: '/projects/rika.webp',
-        captionEn: 'Checkout & Protected Download Delivery Portal',
-        captionAr: 'واجهة الدفع الآمن وتسليم الملفات المحمية',
+        type: 'solution',
+        image: '/projects/rika.webp',
+        captionEn: 'Restored Paddle checkout pipeline & protected Cloudflare R2 download delivery',
+        captionAr: 'مسار الدفع المُعاد بناؤه عبر Paddle وتسليم الملفات المحمية عبر Cloudflare R2',
       },
     ],
     en: {
@@ -129,11 +123,12 @@ export const projectsData: ProjectItem[] = [
       tablet: '/projects/Laravel SaaS Platform.webp',
       mobile: '/projects/Laravel SaaS Platform.webp',
     },
-    gallery: [
+    caseStudySteps: [
       {
-        src: '/projects/Laravel SaaS Platform.webp',
-        captionEn: 'SaaS Landing & Authenticated Dashboard Overview',
-        captionAr: 'الواجهة الرئيسية ولوحة التحكم المحمية للمشتركين',
+        type: 'solution',
+        image: '/projects/Laravel SaaS Platform.webp',
+        captionEn: 'Custom Laravel admin dashboard & role-based member download protection',
+        captionAr: 'لوحة تحكم Laravel المخصصة ونظام حماية التحميلات للمشتركين',
       },
     ],
     en: {
@@ -155,20 +150,20 @@ export const projectsData: ProjectItem[] = [
       result: ['لوحة تحكم Laravel مخصصة', 'تحميلات محمية للمشتركين فقط', 'واجهة متجاوبة وسريعة'],
     },
   },
-  // المشروع الرابع (موك أب سطح مكتب فقط - استبدلي مسار الصورة والنصوص بصور مشروعك)
   {
     id: '4',
     mockupType: 'desktop-only',
     accentColor: 'from-indigo-500/20 via-primary/10 to-purple-500/15',
-    tech: ['Laravel', 'MySQL', 'Blade / Alpine.js', 'REST API'],
+    tech: ['Laravel', 'MySQL', 'Alpine.js', 'REST API'],
     images: {
-      desktop: '/projects/SaaS MVP Project.webp', // ضعي هنا صورة المشروع الرابع
+      desktop: '/projects/SaaS MVP Project.webp',
     },
-    gallery: [
+    caseStudySteps: [
       {
-        src: '/projects/SaaS MVP Project.webp',
-        captionEn: 'Enterprise Admin Dashboard & Reporting View',
-        captionAr: 'لوحة التحكم الإدارية والتقارير التفصيلية',
+        type: 'solution',
+        image: '/projects/SaaS MVP Project.webp',
+        captionEn: 'Centralized operations dashboard with automated reporting & staff permissions',
+        captionAr: 'لوحة التحكم المركزية لإدارة العمليات والتقارير الفورية وصلاحيات الموظفين',
       },
     ],
     en: {
@@ -190,20 +185,20 @@ export const projectsData: ProjectItem[] = [
       result: ['إدارة مركزية شاملة للعمليات', 'تقارير فورية بصيغة PDF و Excel', 'نظام صلاحيات متقدم للموظفين'],
     },
   },
-  // المشروع الخامس (موك أب سطح مكتب فقط - استبدلي مسار الصورة والنصوص بصور مشروعك)
   {
     id: '5',
     mockupType: 'desktop-only',
     accentColor: 'from-rose-500/20 via-primary/10 to-amber-500/15',
     tech: ['Laravel', 'React', 'Tailwind CSS', 'Performance Tuning'],
     images: {
-      desktop: '/projects/Laravel SaaS Platform.webp', // ضعي هنا صورة المشروع الخامس
+      desktop: '/projects/Laravel SaaS Platform.webp',
     },
-    gallery: [
+    caseStudySteps: [
       {
-        src: '/projects/Laravel SaaS Platform.webp',
-        captionEn: 'Full Analytics & System Control Interface',
-        captionAr: 'واجهة التحليلات والتحكم الكامل بالنظام',
+        type: 'solution',
+        image: '/projects/Laravel SaaS Platform.webp',
+        captionEn: 'Smart booking calendar, unified client profiles, and automated billing',
+        captionAr: 'جدول المواعيد الذكي، ملفات العملاء الموحدة، ونظام الفواتير الآلي',
       },
     ],
     en: {
@@ -212,8 +207,8 @@ export const projectsData: ProjectItem[] = [
       shortDesc: 'High-speed desktop web application designed to streamline bookings, records, and client billing.',
       metric: 'Zero Scheduling Conflicts',
       problem: 'High administrative overhead and scheduling overlaps reduced operational efficiency and customer satisfaction.',
-      solution: 'Engineered a tailored Laravel web system featuring smart scheduling, automated notifications, and unified client records.',
 Use code with caution.
+solution: 'Engineered a tailored Laravel web system featuring smart scheduling, automated notifications, and unified client records.',
 result: ['Automated Smart Scheduling', 'Unified Client Profiles', 'Sub-second Page Loads'],
 },
 ar: {
