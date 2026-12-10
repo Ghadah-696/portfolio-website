@@ -208,17 +208,18 @@ export const projectsData: ProjectItem[] = [
       metric: 'Zero Scheduling Conflicts',
       problem: 'High administrative overhead and scheduling overlaps reduced operational efficiency and customer satisfaction.',
 Use code with caution.
-solution: 'Engineered a tailored Laravel web system featuring smart scheduling, automated notifications, and unified client records.',
-result: ['Automated Smart Scheduling', 'Unified Client Profiles', 'Sub-second Page Loads'],
-},
-ar: {
-category: 'منصة إدارة متخصصة',
-title: 'منصة إدارة الحجوزات والسجلات الإلكترونية',
-shortDesc: 'تطبيق ويب عالي السرعة لسطح المكتب لتنظيم الحجوزات، السجلات الإلكترونية، والفواتير.',
-metric: 'تنظيم الحجوزات بنسبة 100%',
-problem: 'العبء الإداري وتضارب المواعيد اليدوية كان يقلل من كفاءة العمل وسرعة خدمة العملاء.',
-solution: 'بناء نظام ويب مخصص باستخدام Laravel يتضمن جدول حجوزات ذكي، ملفات إلكترونية موحدة، ونظام فواتير وتنبيهات آلي.',
-result: ['جدولة مواعيد ذكية دون تضارب', 'ملفات إلكترونية موحدة وسريعة', 'استجابة فائقة السرعة'],
-},
-},
+      solution: 'Engineered a tailored Laravel web system featuring smart scheduling, automated notifications, and unified client records.',
+      result: ['Automated Smart Scheduling', 'Unified Client Profiles', 'Sub-second Page Loads'],
+    },
+    ar: {
+      category: 'منصة إدارة متخصصة',
+      title: 'منصة إدارة الحجوزات والسجلات الإلكترونية',
+      shortDesc: 'تطبيق ويب عالي السرعة لسطح المكتب لتنظيم الحجوزات، السجلات الإلكترونية، والفواتير.',
+      metric: 'تنظيم الحجوزات بنسبة 100%',
+      problem: 'العبء الإداري وتضارب المواعيد اليدوية كان يقلل من كفاءة العمل وسرعة خدمة العملاء.',
+      solution: 'بناء نظام ويب مخصص باستخدام Laravel يتضمن جدول حجوزات ذكي، ملفات إلكترونية موحدة، ونظام فواتير وتنبيهات آلي.',
+      result: ['جدولة مواعيد ذكية دون تضارب', 'ملفات إلكترونية موحدة وسريعة', 'استجابة فائقة السرعة'],
+    },
+  },
 ]
+
