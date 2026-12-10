@@ -2,19 +2,19 @@
 
 import { useLanguage } from '@/lib/i18n'
 import { Button } from '@/components/ui/button'
-import { 
-  ArrowUpRight, 
-  ArrowUpLeft, 
-  CheckCircle2, 
-  CreditCard, 
-  Gauge, 
+import {
+  ArrowUpRight,
+  ArrowUpLeft,
+  CheckCircle2,
+  CreditCard,
+  Gauge,
   LayoutDashboard,
-  MousePointerClick, 
-  ShieldCheck, 
-  Sparkles, 
+  MousePointerClick,
+  ShieldCheck,
+  Sparkles,
   TrendingUp,
   Users,
-  Zap
+  Zap,
 } from 'lucide-react'
 import { cn } from '@/lib/utils'
 
@@ -144,7 +144,10 @@ export function Services() {
       visual: (
         <div className="relative h-48 w-full overflow-hidden rounded-2xl bg-gradient-to-br from-emerald-500/15 via-background to-primary/10 border border-border/80 p-4 flex flex-col justify-center gap-3 select-none">
           <div className="absolute top-0 right-1/4 w-32 h-32 bg-emerald-500/15 blur-2xl rounded-full" />
-          <div className="relative z-10 bg-card/95 border border-border/90 rounded-xl p-3 shadow-sm flex items-center justify-between transition-transform duration-500 group-hover:-translate-y-1" dir="ltr">
+          <div
+            className="relative z-10 bg-card/95 border border-border/90 rounded-xl p-3 shadow-sm flex items-center justify-between transition-transform duration-500 group-hover:-translate-y-1"
+            dir="ltr"
+          >
             <div className="flex items-center gap-2.5">
               <div className="p-2 rounded-lg bg-primary/15 text-primary">
                 <CreditCard className="w-5 h-5" />
@@ -156,12 +159,17 @@ export function Services() {
             </div>
             <span className="text-sm font-extrabold text-foreground">$299.00</span>
           </div>
-          <div className="relative z-10 bg-emerald-500/10 border border-emerald-500/30 rounded-xl p-3 flex items-center justify-between transition-transform duration-500 group-hover:translate-y-0.5" dir="ltr">
+          <div
+            className="relative z-10 bg-emerald-500/10 border border-emerald-500/30 rounded-xl p-3 flex items-center justify-between transition-transform duration-500 group-hover:translate-y-0.5"
+            dir="ltr"
+          >
+            <div className="flex items-center gap-2">
+              <ShieldCheck className="w-4 h-4 text-emerald-500 shrink-0" />
+Use code with caution.
 Payment Succeeded & Verified
 
 
 webhook: invoice.paid • 200 OK
-
 
 
 
@@ -181,14 +189,9 @@ Performance Audit
 
  0.4s Load Time
 
-
-
-
 Before
 48
 Slow Queries (3.8s)
-
-
 After
 98
 Optimized (0.4s)
@@ -208,31 +211,39 @@ return (
 
 {t('services.title')}
 {t('services.subtitle')}
-{/* شبكة البطاقات: 2 عريضة في الصف الأول و3 في الصف الثاني */}
+{/* شبكة البطاقات: 2 عريضة في الصف الأول و 3 في الصف الثاني /}
 
 {servicesList.map((service, index) => (
 <div
 key={service.id}
 className={cn(
-"group relative rounded-3xl bg-card border border-border/90 p-6 sm:p-7 shadow-sm hover:shadow-xl hover:shadow-primary/5 hover:border-primary/50 transition-all duration-300 flex flex-col justify-between",
-index < 2 ? "lg:col-span-3" : "lg:col-span-2"
+'group relative rounded-3xl bg-card border border-border/90 p-6 sm:p-7 shadow-sm hover:shadow-xl hover:shadow-primary/5 hover:border-primary/50 transition-all duration-300 flex flex-col justify-between gap-6',
+index < 2 ? 'lg:col-span-3' : 'lg:col-span-2'
 )}
 >
 
+{/ الواجهة التفاعلية المتحركة */}
 {service.visual}
+{/* الشارة والمدة التقديرية */}
+
+
 {t(services.${service.id}.badge)}
 
 
 {t('services.est')} {t(services.${service.id}.duration)}
 
-<div className={cn("space-y-2.5", isRTL ? "text-right" : "text-left")}>
+{/* العنوان والوصف */}
+<div className={cn('space-y-2.5', isRTL ? 'text-right' : 'text-left')}>
 
 {t(services.${service.id}.title)}
 {t(services.${service.id}.description)}
+{/* المميزات */}
 {.map((itemIdx) => ())}
+{/* زر طلب الخدمة */}
+
+
 {t('services.cta')}
 {isRTL ?  : }
-
 
 
 
