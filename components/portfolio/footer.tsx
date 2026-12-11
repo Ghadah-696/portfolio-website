@@ -6,28 +6,28 @@ import { Github, Linkedin, Instagram } from 'lucide-react'
 const socialLinks = [
   {
     name: 'GitHub',
-    href: 'https://github.com',
+    href: 'https://github.com/Ghadah-696',
     icon: (
       <Github className="w-5 h-5" />
     ),
   },
   {
     name: 'LinkedIn',
-    href: 'https://linkedin.com',
+    href: 'https://www.linkedin.com/in/ghada-abdullah-82a3002a0',
     icon: (
       <Linkedin className="w-5 h-5" />
     ),
   },
   {
     name: 'Instagram',
-    href: 'https://instagram.com',
+    href: 'https://www.instagram.com/ghadaabdullahh/?hl=en#',
     icon: (
       <Instagram className="w-5 h-5" />
     ),
   },
   {
     name: 'Upwork',
-    href: 'https://upwork.com',
+    href: 'https://www.upwork.com/freelancers/~01260faffb74b24ac8?mp_source=share',
     icon: (
       /* أيقونة Upwork نظيفة ومطابقة لمقاس أيقونات Lucide */
       <svg className="w-5 h-5 fill-current" viewBox="0 0 24 24" aria-hidden="true">
