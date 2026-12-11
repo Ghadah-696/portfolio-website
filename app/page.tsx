@@ -46,7 +46,7 @@ export default function MaintenancePage() {
           </h1>
           <p className="text-slate-400 text-sm sm:text-base leading-relaxed">
             {isAr
-              ? 'نعمل حالياً على إضافة مشاريع وتحديثات جديدة لتحسين تجربتكم. سيكون الموقع متاحاً بحلته الجديدة في أقرب وقت.'
+              ? 'أعمل حالياً على إضافة مشاريع وتحديثات جديدة لتحسين تجربتكم. حيكون الموقع متاح بتحديثاته الجديدة في أقرب وقت.'
               : 'I am currently rolling out new case studies and platform upgrades. The website will be back online very soon.'}
           </p>
         </div>
@@ -54,7 +54,8 @@ export default function MaintenancePage() {
         {/* أزرار التواصل المباشر حتى لا تخسري أي عميل */}
         <div className="pt-4 flex flex-col sm:flex-row items-center justify-center gap-3">
           <a
-            href="967 776 781 947"
+            href="967776781947"
+             href="https://wa.me/967776781947"
             target="_blank"
             rel="noopener noreferrer"
             className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-teal-500 hover:bg-teal-400 text-slate-950 font-extrabold text-sm transition-all"
