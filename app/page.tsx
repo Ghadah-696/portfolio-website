@@ -1,58 +1,3 @@
-// "use client"
-
-// import { LanguageProvider } from '@/lib/i18n'
-// import { Header } from '@/components/portfolio/header'
-// import { Hero } from '@/components/portfolio/hero'
-// import { Services } from '@/components/portfolio/services'
-// import { Projects } from '@/components/portfolio/projects'
-// import { Testimonials } from '@/components/portfolio/testimonials'
-// import { TechStack } from '@/components/portfolio/tech-stack'
-// import { About } from '@/components/portfolio/about'
-// import { Contact } from '@/components/portfolio/contact'
-// import { WhatsAppFloat } from '@/components/portfolio/whatsapp-float'
-// import { Footer } from '@/components/portfolio/footer'
-
-// export default function Home() {
-//   return (
-//     <LanguageProvider>
-//       <div className="min-h-screen bg-background text-foreground">
-//         <Header />
-//         <main>
-//           {/* القسم 1: خلفية أساسية */}
-//           <Hero />
-
-//           {/* القسم 2: خلفية متباينة */}
-//           <div className="section-surface-alt">
-//             <Services />
-//           </div>
-
-//           {/* القسم 3: خلفية أساسية */}
-//           <Projects />
-
-//           {/* القسم 4: خلفية متباينة */}
-//           <div className="section-surface-alt">
-//             <Testimonials />
-//           </div>
-
-//           {/* القسم 5: خلفية أساسية */}
-//           <TechStack />
-
-//           {/* القسم 6: خلفية متباينة */}
-//           <div className="section-surface-alt">
-//             <About />
-//           </div>
-
-//           {/* القسم 7: خلفية أساسية */}
-//           <Contact />
-//         </main>
-//         <Footer />
-//          <WhatsAppFloat />
-//       </div>
-//     </LanguageProvider>
-//   )
-// }
-
-
 "use client"
 
 import { useState } from 'react'
@@ -109,7 +54,7 @@ export default function MaintenancePage() {
         {/* أزرار التواصل المباشر حتى لا تخسري أي عميل */}
         <div className="pt-4 flex flex-col sm:flex-row items-center justify-center gap-3">
           <a
-            href="https://wa.me"
+            href="967 776 781 947"
             target="_blank"
             rel="noopener noreferrer"
             className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-teal-500 hover:bg-teal-400 text-slate-950 font-extrabold text-sm transition-all"
@@ -119,7 +64,7 @@ export default function MaintenancePage() {
           </a>
 
           <a
-            href="https://calendly.com"
+            href="https://calendly.com/ghadahalkam990/30min"
             target="_blank"
             rel="noopener noreferrer"
             className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-white/5 hover:bg-white/10 border border-white/15 text-white font-bold text-sm transition-all"
