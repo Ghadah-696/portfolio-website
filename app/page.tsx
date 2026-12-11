@@ -77,7 +77,7 @@ export default function MaintenancePage() {
 
         {/* تذييل بسيط */}
         <div className="pt-6 border-t border-white/10 flex items-center justify-center gap-2 text-xs text-slate-500">
-          <Sparkles className="w-3.5 h-3.5 text-teal-400" />
+          {/* <Sparkles className="w-3.5 h-3.5 text-teal-400" /> */}
           <span>© {new Date().getFullYear()} Ghada Abdullah</span>
         </div>
       </div>
