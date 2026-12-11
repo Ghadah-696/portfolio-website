@@ -255,148 +255,224 @@ export function Contact() {
 )
 })}
 
-{/* عمود الأوقات لليوم المحدد */}
+                          {dayNum}
+                        </button>
+                      )
+                    })}
+                  </div>
+                </div>
 
-<div className={cn('text-xs font-extrabold text-primary', isRTL ? 'text-right' : 'text-left')}>
-{selectedDateLabel}
-{timeSlots.map((slot) => {
-const active = selectedTime === slot
-return (
-<button
-key={slot}
-type="button"
-onClick={() => setSelectedTime(slot)}
-className={cn(
-'w-full py-2.5 px-4 rounded-xl text-sm font-extrabold border transition-all cursor-pointer text-center',
-active
-? 'bg-primary text-white border-primary shadow-lg shadow-primary/25'
-: 'bg-background/70 text-foreground border-border hover:border-primary/50'
-)}
->
-{slot}
+                {/* عمود الأوقات لليوم المحدد */}
+                <div className="sm:col-span-5 space-y-2.5">
+                  <div className={cn('text-xs font-extrabold text-primary', isRTL ? 'text-right' : 'text-left')}>
+                    {selectedDateLabel}
+                  </div>
+                  <div className="space-y-2" dir="ltr">
+                    {timeSlots.map((slot) => {
+                      const active = selectedTime === slot
+                      return (
+                        <button
+                          key={slot}
+                          type="button"
+                          onClick={() => setSelectedTime(slot)}
+                          className={cn(
+                            'w-full py-2.5 px-4 rounded-xl text-sm font-extrabold border transition-all cursor-pointer text-center',
+                            active
+                              ? 'bg-primary text-white border-primary shadow-lg shadow-primary/25'
+                              : 'bg-background/70 text-foreground border-border hover:border-primary/50'
+                          )}
+                        >
+                          {slot}
+                        </button>
+                      )
+                    })}
+                  </div>
+                </div>
+              </div>
+            </div>
 
-)
-})}
+            {/* الشريط السفلي: زر Full Schedule + زر تأكيد الساعة */}
+            <div className="pt-5 border-t border-border/70 flex flex-wrap items-center justify-between gap-3">
+              <button
+                type="button"
+                onClick={openCalendlyPopup}
+                className="inline-flex items-center gap-1.5 text-xs font-bold px-3.5 py-2.5 rounded-xl bg-secondary/80 hover:bg-secondary text-foreground border border-border/70 transition-colors cursor-pointer"
+              >
+                <CalendarIcon className="w-3.5 h-3.5 text-primary" />
+                <span>{isAr ? 'جميع المواعيد المتاحة (Full Schedule)' : 'View Full Schedule'}</span>
+              </button>
 
+              <Button
+                type="button"
+                onClick={openCalendlyPopup}
+                className="h-11 px-5 rounded-xl font-bold text-sm bg-foreground text-background hover:bg-primary hover:text-white transition-all shadow-md cursor-pointer"
+              >
+                <span className="flex items-center gap-2">
+                  <span>{isAr ? `تأكيد الساعة ${selectedTime}` : `Confirm ${selectedTime}`}</span>
+                  {isRTL ? <ArrowUpLeft className="w-4 h-4" /> : <ArrowUpRight className="w-4 h-4" />}
+                </span>
+              </Button>
+            </div>
+          </div>
 
+          {/* العمود 2: بطاقة نموذج إرسال تفاصيل المشروع */}
+          <div className="lg:col-span-6 rounded-3xl bg-card border border-border/90 p-6 sm:p-8 shadow-xl shadow-black/5 dark:shadow-black/30 flex flex-col justify-between">
+            {isSubmitted ? (
+              <div className="my-auto py-12 text-center space-y-4">
+                <div className="w-14 h-14 rounded-2xl bg-emerald-500/15 text-emerald-500 flex items-center justify-center mx-auto">
+                  <CheckCircle2 className="w-8 h-8" />
+                </div>
+                <h3 className="text-2xl font-extrabold text-foreground">
+                  {isAr ? 'تم استلام رسالتك بنجاح!' : 'Message Received Successfully!'}
+                </h3>
+                <p className="text-sm sm:text-base text-muted-foreground max-w-md mx-auto">
+                  {isAr
+                    ? 'شكراً لتواصلك. سأراجع تفاصيل مشروعك وأتواصل معك في أقرب وقت.'
+                    : 'Thank you for reaching out. I will review your project details and get back to you shortly.'}
+                </p>
+                <div className="pt-2">
+                  <Button
+                    type="button"
+                    variant="outline"
+                    onClick={() => setIsSubmitted(false)}
+                    className="rounded-xl font-bold cursor-pointer"
+                  >
+                    {isAr ? 'إرسال رسالة أخرى' : 'Send Another Message'}
+                  </Button>
+                </div>
+              </div>
+            ) : (
+              <form onSubmit={handleFormSubmit} className="space-y-4">
+                <div className="flex items-center gap-2.5 pb-4 border-b border-border/70">
+                  <div className="p-2.5 rounded-xl bg-primary/15 text-primary">
+                    <MessageSquare className="w-5 h-5" />
+                  </div>
+                  <div className={cn(isRTL ? 'text-right' : 'text-left')}>
+                    <h3 className="text-lg font-extrabold text-foreground">
+                      {isAr ? 'أرسل تفاصيل مشروعك' : 'Send Project Details'}
+                    </h3>
+                    <p className="text-xs text-muted-foreground">
+                      {isAr ? 'املأ البيانات وسأرد عليك خلال 24 ساعة' : 'Fill in the details and I will reply within 24h'}
+                    </p>
+                  </div>
+                </div>
 
-{/* الشريط السفلي: زر Full Schedule + زر تأكيد الساعة */}
+                {/* الصف الأول: الاسم والبريد */}
+                <div className="grid sm:grid-cols-2 gap-4">
+                  <div className={cn('space-y-1.5', isRTL ? 'text-right' : 'text-left')}>
+                    <label className="text-xs font-bold text-foreground/90">
+                      {isAr ? 'الاسم الكامل *' : 'Full Name *'}
+                    </label>
+                    <input
+                      type="text"
+                      required
+                      value={formData.name}
+                      onChange={(e) => setFormData({ ...formData, name: e.target.value })}
+                      placeholder={isAr ? 'مثال: أحمد محمد' : 'e.g. Alex Morgan'}
+                      className="w-full h-11 px-4 rounded-xl bg-secondary/60 border border-border/80 focus:border-primary focus:outline-none text-sm text-foreground"
+                    />
+                  </div>
 
+                  <div className={cn('space-y-1.5', isRTL ? 'text-right' : 'text-left')}>
+                    <label className="text-xs font-bold text-foreground/90">
+                      {isAr ? 'البريد الإلكتروني *' : 'Work Email *'}
+                    </label>
+                    <input
+                      type="email"
+                      required
+                      dir="ltr"
+                      value={formData.email}
+                      onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+                      placeholder="name@company.com"
+                      className="w-full h-11 px-4 rounded-xl bg-secondary/60 border border-border/80 focus:border-primary focus:outline-none text-sm text-foreground"
+                    />
+                  </div>
+                </div>
 
+                {/* الصف الثاني: الشركة والهاتف */}
+                <div className="grid sm:grid-cols-2 gap-4">
+                  <div className={cn('space-y-1.5', isRTL ? 'text-right' : 'text-left')}>
+                    <label className="text-xs font-bold text-foreground/90">
+                      {isAr ? 'الشركة / المشروع' : 'Company / Project'}
+                    </label>
+                    <input
+                      type="text"
+                      value={formData.company}
+                      onChange={(e) => setFormData({ ...formData, company: e.target.value })}
+                      placeholder={isAr ? 'اسم شركتك أو فكرتك' : 'Your company or startup'}
+                      className="w-full h-11 px-4 rounded-xl bg-secondary/60 border border-border/80 focus:border-primary focus:outline-none text-sm text-foreground"
+                    />
+                  </div>
 
-{isAr ? 'عرض جميع المواعيد المتاحة (Full Schedule)' : 'View Full Schedule'}
-{isAr ? تأكيد الساعة ${selectedTime} : Confirm ${selectedTime}}
-{isRTL ?  : }
+                  <div className={cn('space-y-1.5', isRTL ? 'text-right' : 'text-left')}>
+                    <label className="text-xs font-bold text-foreground/90">
+                      {isAr ? 'رقم الهاتف / واتساب' : 'Phone / WhatsApp'}
+                    </label>
+                    <input
+                      type="tel"
+                      dir="ltr"
+                      value={formData.phone}
+                      onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
+                      placeholder="+967 7X XXX XXXX"
+                      className="w-full h-11 px-4 rounded-xl bg-secondary/60 border border-border/80 focus:border-primary focus:outline-none text-sm text-foreground"
+                    />
+                  </div>
+                </div>
 
+                {/* حقل تفاصيل المشروع */}
+                <div className={cn('space-y-1.5', isRTL ? 'text-right' : 'text-left')}>
+                  <label className="text-xs font-bold text-foreground/90">
+                    {isAr ? 'تفاصيل المشروع *' : 'Project Details *'}
+                  </label>
+                  <textarea
+                    required
+                    rows={4}
+                    value={formData.message}
+                    onChange={(e) => setFormData({ ...formData, message: e.target.value })}
+                    placeholder={
+                      isAr
+                        ? 'أخبرني عن فكرة مشروعك، الميزات المطلوبة، والوقت المتوقع للتنفيذ...'
+                        : 'Tell me about your project goals, key features, and target timeline...'
+                    }
+                    className="w-full p-4 rounded-xl bg-secondary/60 border border-border/80 focus:border-primary focus:outline-none text-sm text-foreground resize-none"
+                  />
+                </div>
 
+                {/* شريط الإرسال السفلي */}
+                <div className="pt-2 flex flex-wrap items-center justify-between gap-4">
+                  <div className="flex items-center gap-2 text-xs text-muted-foreground">
+                    <Mail className="w-4 h-4 text-primary shrink-0" />
+                    <span>
+                      {isAr
+                        ? 'بياناتك محمية وتُستخدم للرد على استفسارك فقط.'
+                        : 'Your details are kept strictly confidential.'}
+                    </span>
+                  </div>
 
-{/* العمود 2: بطاقة نموذج إرسال تفاصيل المشروع */}
-
-{isSubmitted ? (
-
-
-
-
-
-{isAr ? 'تم استلام رسالتك بنجاح!' : 'Message Received Successfully!'}
-{isAr
-? 'شكراً لتواصلك. سأراجع تفاصيل مشروعك وأتواصل معك في أقرب وقت.'
-: 'Thank you for reaching out. I will review your project details and get back to you shortly.'}
-<Button
-type="button"
-variant="outline"
-onClick={() => setIsSubmitted(false)}
-className="rounded-xl font-bold cursor-pointer"
->
-{isAr ? 'إرسال رسالة أخرى' : 'Send Another Message'}
-
-
-
-) : (
-
-
-
-
-
-<div className={cn(isRTL ? 'text-right' : 'text-left')}>
-
-{isAr ? 'أرسل تفاصيل مشروعك' : 'Send Project Details'}
-{isAr ? 'املأ البيانات وسأرد عليك خلال 24 ساعة' : 'Fill in the details and I will reply within 24h'}
-<div className={cn('space-y-1.5', isRTL ? 'text-right' : 'text-left')}>
-{isAr ? 'الاسم الكامل *' : 'Full Name *'}
-<input
-type="text"
-required
-value={formData.name}
-onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-placeholder={isAr ? 'مثال: أحمد محمد' : 'e.g. Alex Morgan'}
-className="w-full h-11 px-4 rounded-xl bg-secondary/60 border border-border/80 focus:border-primary focus:outline-none text-sm text-foreground"
-/>
-<div className={cn('space-y-1.5', isRTL ? 'text-right' : 'text-left')}>
-{isAr ? 'البريد الإلكتروني *' : 'Work Email *'}
-<input
-type="email"
-required
-dir="ltr"
-value={formData.email}
-onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-placeholder="name@company.com"
-className="w-full h-11 px-4 rounded-xl bg-secondary/60 border border-border/80 focus:border-primary focus:outline-none text-sm text-foreground"
-/>
-
-<div className={cn('space-y-1.5', isRTL ? 'text-right' : 'text-left')}>
-{isAr ? 'الشركة / المشروع' : 'Company / Project'}
-<input
-type="text"
-value={formData.company}
-onChange={(e) => setFormData({ ...formData, company: e.target.value })}
-placeholder={isAr ? 'اسم شركتك أو فكرتك' : 'Your company or startup'}
-className="w-full h-11 px-4 rounded-xl bg-secondary/60 border border-border/80 focus:border-primary focus:outline-none text-sm text-foreground"
-/>
-<div className={cn('space-y-1.5', isRTL ? 'text-right' : 'text-left')}>
-{isAr ? 'رقم الهاتف / واتساب' : 'Phone / WhatsApp'}
-<input
-type="tel"
-dir="ltr"
-value={formData.phone}
-onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-placeholder="+966 5X XXX XXXX"
-className="w-full h-11 px-4 rounded-xl bg-secondary/60 border border-border/80 focus:border-primary focus:outline-none text-sm text-foreground"
-/>
-
-<div className={cn('space-y-1.5', isRTL ? 'text-right' : 'text-left')}>
-{isAr ? 'تفاصيل المشروع *' : 'Project Details *'}
-<textarea
-required
-rows={4}
-value={formData.message}
-onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-placeholder={
-isAr
-? 'أخبرني عن فكرة مشروعك، الميزات المطلوبة، والوقت المتوقع للتنفيذ...'
-: 'Tell me about your project goals, key features, and target timeline...'
-}
-className="w-full p-4 rounded-xl bg-secondary/60 border border-border/80 focus:border-primary focus:outline-none text-sm text-foreground resize-none"
-/>
-{isAr
-? 'بياناتك محمية وتُستخدم للرد على استفسارك فقط.'
-: 'Your details are kept strictly confidential.'}
-
-{isSubmitting
-? isAr
-? 'جاري الإرسال...'
-: 'Sending...'
-: isAr
-? 'إرسال الطلب'
-: 'Send Inquiry'}
-
-
-
-
-
-)}
-
-
-
-)
+                  <Button
+                    type="submit"
+                    disabled={isSubmitting}
+                    className="h-11 px-6 rounded-xl font-bold text-sm bg-primary text-white hover:bg-primary/90 shadow-md shadow-primary/20 cursor-pointer"
+                  >
+                    <span className="flex items-center gap-2 text-white">
+                      <Send className="w-4 h-4" />
+                      <span>
+                        {isSubmitting
+                          ? isAr
+                            ? 'جاري الإرسال...'
+                            : 'Sending...'
+                          : isAr
+                          ? 'إرسال الطلب'
+                          : 'Send Inquiry'}
+                      </span>
+                    </span>
+                  </Button>
+                </div>
+              </form>
+            )}
+          </div>
+        </div>
+      </div>
+    </section>
+  )
 }
