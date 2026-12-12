@@ -251,9 +251,6 @@ export function Contact() {
                               : 'bg-secondary/70 text-foreground hover:bg-primary/20 hover:text-primary cursor-pointer'
                           )}
                         >
-                          {dayNum}
-)
-})}
 
                           {dayNum}
                         </button>
