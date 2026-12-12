@@ -5,7 +5,7 @@ import { MessageCircle } from 'lucide-react'
 import { cn } from '@/lib/utils'
 
 // ضعي رقم الواتساب الخاص بك بصيغة دولية بدون علامة + أو أصفار في البداية
-const WHATSAPP_NUMBER = '+967776781947'
+const WHATSAPP_NUMBER = '967776781947'
 
 export function WhatsAppFloat() {
   const { language, isRTL } = useLanguage()
@@ -15,7 +15,9 @@ export function WhatsAppFloat() {
     ? 'مرحباً غادة، أود الاستفسار عن تطوير مشروع.'
     : 'Hello Ghada, I would like to inquire about building a project.'
 
-  const whatsappUrl = `https://wa.me{WHATSAPP_NUMBER}?text=${encodeURIComponent(defaultMessage)}`
+  // const whatsappUrl = `https://wa.me{WHATSAPP_NUMBER}?text=${encodeURIComponent(defaultMessage)}`
+  const whatsappUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(defaultMessage)}`
+  
 
   return (
     <a
