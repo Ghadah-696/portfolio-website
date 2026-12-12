@@ -60,6 +60,7 @@ export function Projects() {
     <section id="projects" className="py-20 lg:py-28 relative">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* رأس القسم */}
+        
         <div className="max-w-3xl mx-auto text-center space-y-4 mb-16">
           <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-primary/10 border border-primary/25 text-primary text-sm font-bold">
             <Sparkles className="w-4 h-4" />
