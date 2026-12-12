@@ -56,7 +56,7 @@ export function Footer() {
               <span>Ghada.Dev</span>
               <span className="text-primary font-mono">{'/>'}</span>
             </a>
-            <span className="hidden sm:inline text-border">•</span>
+            {/* <span className="hidden sm:inline text-border">•</span> */}
             <p className="text-xs sm:text-sm text-muted-foreground">
               © {currentYear} Ghada Abdullah. {t('footer.rights')}
             </p>
