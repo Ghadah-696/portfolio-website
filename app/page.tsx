@@ -54,7 +54,6 @@ export default function MaintenancePage() {
         {/* أزرار التواصل المباشر حتى لا تخسري أي عميل */}
         <div className="pt-4 flex flex-col sm:flex-row items-center justify-center gap-3">
           <a
-            href="967776781947"
              href="https://wa.me/967776781947"
             target="_blank"
             rel="noopener noreferrer"
