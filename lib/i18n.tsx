@@ -37,7 +37,7 @@ const translations = {
 
     // Services Header
     'services.badge': 'Services Built for Growth',
-    'services.title': 'How I Help You Build & Scale',
+    'services.title': 'How I Help You Build & Grow',
     'services.subtitle': 'Practical engineering solutions focused on business outcomes, fast launch, and rock-solid reliability.',
     'services.est': 'Est.',
     'services.cta': 'Request This Service',

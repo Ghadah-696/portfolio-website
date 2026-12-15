@@ -18,20 +18,22 @@ const ibmPlexArabic = IBM_Plex_Sans_Arabic({
 });
 
 export const metadata: Metadata = {
-  title: 'Ghada.Dev | Full Stack Laravel & SaaS Developer',
+  title: 'Ghada Abdullah | Full Stack Web Developer',
   description: 'Professional Full Stack Developer specializing in Laravel, SaaS platforms, custom web systems, and payment integrations.',
   keywords: ['Laravel', 'PHP', 'SaaS', 'Full Stack Developer', 'Web Systems', 'API Integration', 'Ghada Abdullah'],
   authors: [{ name: 'Ghada Abdullah' }],
   manifest: '/site.webmanifest',
-  icons: {
+
+    icons: {
     icon: [
-      { url: '/favicon-32x32.png', sizes: '32x32', type: 'image/png' },
-      { url: '/favicon-16x16.png', sizes: '16x16', type: 'image/png' },
+      { url: '/icon.svg', type: 'image/svg+xml' },
     ],
+    shortcut: ['/icon.svg'],
     apple: [
-      { url: '/apple-touch-icon.png', sizes: '180x180', type: 'image/png' },
+      { url: '/icon.svg', type: 'image/svg+xml' },
     ],
   },
+
   openGraph: {
     type: 'website',
     locale: 'en_US',

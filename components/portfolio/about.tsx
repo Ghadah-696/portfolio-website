@@ -2,103 +2,96 @@
 
 import { useLanguage } from '@/lib/i18n'
 import { cn } from '@/lib/utils'
-import { Target, Code2, Rocket } from 'lucide-react'
+import { ShieldCheck, Zap, Layers, MessageSquareHeart, Sparkles } from 'lucide-react'
 
-const highlights = [
-  { icon: Target, label: 'Systems Thinking' },
-  { icon: Code2, label: 'Clean Architecture' },
-  { icon: Rocket, label: 'Performance Focused' },
+const valueCards = [
+  {
+    icon: Layers,
+    titleAr: 'بنية قابلة للتوسع',
+    titleEn: 'Built to Scale',
+    descAr: 'أكواد نظيفة ومنظمة تسمح لمشروعك بالنمو واستقبال آلاف المستخدمين دون الحاجة لإعادة بنائه.',
+    descEn: 'Clean, modular architecture designed to grow smoothly with your user base without costly rewrites.',
+  },
+  {
+    icon: Zap,
+    titleAr: 'سرعة وأداء فائق',
+    titleEn: 'High-Speed Performance',
+    descAr: 'تحسين شامل لسرعة الصفحات وقواعد البيانات لضمان تجربة سلسة ترفع معدل تحويل الزوار إلى عملاء.',
+    descEn: 'Optimized queries and fast-loading interfaces that keep users engaged and boost conversion rates.',
+  },
+  {
+    icon: ShieldCheck,
+    titleAr: 'أمان وحماية متكاملة',
+    titleEn: 'Production-Grade Security',
+    descAr: 'تطبيق أعلى معايير الحماية للمدفوعات وبيانات العملاء منذ اليوم الأول للإطلاق.',
+    descEn: 'Strict security best practices for authentication, payments, and user data from day one.',
+  },
+  {
+    icon: MessageSquareHeart,
+    titleAr: 'تواصل واضح وشفاف',
+    titleEn: 'Transparent Communication',
+    descAr: 'تحديثات دورية واضحة باللغة التي تفهمها، بعيداً عن المصطلحات التقنية المعقدة.',
+    descEn: 'Clear, proactive progress updates in plain business language—no confusing tech jargon.',
+  },
 ]
 
 export function About() {
-  const { t, isRTL } = useLanguage()
+  const { t, language, isRTL } = useLanguage()
+  const isAr = language === 'ar'
 
   return (
-    <section id="about" className="py-20 lg:py-28 bg-card/30">
+    <section id="about" className="py-20 lg:py-28 relative">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className={cn(
-          "grid lg:grid-cols-2 gap-12 items-center",
-          isRTL && "lg:grid-flow-col-dense"
-        )}>
-          {/* Content */}
-          <div className={cn(
-            "space-y-6",
-            isRTL && "text-right lg:col-start-2"
-          )}>
-            <h2 className="text-3xl sm:text-4xl font-bold text-foreground">
+        <div className="grid lg:grid-cols-12 gap-12 lg:gap-14 items-center">
+          {/* العمود الأول: النص التعريفي المركز */}
+          <div
+            className={cn(
+              'lg:col-span-5 space-y-6',
+              isRTL ? 'text-right' : 'text-left'
+            )}
+          >
+            <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-primary/10 border border-primary/25 text-primary text-xs sm:text-sm font-bold">
+              <Sparkles className="w-4 h-4" />
+              <span>{isAr ? 'لماذا تعمل معي؟' : 'Why Work With Me'}</span>
+            </div>
+
+            <h2 className="text-3xl sm:text-4xl lg:text-[40px] font-extrabold text-foreground tracking-tight leading-tight">
               {t('about.title')}
             </h2>
-            
-            <div className="space-y-4 text-muted-foreground leading-relaxed ">
-              <p>{t('about.p1')}</p>
+
+            <div className="space-y-4 text-sm sm:text-base text-muted-foreground leading-relaxed">
+              <p className="text-foreground/95 font-medium">{t('about.p1')}</p>
               <p>{t('about.p2')}</p>
               <p>{t('about.p3')}</p>
             </div>
-
-            {/* Highlights */}
-            <div className={cn(
-              "flex flex-wrap gap-4 pt-4",
-              // isRTL && "flex-row-reverse"
-              isRTL && "text-right"
-            )}>
-              {highlights.map((item) => {
-                const Icon = item.icon
-                return (
-                  <div
-                    key={item.label}
-                    className={cn(
-                      "flex items-center gap-2 px-4 py-2 rounded-lg bg-primary/5 border border-primary/20",
-                      isRTL && "flex-row-reverse"
-                    )}
-                  >
-                    <Icon className="w-4 h-4 text-primary" />
-                    <span className="text-sm font-medium text-foreground">{item.label}</span>
-                  </div>
-                )
-              })}
-            </div>
           </div>
 
-          {/* Visual */}
-          <div className={cn(
-            "hidden lg:flex justify-center",
-            isRTL && "lg:col-start-1"
-          )}>
-            <div className="relative">
-              {/* Code snippet visual */}
-              <div className="w-full max-w-md p-6 rounded-xl bg-background border border-border/50 font-mono text-sm">
-                <div className="flex items-center gap-2 mb-4">
-                  <div className="w-3 h-3 rounded-full bg-red-500/50" />
-                  <div className="w-3 h-3 rounded-full bg-yellow-500/50" />
-                  <div className="w-3 h-3 rounded-full bg-green-500/50" />
-                </div>
-                <pre className="text-muted-foreground overflow-x-auto">
-                  <code>{`class LaravelSystemsDeveloper
-{
-    protected array $focus = [
-        'Laravel',
-        'Performance',
-        'SaaS MVPs',
-        'Clean Architecture',
-    ];
+          {/* العمود الثاني: شبكة بطاقات القيمة التجارية (2x2 Bento Grid) */}
+          <div className="lg:col-span-7 grid sm:grid-cols-2 gap-5">
+            {valueCards.map((card) => {
+              const Icon = card.icon
+              return (
+                <div
+                  key={card.titleEn}
+                  className={cn(
+                    'group rounded-3xl bg-card border border-border/80 hover:border-primary/40 p-6 sm:p-7 shadow-lg shadow-black/5 dark:shadow-black/20 hover:-translate-y-1 transition-all duration-300',
+                    isRTL ? 'text-right' : 'text-left'
+                  )}
+                >
+                  <div className="w-11 h-11 rounded-2xl bg-primary/10 text-primary flex items-center justify-center mb-5 group-hover:bg-primary group-hover:text-white transition-colors duration-300">
+                    <Icon className="w-5 h-5" />
+                  </div>
 
-    public function build(): array
-    {
-        return [
-            'responsive_interfaces',
-            'secure_payment_flows',
-            'scalable_systems',
-            'maintainable_code',
-        ];
-    }
-}`}</code>
-                </pre>
-              </div>
-              
-              {/* Decorative elements */}
-              <div className="absolute -top-4 -right-4 w-20 h-20 bg-primary/10 rounded-full blur-xl" />
-              <div className="absolute -bottom-4 -left-4 w-16 h-16 bg-accent/10 rounded-full blur-xl" />
-            </div>
+                  <h3 className="text-base sm:text-lg font-extrabold text-foreground mb-2">
+                    {isAr ? card.titleAr : card.titleEn}
+                  </h3>
+
+                  <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed">
+                    {isAr ? card.descAr : card.descEn}
+                  </p>
+                </div>
+              )
+            })}
           </div>
         </div>
       </div>

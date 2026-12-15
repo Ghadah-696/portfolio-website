@@ -8,11 +8,11 @@ import { Menu, X, Globe, Sun, Moon, ArrowUpRight, ArrowUpLeft } from 'lucide-rea
 import { cn } from '@/lib/utils'
 
 const navItems = [
-  { key: 'nav.services', href: '#services' },
-  { key: 'nav.projects', href: '#projects' },
-  { key: 'nav.testimonials', href: '#testimonials' },
-  { key: 'nav.about', href: '#about' },
-   { key: 'nav.contact', href: '#contact' },
+  { key: 'nav.services', href: '/#services' },
+  { key: 'nav.projects', href: '/#projects' },
+  { key: 'nav.testimonials', href: '/#testimonials' },
+  // { key: 'nav.about', href: '#about' },
+   { key: 'nav.contact', href: '/#contact' },
 ]
 
 export function Header() {
@@ -50,7 +50,7 @@ export function Header() {
         )}
       >
         <div className="flex items-center justify-between h-[68px] px-4 sm:px-6 gap-2">
-          {/* Logo */}
+          {/* Logo
           <a 
             href="#" 
             dir="ltr"
@@ -59,7 +59,37 @@ export function Header() {
             <span className="text-primary font-mono">{'<'}</span>
             <span>Ghada.Dev</span>
             <span className="text-primary font-mono">{'/>'}</span>
+          </a> */}
+                    {/* Logo */}
+          <a
+            href="#"
+            className="flex items-center gap-3 group shrink-0"
+          >
+            {/* أيقونة دائرية بسيطة وواضحة لحرفي GH */}
+            <div
+              dir="ltr"
+              className="w-10 h-10 rounded-xl bg-primary/15 border border-primary/35 group-hover:bg-primary group-hover:border-primary flex items-center justify-center transition-all duration-300 shadow-sm"
+            >
+              <span className="text-sm font-black tracking-tighter text-primary group-hover:text-white transition-colors font-sans">
+                GH
+              </span>
+            </div>
+
+            {/* الاسم والمسمى الوظيفي */}
+            <div className={cn('flex flex-col leading-tight', isRTL ? 'text-right' : 'text-left')}>
+              {/* <span className="text-[19px] sm:text-base font-extrabold text-foreground group-hover:text-primary transition-colors">
+                {language === 'ar' ? 'غادة عبدالله' : 'Ghada Abdullah'}
+              </span> */}
+              <span className="text-base sm:text-lg font-black tracking-tight text-foreground group-hover:text-primary transition-colors">
+               {language === 'ar' ? 'غادة عبدالله' : 'Ghada Abdullah'}
+        </span>
+
+              <span className="text-[11px] font-bold tracking-wider uppercase text-muted-foreground">
+                {language === 'ar' ? 'مطورة برمجيات Full-Stack' : 'Full-Stack Developer'}
+              </span>
+            </div>
           </a>
+
 
           {/* Desktop Navigation */}
           <nav className="hidden lg:flex items-center gap-1 xl:gap-2">
@@ -158,3 +188,4 @@ export function Header() {
     </header>
   )
 }
+

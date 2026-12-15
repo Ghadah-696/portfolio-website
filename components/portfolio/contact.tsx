@@ -19,12 +19,12 @@ import {
 import { cn } from '@/lib/utils'
 
 // رابط حدث Calendly الخاص بك
-const CALENDLY_URL = 'https://calendly.com/ghadahalkam990/30min'
+const CALENDLY_URL = 'https://calendly.com/ghadahalkam990/15min'
 
 // ضعي مفتاح Web3Forms المجاني هنا لاستقبال الرسائل على بريدك مباشرة
-const WEB3FORMS_ACCESS_KEY = 'YOUR_ACCESS_KEY_HERE'
+const WEB3FORMS_ACCESS_KEY = 'e5dfcc76-eb6f-4659-85a1-bb06fcffed24'
 
-const timeSlots = ['09:30', '11:00', '14:00', '16:30']
+const timeSlots = ['08:00', '11:00', '16:30', '17:00', '20:00', '21:00']
 
 declare global {
   interface Window {
@@ -74,6 +74,8 @@ export function Contact() {
   })
   const [isSubmitting, setIsSubmitting] = useState(false)
   const [isSubmitted, setIsSubmitted] = useState(false)
+  const [submitError, setSubmitError] = useState('')
+
 
   // حساب أيام الشهر والفراغات في بدايته
   const year = currentMonth.getFullYear()
@@ -117,45 +119,92 @@ export function Contact() {
       window.open(CALENDLY_URL, '_blank', 'noopener,noreferrer')
     }
   }
-
-  const handleFormSubmit = async (e: React.FormEvent) => {
+    const handleFormSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
     setIsSubmitting(true)
+    setSubmitError('')
 
     try {
-      const response = await fetch('https://web3forms.com', {
+      const payload = new FormData()
+      payload.append('access_key', WEB3FORMS_ACCESS_KEY.trim())
+      payload.append('subject', `New Project Inquiry from ${formData.name}`)
+      payload.append('name', formData.name)
+      payload.append('email', formData.email)
+      payload.append('company', formData.company)
+      payload.append('phone', formData.phone)
+      payload.append('message', formData.message)
+
+      const response = await fetch('https://api.web3forms.com/submit', {
         method: 'POST',
         headers: {
-          'Content-Type': 'application/json',
           Accept: 'application/json',
         },
-        body: JSON.stringify({
-          access_key: WEB3FORMS_ACCESS_KEY,
-          subject: `New Project Inquiry from ${formData.name}`,
-          ...formData,
-        }),
+        body: payload,
       })
 
-      if (response.ok) {
-        setIsSubmitted(true)
+      const result = await response.json()
+
+      if (result.success) {
         setFormData({ name: '', email: '', company: '', phone: '', message: '' })
+        setIsSubmitted(true)
       } else {
-        window.location.href = `mailto:contact@ghada.dev?subject=Project Inquiry from ${encodeURIComponent(
-          formData.name
-        )}&body=${encodeURIComponent(formData.message)}`
+        setSubmitError(
+          result.message ||
+            (isAr
+              ? 'تعذر إرسال الرسالة، تأكد من صحة مفتاح Web3Forms.'
+              : 'Failed to send message. Please verify your Web3Forms Access Key.')
+        )
       }
     } catch {
-      window.location.href = `mailto:contact@ghada.dev?subject=Project Inquiry from ${encodeURIComponent(
-        formData.name
-      )}&body=${encodeURIComponent(formData.message)}`
+      setSubmitError(
+        isAr
+          ? 'حدث خطأ في الاتصال بالشبكة، يرجى المحاولة مرة أخرى.'
+          : 'Network error occurred. Please check your connection and try again.'
+      )
     } finally {
       setIsSubmitting(false)
     }
   }
 
+
+  // const handleFormSubmit = async (e: React.FormEvent) => {
+  //   e.preventDefault()
+  //   setIsSubmitting(true)
+
+  //   try {
+  //     const response = await fetch('https://web3forms.com', {
+  //       method: 'POST',
+  //       headers: {
+  //         'Content-Type': 'application/json',
+  //         Accept: 'application/json',
+  //       },
+  //       body: JSON.stringify({
+  //         access_key: WEB3FORMS_ACCESS_KEY,
+  //         subject: `New Project Inquiry from ${formData.name}`,
+  //         ...formData,
+  //       }),
+  //     })
+
+  //     if (response.ok) {
+  //       setIsSubmitted(true)
+  //       setFormData({ name: '', email: '', company: '', phone: '', message: '' })
+  //     } else {
+  //       window.location.href = `mailto:contact@ghada.dev?subject=Project Inquiry from ${encodeURIComponent(
+  //         formData.name
+  //       )}&body=${encodeURIComponent(formData.message)}`
+  //     }
+  //   } catch {
+  //     window.location.href = `mailto:contact@ghada.dev?subject=Project Inquiry from ${encodeURIComponent(
+  //       formData.name
+  //     )}&body=${encodeURIComponent(formData.message)}`
+  //   } finally {
+  //     setIsSubmitting(false)
+  //   }
+  // }
+
   return (
     <section id="contact" className="py-20 lg:py-28 relative">
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* رأس القسم */}
         <div className="max-w-3xl mx-auto text-center space-y-4 mb-16">
           <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-primary/10 border border-primary/25 text-primary text-sm font-bold">
@@ -182,7 +231,7 @@ export function Contact() {
                 <div className="flex items-center gap-2">
                   <Clock className="w-5 h-5 text-primary shrink-0" />
                   <h3 className="text-base sm:text-lg font-extrabold text-foreground">
-                    {isAr ? 'مكالمة استكشافية • 30 دقيقة' : 'Discovery Call • 30 Mins'}
+                    {isAr ? 'مكالمة استكشافية مجانية • 15 دقيقة' : 'Discovery Free Call • 15 Mins'}
                   </h3>
                 </div>
 
@@ -251,7 +300,6 @@ export function Contact() {
                               : 'bg-secondary/70 text-foreground hover:bg-primary/20 hover:text-primary cursor-pointer'
                           )}
                         >
-
                           {dayNum}
                         </button>
                       )
@@ -390,27 +438,27 @@ export function Contact() {
                 <div className="grid sm:grid-cols-2 gap-4">
                   <div className={cn('space-y-1.5', isRTL ? 'text-right' : 'text-left')}>
                     <label className="text-xs font-bold text-foreground/90">
-                      {isAr ? 'الشركة / المشروع' : 'Company / Project'}
+                      {isAr ? 'الشركة / المشروع  (اختياري)' : 'Company / Project (optional)'}
                     </label>
                     <input
                       type="text"
                       value={formData.company}
                       onChange={(e) => setFormData({ ...formData, company: e.target.value })}
-                      placeholder={isAr ? 'اسم شركتك أو فكرتك' : 'Your company or startup'}
+                      placeholder={isAr ? 'اسم شركتك أو فكرتك ' : 'Your company or startup'}
                       className="w-full h-11 px-4 rounded-xl bg-secondary/60 border border-border/80 focus:border-primary focus:outline-none text-sm text-foreground"
                     />
                   </div>
 
                   <div className={cn('space-y-1.5', isRTL ? 'text-right' : 'text-left')}>
                     <label className="text-xs font-bold text-foreground/90">
-                      {isAr ? 'رقم الهاتف / واتساب' : 'Phone / WhatsApp'}
+                      {isAr ? 'رقم الهاتف / واتساب (اختياري)' : 'Phone / WhatsApp (optional)'}
                     </label>
                     <input
                       type="tel"
                       dir="ltr"
                       value={formData.phone}
                       onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-                      placeholder="+967 7X XXX XXXX"
+                      placeholder="+XX XX XXX XXXX"
                       className="w-full h-11 px-4 rounded-xl bg-secondary/60 border border-border/80 focus:border-primary focus:outline-none text-sm text-foreground"
                     />
                   </div>
@@ -434,6 +482,13 @@ export function Contact() {
                     className="w-full p-4 rounded-xl bg-secondary/60 border border-border/80 focus:border-primary focus:outline-none text-sm text-foreground resize-none"
                   />
                 </div>
+
+                                {submitError && (
+                  <p className="text-xs font-bold text-red-500 bg-red-500/10 border border-red-500/20 rounded-xl p-3">
+                    {submitError}
+                  </p>
+                )}
+
 
                 {/* شريط الإرسال السفلي */}
                 <div className="pt-2 flex flex-wrap items-center justify-between gap-4">

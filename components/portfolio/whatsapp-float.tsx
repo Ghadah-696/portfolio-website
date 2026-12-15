@@ -15,9 +15,10 @@ export function WhatsAppFloat() {
     ? 'مرحباً غادة، أود الاستفسار عن تطوير مشروع.'
     : 'Hello Ghada, I would like to inquire about building a project.'
 
-  // const whatsappUrl = `https://wa.me{WHATSAPP_NUMBER}?text=${encodeURIComponent(defaultMessage)}`
+// const whatsappUrl = `https://wa.me{WHATSAPP_NUMBER}?text=${encodeURIComponent(defaultMessage)}`
   const whatsappUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(defaultMessage)}`
-  
+
+
 
   return (
     <a
@@ -31,9 +32,9 @@ export function WhatsAppFloat() {
       )}
     >
       <MessageCircle className="w-6 h-6 fill-white text-[#25D366] shrink-0" />
-      <span className="hidden sm:inline-block text-sm font-bold whitespace-nowrap">
+      {/* <span className="hidden sm:inline-block text-sm font-bold whitespace-nowrap">
         {isAr ? 'تواصل واتساب' : 'WhatsApp'}
-      </span>
+      </span> */}
     </a>
   )
 }

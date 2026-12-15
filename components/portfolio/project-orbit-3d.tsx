@@ -2,20 +2,24 @@
 
 import { useState, useEffect } from 'react'
 import { useLanguage } from '@/lib/i18n'
-import { 
+import {
+   Image as ImageIcon,  
   CreditCard, 
   GraduationCap, 
   Stethoscope, 
+  LayoutDashboard, 
   Layers, 
   ArrowUpRight, 
   ArrowUpLeft,
   Sparkles,
+  ShieldCheck,
+  
   CheckCircle2
 } from 'lucide-react'
 import { cn } from '@/lib/utils'
 
 interface OrbitProject {
-  id: string
+  id: number
   categoryEn: string
   categoryAr: string
   titleEn: string
@@ -32,60 +36,143 @@ interface OrbitProject {
 
 const orbitProjects: OrbitProject[] = [
   {
-    id: 'prodeeers',
-    categoryEn: 'B2B SaaS Platform',
-    categoryAr: 'منصة SaaS للشركات',
-    titleEn: 'Prodeeers Enterprise',
-    titleAr: 'منصة بروديرز السحابية',
-    summaryEn: 'Multi-tenant operations & workflow automation system built with Laravel.',
-    summaryAr: 'نظام سحابي متكامل لإدارة العمليات والأتمتة للشركات بأعلى معايير الأمان.',
-    metricEn: '3x Faster Workflow',
-    metricAr: 'تسريع العمل 3 أضعاف',
+  //   id: 'prodeeers',
+  //   categoryEn: 'B2B SaaS Platform',
+  //   categoryAr: 'منصة SaaS للشركات',
+  //   titleEn: 'Prodeeers Enterprise',
+  //   titleAr: 'منصة بروديرز السحابية',
+  //   summaryEn: 'Multi-tenant operations & workflow automation system built with Laravel.',
+  //   summaryAr: 'نظام سحابي متكامل لإدارة العمليات والأتمتة للشركات بأعلى معايير الأمان.',
+  //   metricEn: '3x Faster Workflow',
+  //   metricAr: 'تسريع العمل 3 أضعاف',
+  //   gradient: 'from-teal-500/20 via-emerald-500/10 to-card',
+  //   accentColor: 'text-teal-500 border-teal-500/30 bg-teal-500/10',
+  //   icon: Layers,
+  // },
+  // {
+  //   id: 'payment-recovery',
+  //   categoryEn: 'FinTech & Billing',
+  //   categoryAr: 'أنظمة الدفع والتحصيل',
+  //   titleEn: 'Smart Payment Recovery',
+  //   titleAr: 'نظام استرداد المدفوعات الذكي',
+  //   summaryEn: 'Automated failed-payment retry engine & subscription analytics dashboard.',
+  //   summaryAr: 'محرك آلي لاستعادة المدفوعات المتعثرة ولوحة تحليلات للاشتراكات.',
+  //   metricEn: '+24% Revenue Saved',
+  //   metricAr: 'استعادة 24% من الإيرادات',
+  //   gradient: 'from-amber-500/20 via-orange-500/10 to-card',
+  //   accentColor: 'text-amber-500 border-amber-500/30 bg-amber-500/10',
+  //   icon: CreditCard,
+  // },
+  // {
+  //   id: 'eduokul',
+  //   categoryEn: 'EdTech Ecosystem',
+  //   categoryAr: 'منصة تعليمية متكاملة',
+  //   titleEn: 'Eduokul LMS',
+  //   titleAr: 'منصة إديوكول التعليمية',
+  //   summaryEn: 'Interactive learning management system with live exams & student tracking.',
+  //   summaryAr: 'نظام إدارة تعلم تفاعلي مع اختبارات ذكية وتتبع دقيق لأداء الطلاب.',
+  //   metricEn: '10k+ Active Students',
+  //   metricAr: '+10 آلاف طالب نشط',
+  //   gradient: 'from-blue-500/20 via-indigo-500/10 to-card',
+  //   accentColor: 'text-blue-500 border-blue-500/30 bg-blue-500/10',
+  //   icon: GraduationCap,
+  // },
+  // {
+  //   id: 'dan-clinic',
+  //   categoryEn: 'HealthTech System',
+  //   categoryAr: 'نظام إدارة العيادات',
+  //   titleEn: 'Dan Clinic Manager',
+  //   titleAr: 'نظام عيادات دان الطبي',
+  //   summaryEn: 'Smart appointment booking, electronic medical records & billing portal.',
+  //   summaryAr: 'حجز مواعيد ذكي، ملفات طبية إلكترونية، ونظام فواتير متكامل للعيادات.',
+  //   metricEn: 'Zero Booking Conflicts',
+  //   metricAr: 'تنظيم الحجوزات بنسبة 100%',
+  //   gradient: 'from-purple-500/20 via-pink-500/10 to-card',
+  //   accentColor: 'text-purple-500 border-purple-500/30 bg-purple-500/10',
+  //   icon: Stethoscope,
+  // },
+  id: 1,
+    categoryEn: 'Privacy-First SaaS MVP',
+    categoryAr: 'تطبيق ويب فائق الخصوصية',
+    titleEn: 'Prodeeers Converter',
+    titleAr: 'منصة بروديرز لتحويل الصور',
+    summaryEn: 'Browser-based HEIC to JPG converter with zero server uploads & clean UI.',
+    summaryAr: 'تحويل صور HEIC إلى JPG داخل المتصفح مباشرة دون رفعها للسيرفر.',
+    metricEn: 'Lighthouse 98/100',
+    metricAr: 'سرعة 98/100 •',
     gradient: 'from-teal-500/20 via-emerald-500/10 to-card',
     accentColor: 'text-teal-500 border-teal-500/30 bg-teal-500/10',
-    icon: Layers,
+    icon: ImageIcon,
   },
   {
-    id: 'payment-recovery',
-    categoryEn: 'FinTech & Billing',
-    categoryAr: 'أنظمة الدفع والتحصيل',
-    titleEn: 'Smart Payment Recovery',
-    titleAr: 'نظام استرداد المدفوعات الذكي',
-    summaryEn: 'Automated failed-payment retry engine & subscription analytics dashboard.',
-    summaryAr: 'محرك آلي لاستعادة المدفوعات المتعثرة ولوحة تحليلات للاشتراكات.',
-    metricEn: '+24% Revenue Saved',
-    metricAr: 'استعادة 24% من الإيرادات',
+    id: 2,
+    categoryEn: 'Custom Laravel SaaS',
+    categoryAr: 'منصة SaaS تعليمية',
+    titleEn: 'Eduokul Platform',
+    titleAr: 'منصة إديوكول الرقمية',
+    summaryEn: 'Secure Laravel SaaS with admin panel, auth & protected download flow.',
+    summaryAr: 'نظام Laravel متكامل بلوحة تحكم وحماية كاملة للملفات ومنع مشاركة الروابط.',
+    metricEn: 'Protected Downloads',
+    metricAr: 'تنزيلات محمية',
+    gradient: 'from-blue-500/20 via-indigo-500/10 to-card',
+    accentColor: 'text-blue-500 border-blue-500/30 bg-blue-500/10',
+    icon: ShieldCheck,
+  },
+  {
+    id: 3,
+    categoryEn: 'Laravel & FinTech Fix',
+    categoryAr: 'إصلاح الأنظمة وبوابات الدفع',
+    titleEn: 'Platform & Payment Recovery',
+    titleAr: 'إنقاذ منصة وإصلاح الدفع',
+    summaryEn: 'Fixed Paddle payment webhooks, Cloudflare R2 storage & access limits.',
+    summaryAr: 'إعادة ربط بوابة الدفع Paddle وحل مشاكل تخزين Cloudflare R2 دون توقف.',
+    metricEn: 'Paddle Billing Migration & Workflow Recovery',
+    metricAr: 'نقل نظام الفواتير في Paddle واستعادة سير العمل',
     gradient: 'from-amber-500/20 via-orange-500/10 to-card',
     accentColor: 'text-amber-500 border-amber-500/30 bg-amber-500/10',
     icon: CreditCard,
   },
   {
-    id: 'eduokul',
-    categoryEn: 'EdTech Ecosystem',
-    categoryAr: 'منصة تعليمية متكاملة',
-    titleEn: 'Eduokul LMS',
-    titleAr: 'منصة إديوكول التعليمية',
-    summaryEn: 'Interactive learning management system with live exams & student tracking.',
-    summaryAr: 'نظام إدارة تعلم تفاعلي مع اختبارات ذكية وتتبع دقيق لأداء الطلاب.',
-    metricEn: '10k+ Active Students',
-    metricAr: '+10 آلاف طالب نشط',
-    gradient: 'from-blue-500/20 via-indigo-500/10 to-card',
-    accentColor: 'text-blue-500 border-blue-500/30 bg-blue-500/10',
-    icon: GraduationCap,
+    id: 4,
+    categoryEn: 'Enterprise Admin System',
+    categoryAr: 'لوحة تحكم وإدارة مؤسسات',
+    titleEn: 'Non-Profit Management Portal',
+    titleAr: 'نظام إدارة المؤسسات الخيرية',
+    summaryEn: 'Scalable Laravel dashboard with RBAC permissions & data analytics.',
+    summaryAr: 'لوحة تحكم مركزية بـ Laravel مع نظام صلاحيات دقيق وتحليلات فورية.',
+    metricEn: 'Management Dashboard',
+    metricAr: 'لوحة تحكم إدارية',
+    gradient: 'from-emerald-500/20 via-green-500/10 to-card',
+    accentColor: 'text-emerald-500 border-emerald-500/30 bg-emerald-500/10',
+    icon: LayoutDashboard,
   },
   {
-    id: 'dan-clinic',
-    categoryEn: 'HealthTech System',
-    categoryAr: 'نظام إدارة العيادات',
-    titleEn: 'Dan Clinic Manager',
-    titleAr: 'نظام عيادات دان الطبي',
-    summaryEn: 'Smart appointment booking, electronic medical records & billing portal.',
-    summaryAr: 'حجز مواعيد ذكي، ملفات طبية إلكترونية، ونظام فواتير متكامل للعيادات.',
-    metricEn: 'Zero Booking Conflicts',
-    metricAr: 'تنظيم الحجوزات بنسبة 100%',
+    id: 5,
+    categoryEn: 'UI/UX Concept • Bilingual',
+    categoryAr: 'نموذج تصميم • ثنائي اللغة',
+    titleEn: 'Dental Clinic Website',
+    titleAr: 'موقع عيادة أسنان تعريفي',
+    summaryEn: 'Bilingual (AR/EN) clinic showcase with doctors, map & booking form.',
+    summaryAr: 'موقع تعريفي باللغتين يعرض الخدمات والأطباء والخريطة ونموذج الحجز.',
+    metricEn: 'Bilingual • RTL Support',
+    metricAr: 'ثنائي اللغة • دعم الكتابة من اليمين إلى اليسار',
     gradient: 'from-purple-500/20 via-pink-500/10 to-card',
     accentColor: 'text-purple-500 border-purple-500/30 bg-purple-500/10',
     icon: Stethoscope,
+  },
+  {
+    id: 6,
+    categoryEn: 'Personal Brand & Portfolio Website',
+    categoryAr: 'الهوية الشخصية والمواقع الاحترافية',
+    titleEn: 'Ghada Abdullah Full-Stack Developer Portfolio',
+    titleAr: ' غادة عبدالله الموقع الشخصي ومعرض الأعمال',
+    summaryEn: 'High-converting bilingual developer portfolio built for speed & SEO.',
+    summaryAr: 'موقع تعريفي بيعي ثنائي اللغة مصمم بأعلى معايير السرعة ومحركات البحث.',
+    metricEn: 'Bilingual • Interactive UI • Responsive Design',
+    metricAr: 'ثنائي اللغة • واجهة تفاعلية • تصميم متجاوب',
+    gradient: 'from-cyan-500/20 via-sky-500/10 to-card',
+    accentColor: 'text-cyan-500 border-cyan-500/30 bg-cyan-500/10',
+    icon: Sparkles,
   },
 ]
 
@@ -142,15 +229,17 @@ export function ProjectOrbit3D() {
 
   return (
     <div 
-      className="relative w-full max-w-5xl mx-auto pt-6 pb-8 select-none"
+      className="relative w-full max-w-5xl mx-auto pt-0 pb-8 select-none"
       onMouseEnter={() => setIsPaused(true)}
       onMouseLeave={() => setIsPaused(false)}
     >
       {/* هالة إضاءة خفيفة خلف البطاقة النشطة */}
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[340px] sm:w-[500px] h-[220px] bg-primary/15 blur-[90px] rounded-full pointer-events-none" />
-
+      
       {/* مسرح العرض ثلاثي الأبعاد */}
-      <div className="relative h-[330px] sm:h-[360px] flex items-center justify-center perspective-1200 overflow-visible">
+      {/* <div className="relative h-[330px] sm:h-[360px] flex items-center justify-center perspective-1200 overflow-visible"> */}
+        <div className="relative h-[290px] sm:h-[310px] flex items-center justify-center perspective-1200 overflow-visible">
+
         {orbitProjects.map((project, index) => {
           const Icon = project.icon
           const isActive = index === activeIndex
@@ -214,14 +303,28 @@ export function ProjectOrbit3D() {
                   <span>{language === 'ar' ? project.metricAr : project.metricEn}</span>
                 </div>
 
-                <a
+                {/* <a
                   href={`#projects`}
                   onClick={(e) => e.stopPropagation()}
                   className="inline-flex items-center gap-1 text-xs sm:text-sm font-bold text-primary hover:underline"
                 >
                   <span>{language === 'ar' ? 'تفاصيل المشروع' : 'Case Study'}</span>
                   {isRTL ? <ArrowUpLeft className="w-4 h-4" /> : <ArrowUpRight className="w-4 h-4" />}
+                </a> */}
+                                <a
+                  href={`?project=${project.id}#projects`}
+                  onClick={(e) => {
+                    e.stopPropagation()
+                    window.dispatchEvent(
+                      new CustomEvent('open-project-case-study', { detail: project.id })
+                    )
+                  }}
+                  className="inline-flex items-center gap-1 text-xs sm:text-sm font-bold text-primary hover:underline"
+                >
+                  <span>{language === 'ar' ? 'تفاصيل المشروع' : 'Case Study'}</span>
+                  {isRTL ? <ArrowUpLeft className="w-4 h-4" /> : <ArrowUpRight className="w-4 h-4" />}
                 </a>
+
               </div>
             </div>
           )

@@ -7,18 +7,21 @@ import { projectsData, type ProjectItem } from '@/data/projects'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import {
-  ArrowUpRight,
+   ArrowUpRight,
   ArrowUpLeft,
   CheckCircle2,
+  ChevronLeft,
+  ChevronRight,
+  Images,
   Maximize2,
-  Monitor,
-  Smartphone,
   Sparkles,
-  Tablet,
   X,
   AlertCircle,
   Wrench,
   TrendingUp,
+  Monitor,
+  Smartphone,
+  Tablet,
 } from 'lucide-react'
 import { cn } from '@/lib/utils'
 
@@ -26,7 +29,32 @@ export function Projects() {
   const { language, isRTL } = useLanguage()
   const isAr = language === 'ar'
   const [selectedProject, setSelectedProject] = useState<ProjectItem | null>(null)
-  const [zoomedImage, setZoomedImage] = useState<string | null>(null)
+  // const [zoomedImage, setZoomedImage] = useState<string | null>(null)
+  const [lightboxIndex, setLightboxIndex] = useState<number | null>(null)
+
+const activeGallery = selectedProject?.gallery || []
+
+const handleNextImage = () => {
+  if (lightboxIndex === null || activeGallery.length === 0) return
+  setLightboxIndex((prev) => (prev! + 1) % activeGallery.length)
+}
+
+const handlePrevImage = () => {
+  if (lightboxIndex === null || activeGallery.length === 0) return
+  setLightboxIndex((prev) => (prev! - 1 + activeGallery.length) % activeGallery.length)
+}
+
+useEffect(() => {
+  if (lightboxIndex === null) return
+  const handleKeyDown = (e: KeyboardEvent) => {
+    if (e.key === 'Escape') setLightboxIndex(null)
+    if (e.key === 'ArrowRight') handleNextImage()
+    if (e.key === 'ArrowLeft') handlePrevImage()
+  }
+  window.addEventListener('keydown', handleKeyDown)
+  return () => window.removeEventListener('keydown', handleKeyDown)
+}, [lightboxIndex, activeGallery.length])
+
   const cardRefs = useRef<(HTMLDivElement | null)[]>([])
 
   useEffect(() => {
@@ -56,11 +84,42 @@ export function Projects() {
     return () => window.removeEventListener('scroll', handleScroll)
   }, [])
 
+  // 1. فتح دراسة الحالة تلقائياً عند الضغط عليها من البطاقات الدوارة في الهيرو
+  useEffect(() => {
+    const openProjectById = (projectId: string | null) => {
+      if (!projectId) return
+      const found = projectsData.find((p) => p.id === projectId)
+      if (found) {
+        setSelectedProject(found)
+      }
+    }
+
+    const params = new URLSearchParams(window.location.search)
+    openProjectById(params.get('project'))
+
+    const handleCustomOpen = (event: Event) => {
+      const customEvent = event as CustomEvent<string>
+      openProjectById(customEvent.detail)
+    }
+
+    window.addEventListener('open-project-case-study', handleCustomOpen)
+    return () => window.removeEventListener('open-project-case-study', handleCustomOpen)
+  }, [])
+
+  // 2. دالة إغلاق النافذة المنبثقة وتنظيف الرابط
+  const handleCloseModal = () => {
+    setSelectedProject(null)
+    setLightboxIndex(null)
+    const url = new URL(window.location.href)
+    if (url.searchParams.has('project')) {
+      url.searchParams.delete('project')
+      window.history.replaceState({}, '', url.pathname + url.hash)
+    }
+  }
   return (
     <section id="projects" className="py-20 lg:py-28 relative">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* رأس القسم */}
-        
         <div className="max-w-3xl mx-auto text-center space-y-4 mb-16">
           <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-primary/10 border border-primary/25 text-primary text-sm font-bold">
             <Sparkles className="w-4 h-4" />
@@ -104,6 +163,12 @@ export function Projects() {
                       )}
                     >
                       <div className="flex flex-wrap items-center gap-2">
+  <span className="text-xs font-extrabold px-3 py-1 rounded-full bg-primary/10 text-primary border border-primary/20">
+    0{index + 1} • {content.category}
+  </span>
+</div>
+
+                      {/* <div className="flex flex-wrap items-center gap-2">
                         <span className="text-xs font-extrabold px-3 py-1 rounded-full bg-primary/10 text-primary border border-primary/20">
                           0{index + 1} • {content.category}
                         </span>
@@ -121,8 +186,26 @@ export function Projects() {
                             </>
                           )}
                         </span>
-                      </div>
+                      </div> */}
+                      {/* {project.mockupType === 'multi-device' ? (
+  <>
+    <Monitor className="w-3 h-3 text-primary" />
+    <Tablet className="w-3 h-3 text-primary" />
+    <Smartphone className="w-3 h-3 text-primary" />
+  </>
+) : project.mockupType === 'laptop-mobile' ? (
+  <>
+    <Monitor className="w-3 h-3 text-primary" />
+    <Smartphone className="w-3 h-3 text-primary" />
+  </>
+) : (
+  <>
+    <Monitor className="w-3 h-3 text-primary" />
+    <span>Desktop App</span>
+  </>
+)} */}
 
+                   
                       <h3 className="text-2xl sm:text-3xl font-extrabold text-foreground leading-snug group-hover:text-primary transition-colors">
                         {content.title}
                       </h3>
@@ -151,7 +234,7 @@ export function Projects() {
                         >
                           <span className="flex items-center gap-2 text-white">
                             <Maximize2 className="w-4 h-4" />
-                            <span>{isAr ? 'اقرأ دراسة الحالة الكاملة' : 'Read Full Case Study'}</span>
+                            <span>{isAr ? 'اقرأ تفاصيل المشروع' : 'View Project Details'}</span>
                             {isRTL ? <ArrowUpLeft className="w-4 h-4" /> : <ArrowUpRight className="w-4 h-4" />}
                           </span>
                         </Button>
@@ -159,85 +242,43 @@ export function Projects() {
                     </div>
 
                     {/* الموك أب الاحترافي */}
-                    <div
-                      className={cn(
-                        'lg:col-span-7 relative rounded-2xl p-5 sm:p-7 bg-gradient-to-br border border-border/60 overflow-hidden',
-                        project.accentColor,
-                        isRTL ? 'lg:order-1' : 'lg:order-2'
-                      )}
-                    >
-                      {project.mockupType === 'multi-device' ? (
-                        <div className="relative h-[260px] sm:h-[320px] flex items-center justify-center" dir="ltr">
-                          {/* شاشة الكمبيوتر */}
-                          <div className="w-[82%] sm:w-[78%] rounded-xl border-2 border-slate-700/80 bg-slate-900 shadow-2xl overflow-hidden transition-transform duration-500 group-hover:scale-[1.02]">
-                            <div className="h-5 bg-slate-800 px-3 flex items-center gap-1.5">
-                              <span className="w-2 h-2 rounded-full bg-rose-500/80" />
-                              <span className="w-2 h-2 rounded-full bg-amber-500/80" />
-                              <span className="w-2 h-2 rounded-full bg-emerald-500/80" />
-                            </div>
-                            <div className="relative aspect-[16/10] w-full bg-slate-950">
-                              <Image
-                                src={project.images.desktop}
-                                alt={content.title}
-                                fill
-                                className="object-cover object-top"
-                              />
-                            </div>
-                          </div>
+                    {/* صورة المشروع المباشرة داخل إطار متصفح أنيق */}
+<div
+  className={cn(
+    'lg:col-span-7',
+    isRTL ? 'lg:order-1' : 'lg:order-2'
+  )}
+>
+  <div
+    dir="ltr"
+    className="w-full rounded-2xl border border-border/90 bg-slate-950 shadow-2xl overflow-hidden transition-transform duration-500 group-hover:scale-[1.015]"
+  >
+    {/* شريط متصفح علوي بسيط */}
+    <div className="h-8 bg-slate-900/95 border-b border-slate-800 px-4 flex items-center justify-between">
+      <div className="flex items-center gap-1.5">
+        <span className="w-2.5 h-2.5 rounded-full bg-rose-500/80" />
+        <span className="w-2.5 h-2.5 rounded-full bg-amber-500/80" />
+        <span className="w-2.5 h-2.5 rounded-full bg-emerald-500/80" />
+      </div>
+      <span className="text-[11px] font-medium text-slate-400 truncate max-w-[200px]">
+        {content.title}
+      </span>
+      <span className="w-8" />
+    </div>
 
-                          {/* جهاز الآيباد */}
-                          <div className="absolute left-1 sm:left-3 bottom-2 w-[30%] sm:w-[28%] rounded-xl border-2 border-slate-700 bg-slate-900 shadow-2xl overflow-hidden transition-transform duration-500 group-hover:-translate-x-1 group-hover:-translate-y-1">
-                            <div className="relative aspect-[3/4] w-full bg-slate-950">
-                              <Image
-                                src={project.images.tablet || project.images.desktop}
-                                alt={`${content.title} Tablet`}
-                                fill
-                                className="object-cover object-top"
-                              />
-                            </div>
-                          </div>
-                          {/* الهاتف الذكي */}
-                          <div className="absolute right-2 sm:right-5 bottom-1 w-[19%] sm:w-[17%] rounded-2xl border-[3px] border-slate-800 bg-slate-900 shadow-2xl overflow-hidden transition-transform duration-500 group-hover:translate-x-1 group-hover:-translate-y-1.5">
-                            <div className="h-2.5 bg-slate-900 flex justify-center items-center">
-                              <span className="w-6 h-1 rounded-full bg-slate-700" />
-                            </div>
-                            <div className="relative aspect-[9/18] w-full bg-slate-950">
-                              <Image
-                                src={project.images.mobile || project.images.desktop}
-                                alt={`${content.title} Mobile`}
-                                fill
-                                className="object-cover object-top"
-                              />
-                            </div>
-                          </div>
-                        </div>
-                      ) : (
-                        /* موك أب سطح المكتب فقط */
-                        <div className="relative py-2 flex flex-col items-center justify-center" dir="ltr">
-                          <div className="w-full max-w-[520px] rounded-2xl border-[4px] border-slate-800 bg-slate-900 shadow-2xl overflow-hidden transition-transform duration-500 group-hover:scale-[1.02]">
-                            <div className="h-6 bg-slate-800 px-3.5 flex items-center justify-between">
-                              <div className="flex items-center gap-1.5">
-                                <span className="w-2.5 h-2.5 rounded-full bg-rose-500/80" />
-                                <span className="w-2.5 h-2.5 rounded-full bg-amber-500/80" />
-                                <span className="w-2.5 h-2.5 rounded-full bg-emerald-500/80" />
-                              </div>
-                              <span className="text-[10px] font-mono text-slate-400">https://system.app</span>
-                              <span className="w-8" />
-                            </div>
-                            <div className="relative aspect-[16/10] w-full bg-slate-950">
-                              <Image
-                                src={project.images.desktop}
-                                alt={content.title}
-                                fill
-                                className="object-cover object-top"
-                              />
-                            </div>
-                          </div>
-                          <div className="w-20 h-4 bg-gradient-to-b from-slate-700 to-slate-800 rounded-b-sm" />
-                          <div className="w-36 h-1.5 bg-slate-700 rounded-full shadow-md" />
-                        </div>
-                      )}
-                    </div>
+    {/* صورة المشروع كاملة وواضحة بجميع جوانبها */}
+    <div className="relative w-full bg-slate-950">
+      <Image
+        src={project.images.desktop}
+        alt={content.title}
+        width={1200}
+        height={750}
+        className="w-full h-auto object-contain block"
+      />
+    </div>
+  </div>
+</div>
+
                   </div>
                 </div>
               </div>
@@ -307,14 +348,14 @@ export function Projects() {
                     step.image ? (
                       <div key={i} className="rounded-2xl overflow-hidden border border-border bg-background">
                         <div
-                          onClick={() => setZoomedImage(step.image!)}
+                          onClick={() => setLightboxIndex(0)}
                           className="relative aspect-[16/9] w-full cursor-zoom-in group/img bg-slate-950"
                         >
                           <Image
                             src={step.image}
                             alt={isAr ? step.captionAr : step.captionEn}
                             fill
-                            className="object-contain"
+                            className="object-contain object-center"
                           />
                           <div className="absolute bottom-3 right-3 px-3 py-1 rounded-full bg-black/70 text-white text-xs opacity-0 group-hover/img:opacity-100 transition-opacity">
                             {isAr ? 'انقر للتكبير' : 'Click to enlarge'}
@@ -375,7 +416,7 @@ export function Projects() {
       )}
 
         {/* نافذة تكبير الصورة */}
-      {zoomedImage && (
+      {/* {zoomedImage && (
         <div
           className="fixed inset-0 z-[60] bg-black/90 flex items-center justify-center p-4"
           onClick={() => setZoomedImage(null)}
@@ -385,7 +426,7 @@ export function Projects() {
               src={zoomedImage}
               alt="Zoomed preview"
               fill
-              className="object-contain"
+              className="object-contain object-center"
             />
             <button
               onClick={() => setZoomedImage(null)}
@@ -396,7 +437,85 @@ export function Projects() {
             </button>
           </div>
         </div>
+      )} */}
+            {/* معرض الصور التفاعلي الاحترافي (Lightbox Gallery) */}
+      {lightboxIndex !== null && activeGallery[lightboxIndex] && (
+        <div
+          dir="ltr"
+          className="fixed inset-0 z-[60] bg-black/95 backdrop-blur-md flex flex-col justify-between p-4 sm:p-6 select-none"
+          onClick={() => setLightboxIndex(null)}
+        >
+          {/* الشريط العلوي: عنوان/وصف الصورة + زر الإغلاق */}
+          <div
+            className="flex items-center justify-between gap-4 max-w-6xl w-full mx-auto text-white"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <p className="text-sm sm:text-base font-bold text-slate-100 truncate">
+              {isAr
+                ? activeGallery[lightboxIndex].titleAr
+                : activeGallery[lightboxIndex].titleEn}
+            </p>
+
+            <button
+              type="button"
+              onClick={() => setLightboxIndex(null)}
+              aria-label="Close gallery"
+              className="w-10 h-10 rounded-full bg-white/10 hover:bg-white/20 border border-white/15 flex items-center justify-center text-white transition-colors cursor-pointer shrink-0"
+            >
+              <X className="w-5 h-5" />
+            </button>
+          </div>
+
+          {/* منطقة عرض الصورة في المنتصف */}
+          <div
+            className="relative flex-1 max-w-5xl w-full mx-auto my-4 flex items-center justify-center overflow-hidden"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <Image
+              src={activeGallery[lightboxIndex].image}
+              alt={
+                isAr
+                  ? activeGallery[lightboxIndex].titleAr
+                  : activeGallery[lightboxIndex].titleEn
+              }
+              fill
+              sizes="90vw"
+              priority
+              className="object-contain rounded-xl"
+            />
+          </div>
+
+          {/* الشريط السفلي: أزرار التمرير + العداد (01 / 05) */}
+          <div
+            className="flex items-center justify-between max-w-6xl w-full mx-auto pt-2"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <button
+              type="button"
+              onClick={handlePrevImage}
+              aria-label="Previous image"
+              className="w-11 h-11 rounded-full bg-white/10 hover:bg-white/20 border border-white/15 flex items-center justify-center text-white transition-colors cursor-pointer"
+            >
+              <ChevronLeft className="w-5 h-5" />
+            </button>
+
+            <span className="text-sm sm:text-base font-mono font-bold tracking-widest text-slate-300">
+              {String(lightboxIndex + 1).padStart(2, '0')} /{' '}
+              {String(activeGallery.length).padStart(2, '0')}
+            </span>
+
+            <button
+              type="button"
+              onClick={handleNextImage}
+              aria-label="Next image"
+              className="w-11 h-11 rounded-full bg-white/10 hover:bg-white/20 border border-white/15 flex items-center justify-center text-white transition-colors cursor-pointer"
+            >
+              <ChevronRight className="w-5 h-5" />
+            </button>
+          </div>
+        </div>
       )}
+
     </section>
   )
 }
