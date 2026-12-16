@@ -162,17 +162,19 @@ const orbitProjects: OrbitProject[] = [
   },
   {
     id: 6,
-    categoryEn: 'Personal Brand & Portfolio Website',
-    categoryAr: 'الهوية الشخصية والمواقع الاحترافية',
-    titleEn: 'Ghada Abdullah Full-Stack Developer Portfolio',
-    titleAr: ' غادة عبدالله الموقع الشخصي ومعرض الأعمال',
-    summaryEn: 'High-converting bilingual developer portfolio built for speed & SEO.',
-    summaryAr: 'موقع تعريفي بيعي ثنائي اللغة مصمم بأعلى معايير السرعة ومحركات البحث.',
-    metricEn: 'Bilingual • Interactive UI • Responsive Design',
-    metricAr: 'ثنائي اللغة • واجهة تفاعلية • تصميم متجاوب',
+    categoryEn: 'Personal Brand & Developer Portfolio',
+    categoryAr: 'العلامة الشخصية ومعرض أعمال المطور',
+    titleEn: 'Ghada Abdullah — Bilingual Developer Portfolio',
+    titleAr: 'غادة عبدالله — موقع شخصي ثنائي اللغة',
+    summaryEn: 'A bilingual portfolio showcasing my web development services, project case studies, and direct client inquiry options.',
+    summaryAr: 'موقع شخصي ثنائي اللغة لعرض خدماتي البرمجية، ودراسات حالة المشاريع، وتسهيل تواصل العملاء معي.',
+    metricEn: 'Arabic & English • Dark/Light • Responsive',
+    metricAr: 'عربي وإنجليزي • داكن وفاتح • متجاوب',
     gradient: 'from-cyan-500/20 via-sky-500/10 to-card',
     accentColor: 'text-cyan-500 border-cyan-500/30 bg-cyan-500/10',
     icon: Code2,
+  
+
   },
 ]
 
