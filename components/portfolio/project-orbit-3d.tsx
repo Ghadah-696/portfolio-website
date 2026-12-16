@@ -13,7 +13,7 @@ import {
   ArrowUpLeft,
   Sparkles,
   ShieldCheck,
-  
+  Code2 ,
   CheckCircle2
 } from 'lucide-react'
 import { cn } from '@/lib/utils'
@@ -116,7 +116,7 @@ const orbitProjects: OrbitProject[] = [
     metricAr: 'تنزيلات محمية',
     gradient: 'from-blue-500/20 via-indigo-500/10 to-card',
     accentColor: 'text-blue-500 border-blue-500/30 bg-blue-500/10',
-    icon: ShieldCheck,
+    icon: Code2,
   },
   {
     id: 3,
@@ -172,7 +172,7 @@ const orbitProjects: OrbitProject[] = [
     metricAr: 'ثنائي اللغة • واجهة تفاعلية • تصميم متجاوب',
     gradient: 'from-cyan-500/20 via-sky-500/10 to-card',
     accentColor: 'text-cyan-500 border-cyan-500/30 bg-cyan-500/10',
-    icon: Sparkles,
+    icon: Code2,
   },
 ]
 

@@ -16,6 +16,7 @@ import {
   UserCheck,
   Users,
   Wrench,
+  Layers
 } from 'lucide-react'
 import { cn } from '@/lib/utils'
 
@@ -332,7 +333,9 @@ export function Services() {
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="max-w-3xl mx-auto text-center space-y-4 mb-14">
           <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-primary/10 border border-primary/25 text-primary text-sm font-bold">
-            <Sparkles className="w-4 h-4" />
+            {/* <Sparkles className="w-4 h-4" /> */}
+           <Layers className="w-4 h-4 text-primary" />
+
             <span>{isAr ? 'الخدمات البرمجية' : 'Services'}</span>
           </div>
           <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-foreground tracking-tight">

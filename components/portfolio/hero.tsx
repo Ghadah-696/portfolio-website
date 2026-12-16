@@ -28,7 +28,9 @@ export function Hero() {
        <div className="max-w-5xl mx-auto text-center space-y-5">
   {/* شارة الحالة والتخصص */}
   <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-primary/15 border border-primary/40 text-ring text-sm font-semibold">
-    <Sparkles className="w-4 h-4 text-ring" />
+    {/* <Sparkles className="w-4 h-4 text-ring" /> */}
+    <span className="w-2 h-2 rounded-full bg-primary shrink-0" />
+
     <span>
       {language === 'ar'
         ? 'غادة عبدالله • مطورة مواقع وتطبيقات ويب متكاملة (Full-Stack)'
