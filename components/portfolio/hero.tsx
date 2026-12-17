@@ -62,7 +62,7 @@ export function Hero() {
   {/* الفقرة التعريفية الواضحة */}
   <p className="text-base sm:text-lg text-muted-foreground leading-relaxed max-w-3xl mx-auto text-pretty">
     {language === 'ar'
-      ? 'أنا غادة عبدالله، مطورة مستقلة. أبني مواقع الأعمال ولوحات التحكم وتطبيقات الويب بحسابات مستخدمين ومدفوعات، وأصلح مشاريع Laravel القائمة وأطورها. تتعامل معي مباشرة من أول رسالة حتى التسليم'
+      ? ' أبني مواقع الأعمال ولوحات التحكم وتطبيقات الويب بحسابات مستخدمين ومدفوعات، وأصلح مشاريع Laravel القائمة وأطورها. تتعامل معي مباشرة من أول رسالة حتى التسليم'
       : ' I build business websites, admin dashboards and web apps with user accounts and payments, and I fix or extend existing Laravel projects. You work directly with me.'}
   </p>
 
