@@ -2,97 +2,101 @@
 
 import { useLanguage } from '@/lib/i18n'
 import { cn } from '@/lib/utils'
-import { ShieldCheck, Zap, Layers, MessageSquareHeart, Sparkles } from 'lucide-react'
-
-const valueCards = [
-  {
-    icon: Layers,
-    titleAr: 'بنية قابلة للتوسع',
-    titleEn: 'Built to Scale',
-    descAr: 'أكواد نظيفة ومنظمة تسمح لمشروعك بالنمو واستقبال آلاف المستخدمين دون الحاجة لإعادة بنائه.',
-    descEn: 'Clean, modular architecture designed to grow smoothly with your user base without costly rewrites.',
-  },
-  {
-    icon: Zap,
-    titleAr: 'سرعة وأداء فائق',
-    titleEn: 'High-Speed Performance',
-    descAr: 'تحسين شامل لسرعة الصفحات وقواعد البيانات لضمان تجربة سلسة ترفع معدل تحويل الزوار إلى عملاء.',
-    descEn: 'Optimized queries and fast-loading interfaces that keep users engaged and boost conversion rates.',
-  },
-  {
-    icon: ShieldCheck,
-    titleAr: 'أمان وحماية متكاملة',
-    titleEn: 'Production-Grade Security',
-    descAr: 'تطبيق أعلى معايير الحماية للمدفوعات وبيانات العملاء منذ اليوم الأول للإطلاق.',
-    descEn: 'Strict security best practices for authentication, payments, and user data from day one.',
-  },
-  {
-    icon: MessageSquareHeart,
-    titleAr: 'تواصل واضح وشفاف',
-    titleEn: 'Transparent Communication',
-    descAr: 'تحديثات دورية واضحة باللغة التي تفهمها، بعيداً عن المصطلحات التقنية المعقدة.',
-    descEn: 'Clear, proactive progress updates in plain business language—no confusing tech jargon.',
-  },
-]
 
 export function About() {
-  const { t, language, isRTL } = useLanguage()
+  const { language, isRTL } = useLanguage()
   const isAr = language === 'ar'
 
+  const facts = [
+    {
+      labelAr: 'التخصص الأساسي',
+      labelEn: 'CORE STACK',
+      valueAr: 'PHP, Laravel & React',
+      valueEn: 'PHP, Laravel & React',
+    },
+    {
+      labelAr: 'لغات العمل',
+      labelEn: 'LANGUAGES',
+      valueAr: 'العربية والإنجليزية (RTL / LTR)',
+      valueEn: 'Arabic & English (RTL / LTR)',
+    },
+    {
+      labelAr: 'المنطقة الزمنية',
+      labelEn: 'TIMEZONE',
+      valueAr: 'UTC+3 • متابعة كتابية منتظمة',
+      valueEn: 'UTC+3 • Regular Written Updates',
+    },
+    {
+      labelAr: 'أسلوب العمل',
+      labelEn: 'COLLABORATION',
+      valueAr: 'تواصل مباشر من الاتفاق حتى التسليم',
+      valueEn: 'Direct 1-on-1 from Scope to Handover',
+    },
+  ]
+
   return (
-    <section id="about" className="py-20 lg:py-28 relative">
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid lg:grid-cols-12 gap-12 lg:gap-14 items-center">
-          {/* العمود الأول: النص التعريفي المركز */}
+    <section id="about" className="py-20 lg:py-28 border-t border-border/40 relative">
+      <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="grid lg:grid-cols-12 gap-10 lg:gap-16 items-start">
+          
+          {/* الجانب الأول: النص التعريفي المفتوح على الخلفية */}
           <div
             className={cn(
-              'lg:col-span-5 space-y-6',
+              'lg:col-span-7 space-y-5',
               isRTL ? 'text-right' : 'text-left'
             )}
           >
-            <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-primary/10 border border-primary/25 text-primary text-xs sm:text-sm font-bold">
-              <Sparkles className="w-4 h-4" />
-              <span>{isAr ? 'لماذا تعمل معي؟' : 'Why Work With Me'}</span>
+            <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-primary/10 border border-primary/25 text-primary text-xs font-bold">
+              <span className="w-2 h-2 rounded-full bg-primary shrink-0" />
+              <span>{isAr ? 'عني' : 'About Me'}</span>
             </div>
 
-            <h2 className="text-3xl sm:text-4xl lg:text-[40px] font-extrabold text-foreground tracking-tight leading-tight">
-              {t('about.title')}
+            <h2 className="text-2xl sm:text-3xl lg:text-[34px] font-extrabold text-foreground tracking-tight leading-snug">
+              {isAr
+                ? 'أنا غادة عبدالله، مطورة مواقع وتطبيقات ويب مستقلة.'
+                : 'I’m Ghada Abdullah, a freelance Full Stack Web Developer.'}
             </h2>
 
             <div className="space-y-4 text-sm sm:text-base text-muted-foreground leading-relaxed">
-              <p className="text-foreground/95 font-medium">{t('about.p1')}</p>
-              <p>{t('about.p2')}</p>
-              <p>{t('about.p3')}</p>
+              <p>
+                {isAr
+                  ? 'أبني مواقع الأعمال، لوحات التحكم المخصصة، وأنظمة الويب باستخدام PHP و Laravel وتقنيات الواجهات الحديثة، مع خبرة تمتد لأكثر من 3 سنوات في تطوير المشاريع والعمل المباشر مع العملاء.'
+                  : 'I build business websites, custom admin dashboards, and web applications using PHP, Laravel, and modern frontend tools—backed by 3+ years of building web projects and working directly with clients.'}
+              </p>
+
+              <p>
+                {isAr
+                  ? 'أحرص على الوضوح في كل خطوة: نتفق على المطلوب والمدة قبل البدء، وتستلم في النهاية الكود المصدري، الملفات، وبيانات الوصول المتفق عليها بالكامل.'
+                  : 'I keep things clear from the start: we agree on the exact scope and timeline before writing code, and at the end you receive all agreed source files and access credentials.'}
+              </p>
             </div>
           </div>
 
-          {/* العمود الثاني: شبكة بطاقات القيمة التجارية (2x2 Bento Grid) */}
-          <div className="lg:col-span-7 grid sm:grid-cols-2 gap-5">
-            {valueCards.map((card) => {
-              const Icon = card.icon
-              return (
+          {/* الجانب الثاني: قائمة حقائق بخطوط أفقية رفيعة (مستوحاة من التصميم النظيف) */}
+          <div className="lg:col-span-5 lg:pt-10">
+            <div className="divide-y divide-border/70 border-y border-border/70">
+              {facts.map((item) => (
                 <div
-                  key={card.titleEn}
+                  key={item.labelEn}
                   className={cn(
-                    'group rounded-3xl bg-card border border-border/80 hover:border-primary/40 p-6 sm:p-7 shadow-lg shadow-black/5 dark:shadow-black/20 hover:-translate-y-1 transition-all duration-300',
+                    'py-4 flex items-center justify-between gap-4',
                     isRTL ? 'text-right' : 'text-left'
                   )}
                 >
-                  <div className="w-11 h-11 rounded-2xl bg-primary/10 text-primary flex items-center justify-center mb-5 group-hover:bg-primary group-hover:text-white transition-colors duration-300">
-                    <Icon className="w-5 h-5" />
-                  </div>
-
-                  <h3 className="text-base sm:text-lg font-extrabold text-foreground mb-2">
-                    {isAr ? card.titleAr : card.titleEn}
-                  </h3>
-
-                  <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed">
-                    {isAr ? card.descAr : card.descEn}
-                  </p>
+                  <span className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground shrink-0">
+                    {isAr ? item.labelAr : item.labelEn}
+                  </span>
+                  <span
+                    className="text-xs sm:text-sm font-bold text-foreground"
+                    dir={item.labelEn === 'CORE STACK' ? 'ltr' : undefined}
+                  >
+                    {isAr ? item.valueAr : item.valueEn}
+                  </span>
                 </div>
-              )
-            })}
+              ))}
+            </div>
           </div>
+
         </div>
       </div>
     </section>

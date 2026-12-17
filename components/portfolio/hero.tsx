@@ -27,22 +27,30 @@ export function Hero() {
 
        <div className="max-w-5xl mx-auto text-center space-y-5">
   {/* شارة الحالة والتخصص */}
-  <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-primary/15 border border-primary/40 text-ring text-sm font-semibold">
-    {/* <Sparkles className="w-4 h-4 text-ring" /> */}
+  {/* <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-primary/15 border border-primary/40 text-ring text-sm font-semibold">
+   
     <span className="w-2 h-2 rounded-full bg-primary shrink-0" />
 
-    {/* <span>
-      {language === 'ar'
-        ? 'غادة عبدالله • مطورة مواقع وتطبيقات ويب متكاملة (Full-Stack)'
-        : 'Ghada Abdullah • Full-Stack Laravel Developer'}
-    </span> */}
+   
     <span>
       {language === 'ar'
-        ? 'مطورة مستقله · PHP & Laravel'
+        ? 'مطورة مستقلة · PHP & Laravel'
         : 'Independent Developer · PHP & Laravel'}
     </span>
      
-  </div>
+  </div> */}
+{/* شارة التوافر بالنقطة الخضراء النابضة */}
+<div className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-primary/10 border border-primary/25 text-xs sm:text-sm font-medium text-foreground">
+  <span className="relative flex h-2.5 w-2.5 shrink-0">
+    <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary opacity-75" />
+    <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-primary" />
+  </span>
+  <span>
+    {language === 'ar'
+      ? 'متاحة حالياً لاستقبال مشاريع جديدة'
+      : 'Currently available for new projects'}
+  </span>
+</div>
 
   {/* العنوان الرئيسي الموجه للبيع */}
   <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-foreground tracking-tight leading-[1.2] text-balance">
@@ -62,8 +70,8 @@ export function Hero() {
   {/* الفقرة التعريفية الواضحة */}
   <p className="text-base sm:text-lg text-muted-foreground leading-relaxed max-w-3xl mx-auto text-pretty">
     {language === 'ar'
-      ? ' أبني مواقع الأعمال ولوحات التحكم وتطبيقات الويب بحسابات مستخدمين ومدفوعات، وأصلح مشاريع Laravel القائمة وأطورها. تتعامل معي مباشرة من أول رسالة حتى التسليم'
-      : ' I build business websites, admin dashboards and web apps with user accounts and payments, and I fix or extend existing Laravel projects. You work directly with me.'}
+      ? ' أبني مواقع الشركات ولوحات التحكم وأنظمة الويب بحسابات مستخدمين وربط مع بوابات الدفع، وأصلح مشاريع Laravel القائمة وأطوّرها. تتعامل معي مباشرة من البداية حتى التسليم.'
+      : ' I build company websites, admin dashboards, and web apps with user accounts and payments. I also fix and extend existing Laravel projects. You’ll work directly with me.'}
   </p>
 
   {/* أزرار اتخاذ القرار (CTA) */}
@@ -101,7 +109,33 @@ export function Hero() {
 
         {/* شريط الثقة والإحصائيات المختصرة */}
         <div className="max-w-4xl mx-auto mt-4 pt-8 border-t border-border/80">
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 text-center">
+        {/* سطر الحقائق العملي والاحترافي */}
+<div className="inline-flex flex-wrap items-center justify-center gap-x-3 sm:gap-x-4 gap-y-2 px-4 sm:px-6 py-2.5 rounded-2xl sm:rounded-full bg-card/60 backdrop-blur-md border border-border/70 text-xs sm:text-sm font-medium text-muted-foreground shadow-sm">
+  <span className="inline-flex items-center gap-1.5 text-foreground font-semibold">
+    <span className="w-2 h-2 rounded-full bg-primary shrink-0" />
+    {language === 'ar' ? 'تطوير Laravel & React' : 'Laravel & React'}
+  </span>
+
+  <span className="text-border select-none">•</span>
+
+  <span>
+    {language === 'ar' ? 'واجهات عربية وإنجليزية' : 'Bilingual UI (AR/EN)'}
+  </span>
+
+  <span className="text-border select-none">•</span>
+
+  <span>
+    {language === 'ar' ? 'توقيت UTC+3' : 'UTC+3 Timezone'}
+  </span>
+
+  <span className="text-border select-none">•</span>
+
+  <span>
+    {language === 'ar' ? 'رد خلال 24 ساعة' : 'Replies within 24h'}
+  </span>
+</div>
+
+          {/* <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 text-center">
             <div className="flex items-center justify-center gap-3 p-3 rounded-2xl bg-card/60 border border-border/60">
               <div className="p-2.5 rounded-xl bg-primary/10 text-primary">
                 <Zap className="w-5 h-5" />
@@ -137,7 +171,7 @@ export function Hero() {
                 </div>
               </div>
             </div>
-          </div>
+          </div> */}
         </div>
       </div>
     </section>

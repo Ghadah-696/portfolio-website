@@ -11,7 +11,7 @@ const navItems = [
   { key: 'nav.services', href: '/#services' },
   { key: 'nav.projects', href: '/#projects' },
   { key: 'nav.testimonials', href: '/#testimonials' },
-  // { key: 'nav.about', href: '#about' },
+  { key: 'nav.about', href: '#about' },
    { key: 'nav.contact', href: '/#contact' },
 ]
 
@@ -65,7 +65,7 @@ export function Header() {
                     {/* Logo */}
           <a
             href="#"
-            className="flex items-center gap-3 group shrink-0"
+            className="flex items-center gap-3 group  min-w-0"
           >
             {/* أيقونة دائرية بسيطة وواضحة لحرفي GH */}
             <div
@@ -76,20 +76,40 @@ export function Header() {
                 GH
               </span>
             </div>
-<div className={cn('flex flex-col min-w-0', isRTL ? 'text-right' : 'text-left')}>
+{/* <div className={cn('flex flex-col min-w-0', isRTL ? 'text-right' : 'text-left')}>
   <span className="text-sm sm:text-[17px] font-semibold text-foreground tracking-tight leading-tight truncate">
+    {language === 'ar' ? 'غادة عبدالله' : 'Ghada Abdullah'}
+  </span>
+
+  
+  <span
+  className={cn(
+    'font-medium text-muted-foreground mt-0.5 truncate',
+    language === 'ar'
+      ? 'text-[11px] sm:text-xs tracking-normal'
+      : 'text-[9px] sm:text-[11px] uppercase tracking-[0.05em] sm:tracking-[0.14em]'
+  )}
+>
+  {language === 'ar' ? 'مطورة مواقع وتطبيقات ويب' : 'Full Stack Web Developer'}
+</span>
+</div> */}
+<div className={cn('flex flex-col min-w-0 ps-0.5', isRTL ? 'text-right' : 'text-left')}>
+  <span className="text-[15px] sm:text-[17px] font-semibold text-foreground tracking-tight leading-snug">
     {language === 'ar' ? 'غادة عبدالله' : 'Ghada Abdullah'}
   </span>
 
   <span
     className={cn(
-      'text-[9px] sm:text-[11px] font-medium text-muted-foreground mt-0.5 truncate',
-      language === 'ar' ? 'tracking-normal' : 'uppercase tracking-[0.05em] sm:tracking-[0.14em]'
+      'font-medium text-muted-foreground leading-normal',
+      language === 'ar'
+        ? 'text-[11px] sm:text-xs tracking-normal'
+        : 'text-[9px] sm:text-[11px] uppercase tracking-[0.04em] sm:tracking-[0.14em]'
     )}
   >
     {language === 'ar' ? 'مطورة مواقع وتطبيقات ويب' : 'Full Stack Web Developer'}
   </span>
 </div>
+
 
           </a>
 

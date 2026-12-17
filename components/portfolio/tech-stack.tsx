@@ -5,57 +5,108 @@ import { useLanguage } from '@/lib/i18n'
 import { cn } from '@/lib/utils'
 import { Compass, Layers, Code2, Rocket, CheckCircle2, FileCheck2 } from 'lucide-react'
 
+// const processSteps = [
+//    {
+//     step: '01',
+//     tagAr: 'فهم المتطلبات',
+//     tagEn: 'UNDERSTANDING YOUR REQUIREMENTS',
+//     icon: Compass,
+//     titleAr: 'أفهم متطلبات مشروعك',
+//     titleEn: 'Understanding Your Requirements',
+//     descAr: 'أتعرف على فكرتك وأهدافك، وأناقش معك الوظائف المطلوبة والتفاصيل الأساسية لتحديد نطاق العمل بوضوح.',
+//     descEn: 'I learn about your idea and goals, and discuss the required features and core details with you to clearly define the project scope.',
+//     deliverableAr: 'المخرج: متطلبات واضحة ونطاق عمل متفق عليه.',
+//     deliverableEn: 'Deliverable: Clear requirements and an agreed scope of work.',
+//   },
+//   {
+//     step: '02',
+//     tagAr: 'التخطيط والاتفاق',
+//     tagEn: 'PLANNING & AGREEMENT',
+//     icon: FileCheck2,
+//     titleAr: 'الاتفاق على خطة التنفيذ',
+//     titleEn: 'Planning & Agreement',
+//     descAr: 'أحدد الحل التقني المناسب، والتكلفة، والمدة المتوقعة، وأولويات التنفيذ قبل البدء بالعمل.',
+//     descEn: 'I define the right technical solution, cost, estimated timeline, and implementation priorities before starting development.',
+//     deliverableAr: 'المخرج: خطة تنفيذ وتفاصيل المشروع المتفق عليها.',
+//     deliverableEn: 'Deliverable: Implementation plan and agreed project details.',
+//   },
+//   {
+//     step: '03',
+//     tagAr: 'التطوير والتكامل',
+//     tagEn: 'DEVELOPMENT & INTEGRATION',
+//     icon: Code2,
+//     titleAr: 'التطوير والتنفيذ',
+//     titleEn: 'Development & Integration',
+//     descAr: 'أبدأ بتطوير الوظائف المطلوبة، وإنشاء قواعد البيانات ولوحات التحكم وتنفيذ التكاملات البرمجية حسب نطاق المشروع.',
+//     descEn: 'I start developing the required features, building databases and admin dashboards, and implementing integrations according to the project scope.',
+//     deliverableAr: 'المخرج: نسخة عملية من المشروع للمراجعة.',
+//     deliverableEn: 'Deliverable: A working version of the project for review.',
+//   },
+//   {
+//     step: '04',
+//     tagAr: 'الاختبار والتسليم',
+//     tagEn: 'TESTING & DELIVERY',
+//     icon: CheckCircle2,
+//     titleAr: 'الاختبار والتسليم',
+//     titleEn: 'Testing & Delivery',
+//     descAr: 'أختبر الوظائف والتوافق مع الأجهزة والمتصفحات، وأعالج المشكلات المكتشفة، ثم أنشر المشروع وأسلمك الملفات وبيانات الوصول المتفق عليها.',
+//     descEn: 'I test functionality and compatibility across devices and browsers, resolve any discovered issues, then deploy the project and hand over the agreed files and access credentials.',
+//     deliverableAr: 'المخرج: مشروع مكتمل وجاهز للتسليم.',
+//     deliverableEn: 'Deliverable: A complete project ready for handover.',
+//   },
+
+// ]
 const processSteps = [
-   {
+  {
     step: '01',
-    tagAr: 'فهم المتطلبات',
-    tagEn: 'UNDERSTANDING YOUR REQUIREMENTS',
+    tagAr: 'البداية وفهم الفكرة',
+    tagEn: 'DISCOVERY & REQUIREMENTS',
     icon: Compass,
-    titleAr: 'أفهم متطلبات مشروعك',
-    titleEn: 'Understanding Your Requirements',
-    descAr: 'أتعرف على فكرتك وأهدافك، وأناقش معك الوظائف المطلوبة والتفاصيل الأساسية لتحديد نطاق العمل بوضوح.',
-    descEn: 'I learn about your idea and goals, and discuss the required features and core details with you to clearly define the project scope.',
+    titleAr: 'شاركني فكرتك وأهداف مشروعك',
+    titleEn: 'Share Your Idea & Requirements',
+    descAr: 'وصف بسيط لما تريد تحقيقه أو أمثلة لمواقع تعجبك يكفي لنبدأ. أناقش معك الوظائف الأساسية وأساعدك في توضيح الصورة الكاملة حتى لو لم يكن لديك تصور تقني محدد.',
+    descEn: 'A simple overview of your goals or examples you like is enough to start. I discuss core features with you and help clarify the vision—even without a technical spec.',
     deliverableAr: 'المخرج: متطلبات واضحة ونطاق عمل متفق عليه.',
-    deliverableEn: 'Deliverable: Clear requirements and an agreed scope of work.',
+    deliverableEn: 'Deliverable: Clear requirements and an agreed scope.',
   },
   {
     step: '02',
     tagAr: 'التخطيط والاتفاق',
     tagEn: 'PLANNING & AGREEMENT',
     icon: FileCheck2,
-    titleAr: 'الاتفاق على خطة التنفيذ',
-    titleEn: 'Planning & Agreement',
-    descAr: 'أحدد الحل التقني المناسب، والتكلفة، والمدة المتوقعة، وأولويات التنفيذ قبل البدء بالعمل.',
-    descEn: 'I define the right technical solution, cost, estimated timeline, and implementation priorities before starting development.',
-    deliverableAr: 'المخرج: خطة تنفيذ وتفاصيل المشروع المتفق عليها.',
-    deliverableEn: 'Deliverable: Implementation plan and agreed project details.',
+    titleAr: 'الاتفاق على خطة التنفيذ والتكلفة',
+    titleEn: 'Agree on Plan, Timeline & Cost',
+    descAr: 'أراجع متطلباتك وأحدد الحل التقني المناسب، التكلفة النهائية، والمدة المتوقعة، مع ترتيب أولويات التنفيذ بوضوح قبل بدء البرمجة.',
+    descEn: 'I review your requirements and define the right technical solution, final cost, estimated timeline, and implementation priorities before writing code.',
+    deliverableAr: 'المخرج: خطة تنفيذ وجدول زمني متفق عليه.',
+    deliverableEn: 'Deliverable: Agreed implementation plan and timeline.',
   },
   {
     step: '03',
     tagAr: 'التطوير والتكامل',
     tagEn: 'DEVELOPMENT & INTEGRATION',
     icon: Code2,
-    titleAr: 'التطوير والتنفيذ',
-    titleEn: 'Development & Integration',
-    descAr: 'أبدأ بتطوير الوظائف المطلوبة، وإنشاء قواعد البيانات ولوحات التحكم وتنفيذ التكاملات البرمجية حسب نطاق المشروع.',
-    descEn: 'I start developing the required features, building databases and admin dashboards, and implementing integrations according to the project scope.',
-    deliverableAr: 'المخرج: نسخة عملية من المشروع للمراجعة.',
-    deliverableEn: 'Deliverable: A working version of the project for review.',
+    titleAr: 'بناء المشروع ولوحات التحكم',
+    titleEn: 'Development & Integrations',
+    descAr: 'أبدأ بتطوير الواجهات والوظائف المطلوبة، وبناء قواعد البيانات ولوحات التحكم وربط بوابات الدفع مع إطلاعك على التقدم خطوة بخطوة.',
+    descEn: 'I build the interfaces and required features, set up databases and admin panels, and integrate payment gateways while keeping you updated.',
+    deliverableAr: 'المخرج: نسخة تجريبية حية للمراجعة.',
+    deliverableEn: 'Deliverable: A working staging version for review.',
   },
   {
     step: '04',
     tagAr: 'الاختبار والتسليم',
     tagEn: 'TESTING & DELIVERY',
     icon: CheckCircle2,
-    titleAr: 'الاختبار والتسليم',
-    titleEn: 'Testing & Delivery',
-    descAr: 'أختبر الوظائف والتوافق مع الأجهزة والمتصفحات، وأعالج المشكلات المكتشفة، ثم أنشر المشروع وأسلمك الملفات وبيانات الوصول المتفق عليها.',
-    descEn: 'I test functionality and compatibility across devices and browsers, resolve any discovered issues, then deploy the project and hand over the agreed files and access credentials.',
-    deliverableAr: 'المخرج: مشروع مكتمل وجاهز للتسليم.',
-    deliverableEn: 'Deliverable: A complete project ready for handover.',
+    titleAr: 'الاختبار الشامل والإطلاق النهائي',
+    titleEn: 'Testing & Final Handover',
+    descAr: 'أختبر الأداء والتوافق على مختلف الأجهزة والمتصفحات، أعالج أي ملاحظات، ثم أنشر المشروع وأسلمك كامل الملفات وبيانات الوصول.',
+    descEn: 'I test performance and responsiveness across devices, resolve any feedback, deploy the project, and hand over all files and credentials.',
+    deliverableAr: 'المخرج: مشروع مكتمل وجاهز للتشغيل.',
+    deliverableEn: 'Deliverable: Complete project ready for launch.',
   },
-
 ]
+
 
 export function TechStack() {
   const { language, isRTL } = useLanguage()
@@ -108,7 +159,7 @@ export function TechStack() {
             {/* الشارة الصغيرة */}
             <div className="inline-flex items-center gap-2 text-xs sm:text-sm font-extrabold tracking-widest uppercase text-primary">
               <span className="w-2 h-2 rounded-full bg-primary animate-pulse" />
-              <span>{isAr ? 'كيف نعمل معاً' : 'HOW WE WORK'}</span>
+              <span>{isAr ? 'كيف أعمل معك' : 'HOW I WORK'}</span>
             </div>
 
             {/* العنوان الرئيسي */}

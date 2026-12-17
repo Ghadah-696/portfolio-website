@@ -233,7 +233,7 @@ export function Contact() {
                 <div className="flex items-center gap-2">
                   <Clock className="w-5 h-5 text-primary shrink-0" />
                   <h3 className="text-base sm:text-lg font-extrabold text-foreground">
-                    {isAr ? 'مكالمة استكشافية مجانية • 15 دقيقة' : 'Discovery Free Call • 15 Mins'}
+                    {isAr ? 'مكالمة مجانية • 15 دقيقة' : 'Free 15-minute call'}
                   </h3>
                 </div>
 

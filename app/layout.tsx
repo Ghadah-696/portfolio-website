@@ -37,9 +37,9 @@ export const metadata: Metadata = {
   openGraph: {
     type: 'website',
     locale: 'en_US',
-    title: 'Ghada.Dev | Full Stack Laravel & SaaS Developer',
+    title: 'Ghada Abdullah | Full Stack Web Developer',
     description: 'Building scalable SaaS applications, custom web platforms, and reliable payment integrations.',
-    siteName: 'Ghada.Dev',
+    siteName: 'Ghada Abdullah',
     images: [
       {
         url: '/og-image.png',
@@ -51,7 +51,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Ghada.Dev | Full Stack Laravel & SaaS Developer',
+    title: 'Ghada Abdullah | Full Stack Web Developer',
     description: 'Building scalable SaaS applications and modern web systems.',
     images: ['/og-image.png'],
   },

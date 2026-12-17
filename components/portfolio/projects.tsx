@@ -146,6 +146,7 @@ useEffect(() => {
 
             return (
               <div
+               id={`project-${project.id}`}
                 key={project.id}
                 ref={(el) => {
                   cardRefs.current[index] = el
