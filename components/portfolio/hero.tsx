@@ -31,24 +31,30 @@ export function Hero() {
     {/* <Sparkles className="w-4 h-4 text-ring" /> */}
     <span className="w-2 h-2 rounded-full bg-primary shrink-0" />
 
-    <span>
+    {/* <span>
       {language === 'ar'
         ? 'غادة عبدالله • مطورة مواقع وتطبيقات ويب متكاملة (Full-Stack)'
         : 'Ghada Abdullah • Full-Stack Laravel Developer'}
+    </span> */}
+    <span>
+      {language === 'ar'
+        ? 'مطورة مستقله · PHP & Laravel'
+        : 'Independent Developer · PHP & Laravel'}
     </span>
+     
   </div>
 
   {/* العنوان الرئيسي الموجه للبيع */}
   <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-foreground tracking-tight leading-[1.2] text-balance">
     {language === 'ar' ? (
       <>
-        مواقع عصرية وتطبيقات Laravel مخصصة {' '}
-        <span className="text-primary block sm:inline">مصممة لتنمية أعمالك</span>
+       مواقع للأعمال وتطبيقات {' '}
+        <span className="text-primary block sm:inline"> Laravel مخصصة</span>
       </>
     ) : (
       <>
-        Modern Websites & Custom Laravel Web Apps {' '}
-        <span className="text-primary">Built to Grow Your Business</span>
+        Business websites and custom {' '}
+        <span className="text-primary">Laravel applications</span>
       </>
     )}
   </h1>
@@ -56,8 +62,8 @@ export function Hero() {
   {/* الفقرة التعريفية الواضحة */}
   <p className="text-base sm:text-lg text-muted-foreground leading-relaxed max-w-3xl mx-auto text-pretty">
     {language === 'ar'
-      ? 'أساعد الشركات ورواد الأعمال والمشاريع الناشئة على تحويل الزوار إلى عملاء فعليين من خلال منتجات رقمية عالية الأداء. بدءاً من صفحات الهبوط الاحترافية ومواقع الشركات، وصولاً إلى تطبيقات Laravel القابلة للتوسع، والنماذج الأولية (SaaS MVPs)، والربط البرمجي (APIs)—احصل على حلول سريعة، متجاوبة، ومهيأة لمحركات البحث ومصممة خصيصاً لتحقيق أهدافك.'
-      : 'Helping businesses, startups, and entrepreneurs turn visitors into clients through high-performing digital products. From custom landing pages and business websites to scalable Laravel applications, SaaS MVPs, and API integrations—get fast, responsive, and SEO-ready solutions tailored to your goals.'}
+      ? 'أنا غادة عبدالله، مطورة مستقلة. أبني مواقع الأعمال ولوحات التحكم وتطبيقات الويب بحسابات مستخدمين ومدفوعات، وأصلح مشاريع Laravel القائمة وأطورها. تتعامل معي مباشرة من أول رسالة حتى التسليم'
+      : ' I build business websites, admin dashboards and web apps with user accounts and payments, and I fix or extend existing Laravel projects. You work directly with me.'}
   </p>
 
   {/* أزرار اتخاذ القرار (CTA) */}
@@ -68,7 +74,7 @@ export function Hero() {
       className="h-12 px-7 rounded-2xl text-base font-bold bg-primary text-white hover:bg-white hover:text-primary hover:-translate-y-0.5 shadow-lg shadow-primary/25 transition-all"
     >
       <a href="#contact" className="flex items-center gap-2">
-        <span>{language === 'ar' ? 'ابدأ مشروعك الآن' : 'Start Your Project'}</span>
+        <span>{language === 'ar' ? 'حدّثني عن مشروعك' : 'Tell me about your project'}</span>
         {isRTL ? <ArrowUpLeft className="w-5 h-5" /> : <ArrowUpRight className="w-5 h-5" />}
       </a>
     </Button>
@@ -81,7 +87,7 @@ export function Hero() {
     >
       <a href="#projects" className="flex items-center gap-2">
         <Layers className="w-5 h-5 text-primary group-hover:text-white transition-colors" />
-        <span>{language === 'ar' ? 'استعرض الأعمال' : 'Explore Projects'}</span>
+        <span>{language === 'ar' ? 'استعرض الأعمال' : 'See my work'}</span>
       </a>
     </Button>
   </div>

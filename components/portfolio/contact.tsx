@@ -19,7 +19,7 @@ import {
 import { cn } from '@/lib/utils'
 
 // رابط حدث Calendly الخاص بك
-const CALENDLY_URL = 'https://calendly.com/ghadahalkam990/15min'
+const CALENDLY_URL = 'https://calendly.com/ghadahalkam990/30min'
 
 // ضعي مفتاح Web3Forms المجاني هنا لاستقبال الرسائل على بريدك مباشرة
 const WEB3FORMS_ACCESS_KEY = 'e5dfcc76-eb6f-4659-85a1-bb06fcffed24'

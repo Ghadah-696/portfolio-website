@@ -125,10 +125,12 @@ useEffect(() => {
           <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-primary/10 border border-primary/25 text-primary text-sm font-bold">
             {/* <Sparkles className="w-4 h-4" /> */}
             <BadgeCheck className="w-4 h-4 text-primary" />
-            <span>{isAr ? 'نماذج أعمال حقيقية' : 'Proven Track Record'}</span>
+            {/* <span>{isAr ? 'نماذج أعمال حقيقية' : 'Proven Track Record'}</span> */}
+            <span>{isAr ? 'أعمال مختارة' : 'SELECTED WORK'}</span>
           </div>
           <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-foreground tracking-tight">
-            {isAr ? 'دراسات حالة ومشاريع منفذة' : 'Featured Case Studies'}
+            {/* {isAr ? 'دراسات حالة ومشاريع منفذة' : 'Featured Case Studies'} */}
+            {isAr ? ' دراسات حالة ونماذج أعمال' : 'Featured Case Studies'}
           </h2>
           <p className="text-base sm:text-lg text-muted-foreground leading-relaxed">
             {isAr

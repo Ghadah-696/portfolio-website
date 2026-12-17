@@ -317,7 +317,7 @@ export const projectsData: ProjectItem[] = [
       },
     ],
     en: {
-      category: 'Client Project • Admin Dashboard / ERP',
+      category: 'Full-Stack System • Admin Dashboard / ERP',
       title: 'Non-Profit Management System',
       shortDesc:
         'A centralized Full-Stack Laravel administrative platform built to manage donations, documents, categories, impact records, and role-based permissions.',
@@ -333,7 +333,7 @@ export const projectsData: ProjectItem[] = [
       ],
     },
     ar: {
-      category: 'مشروع عميل • لوحة تحكم ونظام ERP إداري',
+      category: '• نظام متكامل • لوحة تحكم / ERP',
       title: 'نظام إدارة المؤسسات الخيرية (Non-Profit ERP)',
       shortDesc:
         'منصة إدارية متكاملة مطوّرة بـ Laravel لإدارة العمليات الداخلية للمؤسسات الخيرية، تشمل التبرعات، الوثائق، التصنيفات، سجلات الأثر، ونظام الصلاحيات.',

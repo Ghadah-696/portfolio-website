@@ -49,7 +49,9 @@ export function Header() {
             : "bg-card/40 dark:bg-card/35 border-border/60 shadow-lg shadow-black/5 dark:shadow-black/25 ring-1 ring-black/5 dark:ring-white/10"
         )}
       >
-        <div className="flex items-center justify-between h-[68px] px-4 sm:px-6 gap-2">
+        {/* <div className="flex items-center justify-between h-[68px] px-4 sm:px-6 gap-2 "> */}
+        <div className="flex items-center justify-between h-[68px] px-3 sm:px-6 gap-1.5 sm:gap-2.5">
+
           {/* Logo
           <a 
             href="#" 
@@ -74,20 +76,21 @@ export function Header() {
                 GH
               </span>
             </div>
+<div className={cn('flex flex-col min-w-0', isRTL ? 'text-right' : 'text-left')}>
+  <span className="text-sm sm:text-[17px] font-semibold text-foreground tracking-tight leading-tight truncate">
+    {language === 'ar' ? 'غادة عبدالله' : 'Ghada Abdullah'}
+  </span>
 
-            {/* الاسم والمسمى الوظيفي */}
-            <div className={cn('flex flex-col leading-tight', isRTL ? 'text-right' : 'text-left')}>
-              {/* <span className="text-[19px] sm:text-base font-extrabold text-foreground group-hover:text-primary transition-colors">
-                {language === 'ar' ? 'غادة عبدالله' : 'Ghada Abdullah'}
-              </span> */}
-              <span className="text-base sm:text-lg font-black tracking-tight text-foreground group-hover:text-primary transition-colors">
-               {language === 'ar' ? 'غادة عبدالله' : 'Ghada Abdullah'}
-        </span>
+  <span
+    className={cn(
+      'text-[9px] sm:text-[11px] font-medium text-muted-foreground mt-0.5 truncate',
+      language === 'ar' ? 'tracking-normal' : 'uppercase tracking-[0.05em] sm:tracking-[0.14em]'
+    )}
+  >
+    {language === 'ar' ? 'مطورة مواقع وتطبيقات ويب' : 'Full Stack Web Developer'}
+  </span>
+</div>
 
-              <span className="text-[11px] font-bold tracking-wider uppercase text-muted-foreground">
-                {language === 'ar' ? 'مطورة برمجيات Full-Stack' : 'Full-Stack Developer'}
-              </span>
-            </div>
           </a>
 
 
@@ -148,14 +151,14 @@ export function Header() {
               </a>
             </Button>
 
-            {/* Mobile & Tablet Menu Button */}
             <button
-              className="lg:hidden p-2 rounded-xl bg-background/60 border border-border/70 text-foreground hover:bg-card transition-colors"
-              onClick={() => setIsMenuOpen(!isMenuOpen)}
-              aria-label="Toggle menu"
-            >
-              {isMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
-            </button>
+  className="lg:hidden shrink-0 p-1.5 sm:p-2 rounded-xl bg-background/60 border border-border/70 text-foreground hover:bg-card transition-colors"
+  onClick={() => setIsMenuOpen(!isMenuOpen)}
+  aria-label="Toggle menu"
+>
+  {isMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+</button>
+
           </div>
         </div>
 
