@@ -13,6 +13,7 @@ const navItems = [
   { key: 'nav.testimonials', href: '/#testimonials' },
   { key: 'nav.about', href: '#about' },
    { key: 'nav.contact', href: '/#contact' },
+  //  { key: 'nav.faq', href: '/#faq' },
 ]
 
 export function Header() {

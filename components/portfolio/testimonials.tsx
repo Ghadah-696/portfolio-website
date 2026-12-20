@@ -3,7 +3,7 @@
 import { useState } from 'react'
 import { useLanguage } from '@/lib/i18n'
 import { cn } from '@/lib/utils'
-import { Star, ExternalLink, CheckCircle2, Quote } from 'lucide-react'
+import { Star, ExternalLink, CheckCircle2, Quote, Repeat } from 'lucide-react'
 
 interface VerifiedReview {
   id: string
@@ -16,12 +16,32 @@ interface VerifiedReview {
   verifyUrl: string
   quoteAr?: string
   quoteEn?: string
+  highlightsAr?: string[]
+  highlightsEn?: string[]
   endorsementsAr?: string[]
   endorsementsEn?: string[]
+  repeatClientBadgeAr?: string
+  repeatClientBadgeEn?: string
   date: string
 }
 
 const verifiedReviews: VerifiedReview[] = [
+  {
+    id: 'paddle-fix',
+    projectAr: 'إصلاح بعض الأخطاء في موقع مبني بـ Laravel وبوابة الدفع',
+    projectEn: 'Laravel System & Paddle Billing Fix',
+    clientAr: 'Adam Y. • المغرب',
+    clientEn: 'Adam Y. • Morocco',
+    country: '🇲🇦',
+    platform: 'Mostaql',
+    // ⚠️ استبدلي الرابط برابط صفحة التقييم أو المشروع الموثق على مستقل
+    verifyUrl: 'https://mostaql.com',
+    quoteAr:
+      '5 سنوات على مستقل لأول مرة أجد شخصاً بهذه المهارة وهذا الإتقان وهذا التعامل. تحليل وتقارير احترافية لكل خطوة تقوم بها، جد سعيد بتجربتي معك التي دامت شهراً من التواصل اليومي وإصلاح مشاكل في موقعي حتى وصلنا لنهاية رائعة.',
+    quoteEn:
+      '5 years on Mostaql and for the first time I found someone with this level of skill, mastery, and professionalism. Professional analysis and reports for every step, very happy with our month-long daily collaboration fixing issues on my site until we reached a great outcome. (Translated from Arabic)',
+    date: 'Mostaql Verified',
+  },
   {
     id: 'prodeeers',
     projectAr: 'تطوير المرحلة الأولى من منصة Prodeeers.com',
@@ -30,6 +50,7 @@ const verifiedReviews: VerifiedReview[] = [
     clientEn: 'Client from Turkey',
     country: '🇹🇷',
     platform: 'Upwork',
+    // ⚠️ استبدلي الرابط برابط ملفك الشخصي المباشر على Upwork حيث يظهر سجل العقود
     verifyUrl: 'https://upwork.com',
     quoteEn:
       'Ghada meticulously creates the code. She shares the process and delivers a successful result.',
@@ -39,56 +60,38 @@ const verifiedReviews: VerifiedReview[] = [
       'Solution Oriented',
       'Clear Communicator',
       'Detail Oriented',
-      'Accountable for Outcomes',
     ],
     endorsementsAr: [
       'تركيز على الحلول',
       'تواصل واضح',
       'دقة في التفاصيل',
-      'التزام بالنتائج',
     ],
+    repeatClientBadgeAr: 'عميل متكرر (3 عقود إجمالاً)',
+    repeatClientBadgeEn: 'Repeat Client (3 Total Contracts)',
     date: 'Apr 2026',
-  },
-  {
-    id: 'paddle-fix',
-    projectAr: 'إصلاح بعض الأخطاء في موقع مبني بـ Laravel وبوابة الدفع',
-    projectEn: 'Laravel System & Paddle Billing Fix',
-    clientAr: 'Adam Y. • عميل من المغرب',
-    clientEn: 'Adam Y. • Client from Morocco',
-    country: '🇲🇦',
-    platform: 'Mostaql',
-    verifyUrl: 'https://mostaql.com',
-    quoteAr:
-      '5 سنوات على مستقل لأول مرة أجد شخصاً بهذه المهارة وهذا الإتقان وهذا التعامل. تحليل وتقارير احترافية لكل خطوة تقوم بها، جد سعيد بتجربتي معك التي دامت شهراً من التواصل اليومي وإصلاح مشاكل في موقعي حتى وصلنا لنهاية رائعة.',
-    quoteEn:
-      '5 years on Mostaql and for the first time I found someone with this level of skill, mastery, and professionalism. Professional analysis and reports for every step, very happy with our month-long daily collaboration fixing issues on my site until we reached a great outcome. (Translated from Arabic)',
-    endorsementsAr: [
-      'الاحترافية بالتعامل 5.0',
-      'التواصل والمتابعة 5.0',
-      'جودة العمل المسلّم 5.0',
-      'الخبرة بمجال المشروع 5.0',
-      'التسليم في الموعد 5.0',
-      'التعامل معه مرّة أخرى 5.0',
-    ],
-    // endorsementsEn: [
-    //   'Professionalism 5.0',
-    //   'Communication & Follow-up 5.0',
-    //   'Quality of Work 5.0',
-    //   'Domain Expertise 5.0',
-    //   'On-Time Delivery 5.0',
-    //   'Would Hire Again 5.0',
-    // ],
-    date: 'Mostaql Verified',
   },
   {
     id: 'eduokul',
     projectAr: 'تطوير موقع Laravel ولوحة تحكم (منصة Eduokul)',
     projectEn: 'Laravel Website & Admin Panel (Eduokul)',
-    clientAr: 'عميل من تركيا (عقدان مكتملان)',
-    clientEn: 'Client from Turkey (2 Completed Contracts)',
+    clientAr: 'عميل من تركيا',
+    clientEn: 'Client from Turkey',
     country: '🇹🇷',
     platform: 'Upwork',
+    // ⚠️ استبدلي الرابط برابط ملفك الشخصي المباشر على Upwork حيث يظهر سجل العقود
     verifyUrl: 'https://upwork.com',
+    highlightsAr: [
+      'بناء لوحة تحكم متكاملة لإدارة المحتوى والعمليات.',
+      'تطوير نظام لإدارة المستخدمين والصلاحيات.',
+      'تأمين وحماية التحميلات والملفات للوصول المصرح به فقط.',
+    ],
+    highlightsEn: [
+      'Built a comprehensive admin dashboard for content and operations.',
+      'Developed a role-based user management system.',
+      'Implemented protected downloads for authorized access only.',
+    ],
+    repeatClientBadgeAr: 'عميل متكرر (3 عقود إجمالاً)',
+    repeatClientBadgeEn: 'Repeat Client (3 Total Contracts)',
     date: 'Jan – Jul 2026',
   },
 ]
@@ -117,10 +120,10 @@ export function Testimonials() {
             {isAr ? 'ماذا قال العملاء' : 'What clients said'}
           </h2>
 
-          <p className="text-sm sm:text-base text-muted-foreground">
+          <p className="text-sm sm:text-base text-muted-foreground font-medium">
             {isAr
-              ? 'تقييمات حقيقية وموثقة من عقود مكتملة على منصتي Upwork ومستقل.'
-              : 'Real, verifiable 5.0 ★ ratings from completed contracts on Upwork and Mostaql.'}
+              ? '4 عقود مكتملة على Upwork ومستقل، وكلها بتقييم 5.0'
+              : '4 completed contracts on Upwork and Mostaql, all rated 5.0 ★'}
           </p>
         </div>
 
@@ -128,8 +131,10 @@ export function Testimonials() {
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 items-stretch">
           {verifiedReviews.map((review) => {
             const quote = isAr ? review.quoteAr : review.quoteEn
+            const highlights = (isAr ? review.highlightsAr : review.highlightsEn) ?? []
             const endorsements = (isAr ? review.endorsementsAr : review.endorsementsEn) ?? []
-            const isLongQuote = Boolean(quote && quote.length > 130)
+            const repeatBadge = isAr ? review.repeatClientBadgeAr : review.repeatClientBadgeEn
+            const isLongQuote = Boolean(quote && quote.length > 150)
             const isExpanded = Boolean(expandedIds[review.id])
 
             return (
@@ -140,17 +145,18 @@ export function Testimonials() {
                   isRTL ? 'text-right' : 'text-left'
                 )}
               >
+                {/* القسم العلوي: النجوم + نص التقييم الأساسي */}
                 <div className="space-y-4">
-                  {/* النجوم الصفراء + المنصة */}
+                  {/* الصف العلوي: النجوم واسم المنصة بحجم صغير */}
                   <div className="flex items-center justify-between gap-2">
                     <div className="flex items-center gap-1" dir="ltr">
                       {[...Array(5)].map((_, i) => (
                         <Star
                           key={i}
-                          className="w-4 h-4 fill-amber-400 text-amber-400"
+                          className="w-3.5 h-3.5 fill-amber-400 text-amber-400"
                         />
                       ))}
-                      <span className="text-xs font-bold text-foreground ms-1.5">5.0</span>
+                      <span className="text-xs font-bold text-foreground ms-1">5.0</span>
                     </div>
 
                     <span className="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-muted text-muted-foreground border border-border/60">
@@ -158,30 +164,17 @@ export function Testimonials() {
                     </span>
                   </div>
 
-                  {/* اسم المشروع المرتبط بالتقييم */}
-                  <div>
-                    <h3 className="text-base font-bold text-foreground leading-snug">
-                      {isAr ? review.projectAr : review.projectEn}
-                    </h3>
-                    <p className="text-xs text-muted-foreground mt-1 flex items-center gap-1.5 flex-wrap">
-                      {/* <span>{review.country}</span> */}
-                      <span>{isAr ? review.clientAr : review.clientEn}</span>
-                      {/* <span>•</span> */}
-                      {/* <span dir="ltr">{review.date}</span> */}
-                    </p>
-                  </div>
-
-                  {/* نص المراجعة مع أيقونة تنصيص بارزة وزر قراءة المزيد */}
+                  {/* نص التقييم بخط أكبر كعنصر أساسي، أو نقاط الإنجاز لبطاقة Eduokul */}
                   {quote ? (
-                    <div className="pt-1 space-y-2">
+                    <div className="pt-1 space-y-2.5">
                       <div className="w-8 h-8 rounded-lg bg-primary/10 text-primary flex items-center justify-center">
                         <Quote className={cn('w-4 h-4', isRTL && 'scale-x-[-1]')} />
                       </div>
 
                       <p
                         className={cn(
-                          'text-sm text-foreground/90 leading-relaxed',
-                          !isExpanded && isLongQuote && 'line-clamp-3'
+                          'text-base text-foreground leading-relaxed font-medium',
+                          !isExpanded && isLongQuote && 'line-clamp-4'
                         )}
                       >
                         {quote}
@@ -204,93 +197,84 @@ export function Testimonials() {
                       )}
                     </div>
                   ) : (
-                    <div className="rounded-xl bg-muted/40 border border-border/60 p-3.5 text-xs sm:text-sm text-muted-foreground leading-relaxed flex items-start gap-2.5">
-                      <CheckCircle2 className="w-4 h-4 text-primary shrink-0 mt-0.5" />
-                      <span>
-                        {isAr
-                          ? 'تقييم 5.0 نجوم موثق لعقدين مكتملين في بناء وتطوير منصة Eduokul ولوحة التحكم.'
-                          : 'Verified 5.0-star rating across two completed contracts building and updating the Eduokul platform and admin panel.'}
-                      </span>
+                    <div className="rounded-xl bg-muted/40 border border-border/60 p-4 space-y-2.5">
+                      <p className="text-xs font-bold text-foreground/80">
+                        {isAr ? 'أبرز ما تم تنفيذه في العقود المكتملة:' : 'Key deliverables across completed contracts:'}
+                      </p>
+                      <ul className="space-y-2">
+                        {highlights.map((item, idx) => (
+                          <li
+                            key={idx}
+                            className="text-sm text-foreground/90 leading-snug flex items-start gap-2"
+                          >
+                            <CheckCircle2 className="w-4 h-4 text-primary shrink-0 mt-0.5" />
+                            <span>{item}</span>
+                          </li>
+                        ))}
+                      </ul>
                     </div>
                   )}
 
-                  {/* معايير التقييم أو إشادات العميل */}
-                  {/* معايير التقييم أو إشادات العميل (مختصرة لتوازن ارتفاع البطاقات) */}
-{endorsements.length > 0 && (
-  <div className="pt-2 space-y-1.5">
-    <span className="block text-[11px] font-semibold text-muted-foreground">
-      {review.platform === 'Upwork'
-        ? isAr
-          ? 'إشادات العميل (Upwork):'
-          : 'Endorsed by client:'
-        : isAr
-        ? 'تقييم المعايير (مستقل):'
-        : 'Rating breakdown:'}
-    </span>
-    <div className="flex flex-wrap gap-1.5">
-      {(isExpanded ? endorsements : endorsements.slice(0, 3)).map((badge) => (
-        <span
-          key={badge}
-          className="text-[11px] font-medium px-2.5 py-0.5 rounded-md bg-primary/10 text-primary border border-primary/20"
-        >
-          {badge}
-        </span>
-      ))}
-
-      {!isExpanded && endorsements.length > 3 && (
-        <button
-          type="button"
-          onClick={() => toggleExpand(review.id)}
-          className="text-[11px] font-bold px-2 py-0.5 rounded-md bg-muted text-muted-foreground hover:text-primary border border-border/60 cursor-pointer transition-colors"
-        >
-          +{endorsements.length - 3}
-        </button>
-      )}
-    </div>
-  </div>
-)}
-
-                  {/* {endorsements.length > 0 && (
-                    <div className="pt-2 space-y-1.5">
-                      <span className="block text-[11px] font-semibold text-muted-foreground">
-                        {review.platform === 'Upwork'
-                          ? isAr
-                            ? 'إشادات العميل (Upwork):'
-                            : 'Endorsed by client:'
-                          : isAr
-                          ? 'تقييم المعايير (مستقل):'
-                          : 'Rating breakdown:'}
+                  {/* إشادات العميل (بحد أقصى 3 شرائح مقروءة بدون +N) */}
+                  {endorsements.length > 0 && (
+                    <div className="pt-2 space-y-2">
+                      <span className="block text-xs font-bold text-foreground/80">
+                        {isAr ? 'إشادات العميل:' : 'Endorsed by client:'}
                       </span>
                       <div className="flex flex-wrap gap-1.5">
-                        {endorsements.map((badge) => (
+                        {endorsements.slice(0, 3).map((badge) => (
                           <span
                             key={badge}
-                            className="text-[11px] font-medium px-2.5 py-0.5 rounded-md bg-primary/10 text-primary border border-primary/20"
+                            className="text-xs font-medium px-2.5 py-1 rounded-md bg-primary/10 text-primary border border-primary/20"
                           >
                             {badge}
-            
                           </span>
                         ))}
                       </div>
                     </div>
-                  )} */}
+                  )}
                 </div>
 
-                {/* رابط التحقق من التقييم على المنصة */}
-                <div className="pt-5 mt-5 border-t border-border/60">
-                  <a
-                    href={review.verifyUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 text-xs font-bold text-primary hover:underline"
-                  >
-                    <span>
-                      {isAr
-                        ? `التحقق من التقييم على ${review.platform}`
-                        : `Verify review on ${review.platform}`}
-                    </span>
-                    <ExternalLink className="w-3.5 h-3.5" />
-                  </a>
+                {/* القسم السفلي: فاصل رفيع + بيانات العميل والمشروع + رابط التحقق */}
+                <div className="pt-5 mt-5 border-t border-border/60 space-y-3">
+                  <div className="space-y-1">
+                    {/* اسم العميل وبلده بخط عريض */}
+                    <p className="text-sm font-bold text-foreground">
+                      {isAr ? review.clientAr : review.clientEn}
+                    </p>
+
+                    {/* اسم المشروع بخط أصغر */}
+                    <p className="text-xs text-muted-foreground leading-snug">
+                      {isAr ? review.projectAr : review.projectEn}
+                    </p>
+                  </div>
+
+                  {/* شارة عميل متكرر إن وجدت */}
+                  {repeatBadge && (
+                    <div>
+                      <span className="inline-flex items-center gap-1.5 text-xs font-semibold px-2.5 py-1 rounded-full bg-amber-500/10 text-amber-600 dark:text-amber-400 border border-amber-500/20">
+                        <Repeat className="w-3.5 h-3.5 shrink-0" />
+                        <span>{repeatBadge}</span>
+                      </span>
+                    </div>
+                  )}
+
+                  {/* رابط التحقق */}
+                  <div className="pt-1">
+                    <a
+                      href={review.verifyUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 text-xs font-bold text-primary hover:underline"
+                    >
+                      <span>
+                        {isAr
+                          ? `التحقق من التقييم على ${review.platform}`
+                          : `Verify review on ${review.platform}`}
+                      </span>
+                      <ExternalLink className="w-3.5 h-3.5" />
+                    </a>
+                  </div>
                 </div>
               </div>
             )

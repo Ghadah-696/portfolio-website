@@ -8,7 +8,9 @@ import { Projects } from '@/components/portfolio/projects'
 import { Testimonials } from '@/components/portfolio/testimonials'
 import { TechStack } from '@/components/portfolio/tech-stack'
 import { About } from '@/components/portfolio/about'
+import { FAQ } from '@/components/portfolio/faq'
 import { Contact } from '@/components/portfolio/contact'
+
 // import { ClientChecklist } from '@/components/portfolio/client-checklist'
 
 import { WhatsAppFloat } from '@/components/portfolio/whatsapp-float'
@@ -45,9 +47,13 @@ export default function Home() {
           </div>
 {/* <ClientChecklist /> */}
           {/* القسم 7: خلفية أساسية */}
-          {/* <div className="section-surface-alt"> */}
-          <Contact />
-          {/* </div> */}
+          <div className="section-surface-alt">
+          <FAQ />
+          </div>
+           {/* القسم 6: خلفية متباينة */}
+          <div className="section-surface-alt">
+            <Contact />
+          </div>
         </main>
         <Footer />
          <WhatsAppFloat />
