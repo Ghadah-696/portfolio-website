@@ -94,7 +94,7 @@ export function Header() {
   {language === 'ar' ? 'مطورة مواقع وتطبيقات ويب' : 'Full Stack Web Developer'}
 </span>
 </div> */}
-<div className={cn('flex flex-col min-w-0 ps-0.5', isRTL ? 'text-right' : 'text-left')}>
+{/* <div className={cn('flex flex-col min-w-0 ps-0.5', isRTL ? 'text-right' : 'text-left')}>
   <span className="text-[15px] sm:text-[17px] font-semibold text-foreground tracking-tight leading-snug">
     {language === 'ar' ? 'غادة عبدالله' : 'Ghada Abdullah'}
   </span>
@@ -109,7 +109,24 @@ export function Header() {
   >
     {language === 'ar' ? 'مطورة مواقع وتطبيقات ويب' : 'Full Stack Web Developer'}
   </span>
+</div> */}
+  <div className={cn('flex flex-col min-w-0 ps-0.5', isRTL ? 'text-right' : 'text-left')}>
+  <span className="text-[15px] sm:text-[17px] font-semibold text-foreground tracking-tight leading-snug">
+    {language === 'ar' ? 'غادة عبدالله' : 'Ghada Abdullah'}
+  </span>
+
+  <span
+    className={cn(
+      'hidden md:block font-medium text-muted-foreground leading-normal',
+      language === 'ar'
+        ? 'text-[11px] sm:text-xs tracking-normal'
+        : 'text-[9px] sm:text-[11px] uppercase tracking-[0.04em] sm:tracking-[0.14em]'
+    )}
+  >
+    {language === 'ar' ? 'مطورة مواقع وتطبيقات ويب' : 'Full Stack Web Developer'}
+  </span>
 </div>
+
 
 
           </a>
