@@ -47,7 +47,7 @@ export default function Home() {
           </div>
 {/* <ClientChecklist /> */}
           {/* القسم 7: خلفية أساسية */}
-          <div className="section-surface-alt">
+          <div>
           <FAQ />
           </div>
            {/* القسم 6: خلفية متباينة */}
