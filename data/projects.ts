@@ -424,7 +424,7 @@ export const projectsData: ProjectItem[] = [
       ],
     },
   },
-  {
+  // {
 //     id: '6',
 //     mockupType: 'multi-device',
 //     accentColor: 'from-primary/25 via-emerald-500/10 to-slate-900',
