@@ -425,84 +425,84 @@ export const projectsData: ProjectItem[] = [
     },
   },
   {
-    id: '6',
-    mockupType: 'multi-device',
-    accentColor: 'from-primary/25 via-emerald-500/10 to-slate-900',
-    tech: ['Next.js', 'TypeScript', 'Tailwind CSS', 'i18n (AR/EN)', 'SEO'],
-    images: {
-      desktop: '/projects/Hero.webp',
-      tablet: '/projects/portfolio-tablet.webp',
-      mobile: '/projects/portfolio-mobile.webp',
-    },
-       gallery: [
-      {
-        image: '/projects/Hero.webp',
-        titleEn: '01 • Light Mode — Clean Hero Architecture & Bilingual Navigation',
-        titleAr: '01 • الوضع النهاري — تصميم نظيف لقسم الهيرو وتنقل ثنائي اللغة',
-      },
-      {
-        image: '/projects/Herolight.webp',
-        titleEn: '02 • Dark Mode — High-Contrast Interface & Brand Identity',
-        titleAr: '02 • الوضع الليلي — واجهة عالية التباين وهوية بصرية احترافية',
-      },
-    ],
+//     id: '6',
+//     mockupType: 'multi-device',
+//     accentColor: 'from-primary/25 via-emerald-500/10 to-slate-900',
+//     tech: ['Next.js', 'TypeScript', 'Tailwind CSS', 'i18n (AR/EN)', 'SEO'],
+//     images: {
+//       desktop: '/projects/Hero.webp',
+//       tablet: '/projects/portfolio-tablet.webp',
+//       mobile: '/projects/portfolio-mobile.webp',
+//     },
+//        gallery: [
+//       {
+//         image: '/projects/Hero.webp',
+//         titleEn: '01 • Light Mode — Clean Hero Architecture & Bilingual Navigation',
+//         titleAr: '01 • الوضع النهاري — تصميم نظيف لقسم الهيرو وتنقل ثنائي اللغة',
+//       },
+//       {
+//         image: '/projects/Herolight.webp',
+//         titleEn: '02 • Dark Mode — High-Contrast Interface & Brand Identity',
+//         titleAr: '02 • الوضع الليلي — واجهة عالية التباين وهوية بصرية احترافية',
+//       },
+//     ],
 
-    caseStudySteps: [
-      {
-        type: 'solution',
-        image: '/projects/Hero.webp',
-        captionEn: 'Conversion-focused personal portfolio engineered with Next.js, TypeScript, bilingual AR/EN support, and interactive case studies',
-        captionAr: 'موقع شخصي مصمم لجذب العملاء مبني بـ Next.js و TypeScript مع دعم اللغتين العربية والإنجليزية ودراسات حالة تفاعلية',
-      },
-    ],
-   en: {
-  category: 'Personal Brand & Developer Portfolio',
-  title: 'Ghada Abdullah — Bilingual Developer Portfolio',
+//     caseStudySteps: [
+//       {
+//         type: 'solution',
+//         image: '/projects/Hero.webp',
+//         captionEn: 'Conversion-focused personal portfolio engineered with Next.js, TypeScript, bilingual AR/EN support, and interactive case studies',
+//         captionAr: 'موقع شخصي مصمم لجذب العملاء مبني بـ Next.js و TypeScript مع دعم اللغتين العربية والإنجليزية ودراسات حالة تفاعلية',
+//       },
+//     ],
+//    en: {
+//   category: 'Personal Brand & Developer Portfolio',
+//   title: 'Ghada Abdullah — Bilingual Developer Portfolio',
 
-  shortDesc:
-    'A bilingual personal portfolio built to present my development services, showcase client projects and case studies, and make it easier for potential clients to get in touch.',
+//   shortDesc:
+//     'A bilingual personal portfolio built to present my development services, showcase client projects and case studies, and make it easier for potential clients to get in touch.',
 
-  metric:
-    'Arabic & English • Responsive Design • Dark & Light Modes',
+//   metric:
+//     'Arabic & English • Responsive Design • Dark & Light Modes',
 
-  problem:
-    'I needed a professional online presence that clearly communicates my services, demonstrates my development experience through real projects, and gives potential clients a straightforward way to explore my work and contact me.',
+//   problem:
+//     'I needed a professional online presence that clearly communicates my services, demonstrates my development experience through real projects, and gives potential clients a straightforward way to explore my work and contact me.',
 
-  solution:
-    'Designed and developed a bilingual personal portfolio using React, TypeScript, and Tailwind CSS. The website features Arabic RTL and English LTR layouts, dedicated service sections, project showcases and case studies, dark and light themes, and multiple contact options.',
+//   solution:
+//     'Designed and developed a bilingual personal portfolio using React, TypeScript, and Tailwind CSS. The website features Arabic RTL and English LTR layouts, dedicated service sections, project showcases and case studies, dark and light themes, and multiple contact options.',
 
-  result: [
-    'Bilingual Experience with Arabic RTL and English LTR Support',
-    'Organized Service Presentation and Project Case Studies',
-    'Responsive Layout with Dark and Light Theme Support',
-    'Integrated Contact Options to Simplify Client Inquiries',
-  ],
-},
+//   result: [
+//     'Bilingual Experience with Arabic RTL and English LTR Support',
+//     'Organized Service Presentation and Project Case Studies',
+//     'Responsive Layout with Dark and Light Theme Support',
+//     'Integrated Contact Options to Simplify Client Inquiries',
+//   ],
+// },
 
-ar: {
-  category: 'العلامة الشخصية ومعرض أعمال المطور',
-  title: 'غادة عبدالله — موقع شخصي ومعرض أعمال ثنائي اللغة',
+// ar: {
+//   category: 'العلامة الشخصية ومعرض أعمال المطور',
+//   title: 'غادة عبدالله — موقع شخصي ومعرض أعمال ثنائي اللغة',
 
-  shortDesc:
-    'موقع شخصي ثنائي اللغة يهدف إلى عرض خدماتي في تطوير الويب، واستعراض مشاريع العملاء ودراسات الحالة، وتسهيل تواصل العملاء المحتملين معي.',
+//   shortDesc:
+//     'موقع شخصي ثنائي اللغة يهدف إلى عرض خدماتي في تطوير الويب، واستعراض مشاريع العملاء ودراسات الحالة، وتسهيل تواصل العملاء المحتملين معي.',
 
-  metric:
-    'عربي وإنجليزي • تصميم متجاوب • الوضع الداكن والفاتح',
+//   metric:
+//     'عربي وإنجليزي • تصميم متجاوب • الوضع الداكن والفاتح',
 
-  problem:
-    'كنت بحاجة إلى حضور رقمي احترافي يوضح الخدمات التي أقدمها، ويعرض خبرتي في تطوير الويب من خلال مشاريع فعلية، ويوفر للعملاء المحتملين طريقة سهلة لاستكشاف أعمالي والتواصل معي.',
+//   problem:
+//     'كنت بحاجة إلى حضور رقمي احترافي يوضح الخدمات التي أقدمها، ويعرض خبرتي في تطوير الويب من خلال مشاريع فعلية، ويوفر للعملاء المحتملين طريقة سهلة لاستكشاف أعمالي والتواصل معي.',
 
-  solution:
-    'قمت بتصميم وتطوير موقع شخصي ثنائي اللغة باستخدام React وTypeScript وTailwind CSS، مع دعم العربية باتجاه RTL والإنجليزية باتجاه LTR. يتضمن الموقع أقساماً لعرض الخدمات والمشاريع ودراسات الحالة، ودعماً للوضع الداكن والفاتح، بالإضافة إلى خيارات متعددة للتواصل.',
+//   solution:
+//     'قمت بتصميم وتطوير موقع شخصي ثنائي اللغة باستخدام React وTypeScript وTailwind CSS، مع دعم العربية باتجاه RTL والإنجليزية باتجاه LTR. يتضمن الموقع أقساماً لعرض الخدمات والمشاريع ودراسات الحالة، ودعماً للوضع الداكن والفاتح، بالإضافة إلى خيارات متعددة للتواصل.',
 
-  result: [
-    'تجربة ثنائية اللغة تدعم العربية RTL والإنجليزية LTR',
-    'تنظيم الخدمات وعرض المشاريع ودراسات الحالة',
-    'تصميم متجاوب يدعم الوضع الداكن والفاتح',
-    'دمج خيارات التواصل لتسهيل استفسارات العملاء المحتملين',
-  ],
-},
-  },
+//   result: [
+//     'تجربة ثنائية اللغة تدعم العربية RTL والإنجليزية LTR',
+//     'تنظيم الخدمات وعرض المشاريع ودراسات الحالة',
+//     'تصميم متجاوب يدعم الوضع الداكن والفاتح',
+//     'دمج خيارات التواصل لتسهيل استفسارات العملاء المحتملين',
+//   ],
+// },
+//   },
 
 ]
 
